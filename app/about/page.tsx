@@ -50,7 +50,7 @@ export default function AboutPage() {
 
           <div className="pt-4">
             <Button href="/contact">
-              Let's Talk
+              Let&apos;s Talk
             </Button>
           </div>
         </div>
