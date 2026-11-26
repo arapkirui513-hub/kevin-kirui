@@ -138,6 +138,51 @@ describe("contact route", () => {
     expect(fetchMock).not.toHaveBeenCalled();
   });
 
+  it("skips Resend but still rate-limits when CONTACT_DRY_RUN=1", async () => {
+    vi.stubEnv("CONTACT_DRY_RUN", "1");
+    vi.stubEnv("RESEND_API_KEY", "");
+    const fetchMock = vi.fn();
+    vi.stubGlobal("fetch", fetchMock);
+
+    const response = await POST(createRequest());
+
+    expect(response.status).toBe(200);
+    expect(await response.json()).toEqual({ ok: true, dryRun: true });
+    expect(limitContactSubmission).toHaveBeenCalledWith("203.0.113.10", false);
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+
+  it("returns 429 in dry-run mode when the IP is over the limit", async () => {
+    vi.stubEnv("CONTACT_DRY_RUN", "1");
+    const fetchMock = vi.fn();
+    vi.stubGlobal("fetch", fetchMock);
+    vi.mocked(limitContactSubmission).mockResolvedValue({
+      success: false,
+      limit: 5,
+      remaining: 0,
+      reset: Date.now() + 30_000,
+      pending: Promise.resolve(),
+    });
+
+    const response = await POST(createRequest());
+
+    expect(response.status).toBe(429);
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+
+  it("ignores CONTACT_DRY_RUN in production", async () => {
+    vi.stubEnv("CONTACT_DRY_RUN", "1");
+    vi.stubEnv("VERCEL_ENV", "production");
+    const fetchMock = vi.fn().mockResolvedValue(new Response(null, { status: 200 }));
+    vi.stubGlobal("fetch", fetchMock);
+
+    const response = await POST(createRequest());
+
+    expect(response.status).toBe(200);
+    expect(await response.json()).toEqual({ ok: true });
+    expect(fetchMock).toHaveBeenCalledOnce();
+  });
+
   it("fails closed if the rate limiter is unavailable", async () => {
     const errorSpy = vi.spyOn(console, "error").mockImplementation(() => {});
     const fetchMock = vi.fn();

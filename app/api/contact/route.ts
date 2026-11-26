@@ -151,6 +151,16 @@ export async function POST(request: Request) {
     );
   }
 
+  // Dry-run mode for Preview smoke tests: validation and rate limiting
+  // still run, but no email is sent. Ignored in Production so a stray
+  // variable cannot silently drop real messages.
+  if (
+    process.env.CONTACT_DRY_RUN === "1" &&
+    process.env.VERCEL_ENV !== "production"
+  ) {
+    return NextResponse.json({ ok: true, dryRun: true });
+  }
+
   const apiKey = process.env.RESEND_API_KEY;
   const toEmail = process.env.CONTACT_TO_EMAIL;
 
