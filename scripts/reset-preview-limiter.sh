@@ -1,8 +1,10 @@
 #!/usr/bin/env bash
-# Deletes contact rate-limit keys from the Preview Upstash database so the
-# smoke test starts from an empty limit. Only keys matching
-# portfolio-contact* are touched (covers portfolio-contact: and
-# portfolio-contact-fallback:). Never runs FLUSHDB.
+# Deletes Preview contact rate-limit keys so the smoke test starts from an
+# empty limit. Production and Preview share one Upstash database. Only keys
+# matching preview-portfolio-contact* are touched (covers
+# preview-portfolio-contact: and preview-portfolio-contact-fallback:), and the
+# script refuses to run with a pattern that does not start with preview-.
+# Never runs FLUSHDB.
 #
 # Required env: UPSTASH_PREVIEW_REST_URL, UPSTASH_PREVIEW_REST_TOKEN.
 # Aborts without deleting if more than MAX_KEYS keys match, since a Preview
@@ -10,9 +12,14 @@
 # wrong database is configured.
 set -euo pipefail
 
-MATCH_PATTERN="portfolio-contact*"
+MATCH_PATTERN="preview-portfolio-contact*"
 MAX_KEYS=1000
 DEL_BATCH=100
+
+if [[ "$MATCH_PATTERN" != preview-* ]]; then
+  echo "Refusing to run: MATCH_PATTERN must start with preview- so Production keys cannot match (got: $MATCH_PATTERN)" >&2
+  exit 1
+fi
 
 if [[ -z "${UPSTASH_PREVIEW_REST_URL:-}" || -z "${UPSTASH_PREVIEW_REST_TOKEN:-}" ]]; then
   echo "UPSTASH_PREVIEW_REST_URL and UPSTASH_PREVIEW_REST_TOKEN must be set" >&2
