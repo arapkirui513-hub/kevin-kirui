@@ -34,6 +34,7 @@ describe("contact route", () => {
   beforeEach(() => {
     vi.stubEnv("RESEND_API_KEY", "test-api-key");
     vi.stubEnv("CONTACT_TO_EMAIL", "owner@example.com");
+    vi.stubEnv("VERCEL_ENV", "preview");
     vi.mocked(limitContactSubmission).mockResolvedValue({
       success: true,
       limit: 5,
@@ -62,6 +63,7 @@ describe("contact route", () => {
   });
 
   it("uses the last forwarded IP instead of client-supplied IP headers", async () => {
+    const infoSpy = vi.spyOn(console, "info").mockImplementation(() => {});
     const fetchMock = vi.fn().mockResolvedValue(new Response(null, { status: 200 }));
     vi.stubGlobal("fetch", fetchMock);
 
@@ -75,6 +77,16 @@ describe("contact route", () => {
 
     expect(response.status).toBe(200);
     expect(limitContactSubmission).toHaveBeenCalledWith("203.0.113.45", false);
+    expect(infoSpy).toHaveBeenCalledWith(
+      "Contact IP diagnostic:",
+      expect.objectContaining({
+        source: "x-forwarded-for:last",
+        forwardedForEntries: 2,
+        selectedMatchesFirstForwardedEntry: false,
+        isFallback: false,
+      }),
+    );
+    expect(JSON.stringify(infoSpy.mock.calls)).not.toContain("203.0.113.45");
   });
 
   it("uses x-real-ip only when x-forwarded-for is absent", async () => {
