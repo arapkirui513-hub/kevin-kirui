@@ -8,24 +8,52 @@ const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 type ClientIdentifier = {
   value: string;
   isFallback: boolean;
+  source: "x-forwarded-for:last" | "x-real-ip" | "shared-fallback";
+  forwardedForEntries: number;
+  selectedMatchesFirstForwardedEntry: boolean | null;
 };
 
 function getClientIdentifier(request: Request): ClientIdentifier {
   const forwardedFor = request.headers.get("x-forwarded-for");
 
   if (forwardedFor !== null) {
-    const forwardedIp = forwardedFor.split(",").at(-1)?.trim() ?? "";
+    const forwardedIps = forwardedFor.split(",").map((ip) => ip.trim());
+    const forwardedIp = forwardedIps.at(-1) ?? "";
 
     return isIP(forwardedIp)
-      ? { value: forwardedIp, isFallback: false }
-      : { value: "unknown", isFallback: true };
+      ? {
+          value: forwardedIp,
+          isFallback: false,
+          source: "x-forwarded-for:last",
+          forwardedForEntries: forwardedIps.length,
+          selectedMatchesFirstForwardedEntry: forwardedIp === forwardedIps[0],
+        }
+      : {
+          value: "unknown",
+          isFallback: true,
+          source: "shared-fallback",
+          forwardedForEntries: forwardedIps.length,
+          selectedMatchesFirstForwardedEntry: null,
+        };
   }
 
   const realIp = request.headers.get("x-real-ip")?.trim() ?? "";
 
   return isIP(realIp)
-    ? { value: realIp, isFallback: false }
-    : { value: "unknown", isFallback: true };
+    ? {
+        value: realIp,
+        isFallback: false,
+        source: "x-real-ip",
+        forwardedForEntries: 0,
+        selectedMatchesFirstForwardedEntry: null,
+      }
+    : {
+        value: "unknown",
+        isFallback: true,
+        source: "shared-fallback",
+        forwardedForEntries: 0,
+        selectedMatchesFirstForwardedEntry: null,
+      };
 }
 
 export async function POST(request: Request) {
@@ -64,6 +92,15 @@ export async function POST(request: Request) {
   let rateLimit: Awaited<ReturnType<typeof limitContactSubmission>>;
   try {
     const clientIdentifier = getClientIdentifier(request);
+    if (process.env.VERCEL_ENV === "preview") {
+      console.info("Contact IP diagnostic:", {
+        source: clientIdentifier.source,
+        forwardedForEntries: clientIdentifier.forwardedForEntries,
+        selectedMatchesFirstForwardedEntry:
+          clientIdentifier.selectedMatchesFirstForwardedEntry,
+        isFallback: clientIdentifier.isFallback,
+      });
+    }
     rateLimit = await limitContactSubmission(
       clientIdentifier.value,
       clientIdentifier.isFallback,
