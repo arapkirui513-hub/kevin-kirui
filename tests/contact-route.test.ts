@@ -170,6 +170,22 @@ describe("contact route", () => {
     expect(fetchMock).not.toHaveBeenCalled();
   });
 
+  it("honours CONTACT_DRY_RUN on Preview even though NODE_ENV is production", async () => {
+    vi.stubEnv("CONTACT_DRY_RUN", "1");
+    vi.stubEnv("VERCEL_ENV", "preview");
+    vi.stubEnv("NODE_ENV", "production");
+    const fetchMock = vi.fn();
+    vi.stubGlobal("fetch", fetchMock);
+
+    const response = await POST(createRequest());
+
+    expect(process.env.NODE_ENV).toBe("production");
+    expect(response.status).toBe(200);
+    expect(await response.json()).toEqual({ ok: true, dryRun: true });
+    expect(limitContactSubmission).toHaveBeenCalledWith("203.0.113.10", false);
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+
   it("ignores CONTACT_DRY_RUN in production", async () => {
     vi.stubEnv("CONTACT_DRY_RUN", "1");
     vi.stubEnv("VERCEL_ENV", "production");
