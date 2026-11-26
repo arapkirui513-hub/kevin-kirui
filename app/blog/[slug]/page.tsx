@@ -9,6 +9,8 @@ import {
   getPublishedBlogArticleBySlug,
 } from "@/lib/blog";
 
+export const dynamicParams = false;
+
 type BlogPageProps = {
   params: Promise<{
     slug: string;

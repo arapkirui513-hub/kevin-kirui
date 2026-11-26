@@ -1,0 +1,72 @@
+import { z } from "zod";
+
+const slugSchema = z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/);
+const dateSchema = z.iso.date();
+const imageSchema = z
+  .string()
+  .min(1)
+  .refine((value) => {
+    if (value.startsWith("/") && !value.startsWith("//")) {
+      return true;
+    }
+
+    try {
+      return ["http:", "https:"].includes(new URL(value).protocol);
+    } catch {
+      return false;
+    }
+  }, "Expected a root-relative path or HTTP(S) URL");
+
+const webUrlSchema = z.url({
+  protocol: /^https?$/,
+});
+
+export const caseStudyFrontmatterSchema = z.object({
+  title: z.string().min(1),
+  slug: slugSchema,
+  summary: z.string().min(1),
+  published: z.boolean(),
+  featured: z.boolean(),
+  date: dateSchema,
+  year: z.string().regex(/^\d{4}$/),
+  client: z.string().min(1),
+  role: z.array(z.string().min(1)).min(1),
+  category: z.string().min(1),
+  tags: z.array(z.string().min(1)).min(1),
+  repository: webUrlSchema,
+  demo: webUrlSchema.optional(),
+  status: z.enum(["Completed", "In Progress", "Published"]),
+  readingTime: z.string().min(1),
+  featuredImage: imageSchema,
+  ogImage: imageSchema,
+});
+
+export const blogFrontmatterSchema = z.object({
+  title: z.string().min(1),
+  slug: slugSchema,
+  summary: z.string().min(1),
+  published: z.boolean(),
+  date: dateSchema,
+  category: z.string().min(1),
+  tags: z.array(z.string().min(1)).min(1),
+  readingTime: z.string().min(1),
+  featuredImage: imageSchema.optional(),
+  ogImage: imageSchema.optional(),
+});
+
+export function parseFrontmatter<T>(
+  schema: z.ZodType<T>,
+  data: unknown,
+  filename: string,
+): T {
+  const result = schema.safeParse(data);
+
+  if (!result.success) {
+    const details = result.error.issues
+      .map((issue) => `${issue.path.join(".") || "frontmatter"}: ${issue.message}`)
+      .join("; ");
+    throw new Error(`Invalid frontmatter in ${filename}: ${details}`);
+  }
+
+  return result.data;
+}

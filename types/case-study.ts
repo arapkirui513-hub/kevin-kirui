@@ -1,4 +1,4 @@
-export type CaseStudyStatus = "Completed" | "In Progress";
+export type CaseStudyStatus = "Completed" | "In Progress" | "Published";
 
 export type CaseStudy = {
   slug: string;
