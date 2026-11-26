@@ -20,6 +20,8 @@ import {
 import { articleSchema } from "@/lib/structured-data";
 import { extractHeadings } from "@/lib/toc";
 
+export const dynamicParams = false;
+
 type CaseStudyPageProps = {
   params: Promise<{
     slug: string;

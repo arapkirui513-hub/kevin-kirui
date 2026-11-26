@@ -3,6 +3,10 @@ import path from "node:path";
 
 import matter from "gray-matter";
 
+import {
+  caseStudyFrontmatterSchema,
+  parseFrontmatter,
+} from "@/lib/content-schemas";
 import type { CaseStudyFrontmatter } from "@/types/case-study";
 
 const CONTENT_DIRECTORY = path.join(
@@ -30,6 +34,10 @@ export function getCaseStudySlugs(): string[] {
 export function getMdxCaseStudyBySlug(
   slug: string
 ): MdxCaseStudy | null {
+  if (!getCaseStudySlugs().includes(slug)) {
+    return null;
+  }
+
   const filePath = getFilePath(slug);
 
   if (!fs.existsSync(filePath)) {
@@ -39,9 +47,20 @@ export function getMdxCaseStudyBySlug(
   const file = fs.readFileSync(filePath, "utf8");
 
   const { data, content } = matter(file);
+  const frontmatter = parseFrontmatter(
+    caseStudyFrontmatterSchema,
+    data,
+    filePath,
+  );
+
+  if (frontmatter.slug !== slug) {
+    throw new Error(
+      `Invalid frontmatter in ${filePath}: slug must match the filename`,
+    );
+  }
 
   return {
-    frontmatter: data as CaseStudyFrontmatter,
+    frontmatter,
     source: content,
   };
 }

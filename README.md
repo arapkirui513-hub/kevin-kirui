@@ -172,6 +172,10 @@ npm run dev
 
 Open http://localhost:3000 in your browser.
 
+To enable the contact form, set `RESEND_API_KEY`, `CONTACT_TO_EMAIL`,
+`UPSTASH_REDIS_REST_URL`, and `UPSTASH_REDIS_REST_TOKEN` in `.env.local`.
+Contact submissions are limited to five per IP per hour.
+
 ---
 
 ## Engineering Approach

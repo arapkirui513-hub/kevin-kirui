@@ -2,7 +2,11 @@ import fs from "node:fs";
 import path from "node:path";
 import matter from "gray-matter";
 
-import type { BlogArticle, BlogFrontmatter } from "@/types/blog";
+import {
+  blogFrontmatterSchema,
+  parseFrontmatter,
+} from "@/lib/content-schemas";
+import type { BlogArticle } from "@/types/blog";
 
 const BLOG_DIR = path.join(process.cwd(), "content", "blog");
 
@@ -21,9 +25,21 @@ function readBlogArticle(filename: string): BlogArticle {
   const source = fs.readFileSync(filePath, "utf8");
 
   const { data, content } = matter(source);
+  const frontmatter = parseFrontmatter(
+    blogFrontmatterSchema,
+    data,
+    filePath,
+  );
+
+  const slug = filename.replace(/\.mdx$/, "");
+  if (frontmatter.slug !== slug) {
+    throw new Error(
+      `Invalid frontmatter in ${filePath}: slug must match the filename`,
+    );
+  }
 
   return {
-    frontmatter: data as BlogFrontmatter,
+    frontmatter,
     content,
   };
 }
@@ -47,6 +63,10 @@ export function getPublishedBlogArticles(): BlogArticle[] {
 export function getPublishedBlogArticleBySlug(
   slug: string,
 ): BlogArticle | undefined {
+  if (!getBlogFiles().some((filename) => filename === `${slug}.mdx`)) {
+    return undefined;
+  }
+
   return getPublishedBlogArticles().find(
     (article) => article.frontmatter.slug === slug,
   );
