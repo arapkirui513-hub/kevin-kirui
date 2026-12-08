@@ -1,9 +1,5 @@
-import type { Metadata } from "next";
-import {
-  DM_Sans,
-  DM_Serif_Display,
-  IBM_Plex_Mono,
-} from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { DM_Sans, IBM_Plex_Mono } from "next/font/google";
 import { Analytics } from "@vercel/analytics/react";
 
 import "./globals.css";
@@ -22,17 +18,17 @@ const dmSans = DM_Sans({
   subsets: ["latin"],
 });
 
-const dmSerif = DM_Serif_Display({
-  variable: "--font-dm-serif",
-  subsets: ["latin"],
-  weight: "400",
-});
-
 const ibmPlexMono = IBM_Plex_Mono({
   variable: "--font-ibm-plex-mono",
   subsets: ["latin"],
   weight: ["400", "500"],
 });
+
+// Light-only: the pastel palette is not designed for a dark inversion.
+export const viewport: Viewport = {
+  colorScheme: "light",
+  themeColor: "#f9f7fd",
+};
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -92,7 +88,10 @@ export default function RootLayout({
   const website = websiteSchema();
 
   return (
-    <html lang="en">
+    <html
+      lang="en"
+      className={`${dmSans.variable} ${ibmPlexMono.variable}`}
+    >
       <head>
         <script
           type="application/ld+json"
@@ -109,9 +108,7 @@ export default function RootLayout({
         />
       </head>
 
-      <body
-        className={`${dmSans.variable} ${dmSerif.variable} ${ibmPlexMono.variable}`}
-      >
+      <body>
         <Header />
 
         <main id="main-content">{children}</main>

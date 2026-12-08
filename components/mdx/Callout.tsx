@@ -35,7 +35,7 @@ export function Callout({
     <aside
       className={`my-8 rounded-2xl border-l-4 p-6 ${variantStyles[variant]}`}
     >
-      <h4 className="font-heading text-lg text-[var(--color-primary)]">
+      <h4 className="font-display text-lg font-semibold text-[var(--color-primary)]">
         {title}
       </h4>
 

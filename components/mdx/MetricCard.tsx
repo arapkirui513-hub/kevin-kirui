@@ -13,7 +13,7 @@ export function MetricCard({
     <div className="flex h-full flex-col rounded-2xl border border-black/10 bg-white p-6 shadow-sm">
       <p className="label">{label}</p>
 
-      <p className="mt-3 font-heading text-4xl text-[var(--color-primary)]">
+      <p className="mt-3 font-display text-4xl font-semibold tracking-tight text-[var(--color-primary)]">
         {value}
       </p>
 

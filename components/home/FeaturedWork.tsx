@@ -1,31 +1,33 @@
-import { CaseStudyCard } from "@/components/case-study/CaseStudyCard";
+import { ProjectBlock } from "@/components/case-study/ProjectBlock";
 import { Container } from "@/components/ui/Container";
 import Section from "@/components/ui/Section";
-import { SectionHeading } from "@/components/ui/SectionHeading";
 
 import { home } from "@/data/home";
-import { getFeaturedCaseStudies } from "@/lib/case-studies";
+import { getPublishedCaseStudies } from "@/lib/case-studies";
 
 export function FeaturedWork() {
-  const caseStudies = getFeaturedCaseStudies();
+  // Full frontmatter (not CaseStudy) so the blocks get featuredImage and
+  // clinicalSetting.
+  const projects = getPublishedCaseStudies()
+    .map((study) => study.frontmatter)
+    .filter((frontmatter) => frontmatter.featured);
 
   return (
-    <Section spacing="regular">
+    <Section id="projects">
       <Container>
-        <SectionHeading
-          eyebrow={home.featuredWork.eyebrow}
-          title={home.featuredWork.title}
-          description={home.featuredWork.description}
-          divider="heartbeat"
-          className="mb-16"
-        />
+        <div className="max-w-2xl">
+          <p className="label">{home.featuredWork.eyebrow}</p>
 
-        <div className="grid gap-8 md:grid-cols-2">
-          {caseStudies.map((caseStudy) => (
-            <CaseStudyCard
-              key={caseStudy.slug}
-              caseStudy={caseStudy}
-            />
+          <h2 className="h2 mt-4">{home.featuredWork.title}</h2>
+
+          <p className="body-lg mt-4 text-ink-muted">
+            {home.featuredWork.description}
+          </p>
+        </div>
+
+        <div className="mt-14 space-y-20 md:mt-20 md:space-y-28">
+          {projects.map((project) => (
+            <ProjectBlock key={project.slug} project={project} />
           ))}
         </div>
       </Container>

@@ -7,6 +7,7 @@ type SectionProps = {
   children: ReactNode;
   spacing?: SectionSpacing;
   className?: string;
+  id?: string;
 };
 
 const spacingVariants: Record<SectionSpacing, string> = {
@@ -19,9 +20,11 @@ export default function Section({
   children,
   spacing = "regular",
   className,
+  id,
 }: SectionProps) {
   return (
     <section
+      id={id}
       className={clsx(
         spacingVariants[spacing],
         className

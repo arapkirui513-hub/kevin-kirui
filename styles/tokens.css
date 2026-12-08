@@ -1,105 +1,99 @@
+/* ===========================
+   Design tokens
+   ---------------------------
+   Two layers:
+   1. --palette-*  raw colours from the pastel reference. Use them only
+      through the semantic tokens below, except for decoration.
+   2. Semantic tokens (--color-*, --font-*, ...). Components read these
+      with var(). The Tailwind utilities that map onto them are
+      registered in app/globals.css (@theme inline).
+
+   Light-only by design: the pastel palette does not survive a dark
+   inversion, so color-scheme is pinned to light.
+   =========================== */
+
 :root {
-  /* ===========================
-     Colors
-     =========================== */
+  color-scheme: light;
 
-  --color-primary: #0b1f3a;
-  --color-accent: #06b6d4;
-  --color-accent-text: #087f91;
-  --color-text: #1a1a1a;
-  --color-background: #f8fafc;
+  /* ---------- Palette (raw) ---------- */
 
-   /* ===========================
-      Layout
-      =========================== */
+  --palette-base: #f9f7fd;
+  --palette-lilac: #cdb8d9;
+  --palette-mauve: #9e8ba1; /* decoration only: ~3:1 on base, fails as text */
+  --palette-sky: #bccdec;
+  --palette-lavender: #b5adcf;
+  --palette-ink: #0d0e11;
+  --palette-blue: #1228ea; /* ~8:1 on base, ~8.4:1 under white text */
+  --palette-blue-deep: #0b1bb0; /* hover/pressed state for the accent */
 
-   --layout-max-width: 80rem;
+  /* ---------- Colour (semantic) ---------- */
 
-  /* ===========================
-     Fonts
-     =========================== */
+  --color-background: var(--palette-base);
+  --color-surface: rgb(255 255 255 / 0.72);
+  --color-surface-strong: #ffffff;
 
-  --font-heading: var(--font-dm-serif);
-  --font-body: var(--font-dm-sans);
-  --font-mono: var(--font-ibm-plex-mono);
+  --color-text: var(--palette-ink);
+  --color-primary: var(--palette-ink); /* headings */
+  --color-muted: rgb(13 14 17 / 0.68); /* secondary text, ≥4.5:1 on base */
+  --color-subtle: rgb(13 14 17 / 0.62); /* meta text, ~5:1 on base */
 
-  /* ===========================
-     Typography Scale
-     =========================== */
+  --color-accent: var(--palette-blue);
+  --color-accent-hover: var(--palette-blue-deep);
+  --color-accent-text: var(--palette-blue);
+  --color-on-accent: #ffffff;
 
-  --text-display: clamp(3rem, 6vw, 4.5rem);
+  --color-border: rgb(13 14 17 / 0.1);
+  --color-border-strong: rgb(13 14 17 / 0.18);
+
+  /* ---------- Layout ---------- */
+
+  --layout-max-width: 72rem;
+
+  /* ---------- Fonts ----------
+     next/font sets --font-dm-sans and --font-ibm-plex-mono on <html>.
+     Headings and body share the same geometric sans. */
+
+  --font-heading: var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-body: var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-ibm-plex-mono), ui-monospace, monospace;
+
+  /* ---------- Type scale ---------- */
+
+  --text-display: clamp(2.75rem, 7vw, 5rem);
   --text-h1: clamp(2.25rem, 5vw, 3.5rem);
-  --text-h2: clamp(1.75rem, 4vw, 2.5rem);
-  --text-h3: 1.5rem;
+  --text-h2: clamp(1.75rem, 3.5vw, 2.5rem);
+  --text-h3: 1.375rem;
 
   --text-body-lg: 1.125rem;
   --text-body: 1rem;
   --text-small: 0.875rem;
+  --text-xs: 0.75rem;
 
-  /* ===========================
-     Line Heights
-     =========================== */
+  /* ---------- Line heights ---------- */
 
   --leading-display: 1.05;
   --leading-heading: 1.15;
   --leading-body: 1.7;
 
-  /* ===========================
-     Radius
-     =========================== */
+  /* ---------- Radius ---------- */
 
   --radius-sm: 0.5rem;
   --radius-md: 0.75rem;
-  --radius-lg: 1rem;
+  --radius-lg: 1.25rem;
+  --radius-xl: 1.75rem;
+  --radius-pill: 9999px;
 
-  /* ===========================
-     Section Spacing
-     =========================== */
+  /* ---------- Section spacing (generous white space) ---------- */
 
   --space-section-compact: 4rem;
-  --space-section-default: 6rem;
-  --space-section-spacious: 8rem;
+  --space-section-default: 7rem;
+  --space-section-spacious: 9rem;
 }
 
-/* ===========================
-   Typography Utilities
-   =========================== */
-
-.h1 {
-  font-family: var(--font-heading);
-  font-size: var(--text-display);
-  line-height: var(--leading-display);
-  color: var(--color-primary);
-  font-weight: 400;
-  letter-spacing: -0.03em;
-}
-
-.h2 {
-  font-family: var(--font-heading);
-  font-size: var(--text-h2);
-  line-height: var(--leading-heading);
-  color: var(--color-primary);
-  font-weight: 400;
-}
-
-.body-lg {
-  font-family: var(--font-body);
-  font-size: var(--text-body-lg);
-  line-height: var(--leading-body);
-  color: var(--color-text);
-}
-
-.body {
-  font-family: var(--font-body);
-  font-size: var(--text-body);
-  line-height: var(--leading-body);
-  color: var(--color-text);
-}
-
-.label {
-  font-family: var(--font-mono);
-  font-size: var(--text-small);
-  letter-spacing: 0.28em;
-  text-transform: uppercase;
-  color: var(--color-accent-text);
+@media (max-width: 767px) {
+  :root {
+    --space-section-compact: 3rem;
+    --space-section-default: 4.5rem;
+    --space-section-spacious: 5.5rem;
+  }
 }
