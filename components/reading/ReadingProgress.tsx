@@ -42,7 +42,7 @@ export function ReadingProgress() {
       }`}
     >
       <div
-        className="h-full rounded-r-full bg-[var(--color-accent)] shadow-[0_0_8px_rgba(6,182,212,0.6)] transition-all duration-150 ease-out"
+        className="h-full rounded-r-full bg-brand transition-all duration-150 ease-out"
         style={{
           width: `${progress}%`,
         }}

@@ -24,7 +24,7 @@ export default function BlogPage() {
             Technical Blog
           </p>
 
-          <h1 className="font-serif text-4xl leading-tight md:text-5xl">
+          <h1 className="font-display text-4xl font-semibold tracking-tight leading-tight md:text-5xl">
             Engineering notes from building AI systems.
           </h1>
 

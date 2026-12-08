@@ -91,7 +91,7 @@ export default async function BlogArticlePage({
             {frontmatter.category} · {frontmatter.readingTime}
           </div>
 
-          <h1 className="mt-5 font-serif text-4xl leading-tight md:text-5xl">
+          <h1 className="mt-5 font-display text-4xl font-semibold tracking-tight leading-tight md:text-5xl">
             {frontmatter.title}
           </h1>
 

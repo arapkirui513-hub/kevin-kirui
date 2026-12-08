@@ -162,7 +162,7 @@ export default async function CaseStudyPage({
 
             <dl className="grid gap-6 sm:grid-cols-3">
               <div className="rounded-2xl border border-black/10 bg-white px-6 py-5 transition-shadow duration-200 hover:shadow-sm">
-                <dd className="font-serif text-3xl leading-none text-[var(--color-primary)]">
+                <dd className="font-display text-3xl font-semibold leading-none tracking-tight text-[var(--color-primary)]">
                   {caseStudy.frontmatter.year}
                 </dd>
 
@@ -172,7 +172,7 @@ export default async function CaseStudyPage({
               </div>
 
               <div className="rounded-2xl border border-black/10 bg-white px-6 py-5 transition-shadow duration-200 hover:shadow-sm">
-                <dd className="font-serif text-3xl leading-none text-[var(--color-primary)]">
+                <dd className="font-display text-3xl font-semibold leading-none tracking-tight text-[var(--color-primary)]">
                   {caseStudy.frontmatter.status}
                 </dd>
 
@@ -182,7 +182,7 @@ export default async function CaseStudyPage({
               </div>
 
               <div className="rounded-2xl border border-black/10 bg-white px-6 py-5 transition-shadow duration-200 hover:shadow-sm">
-                <dd className="font-serif text-3xl leading-none text-[var(--color-primary)]">
+                <dd className="font-display text-3xl font-semibold leading-none tracking-tight text-[var(--color-primary)]">
                   {caseStudy.frontmatter.readingTime}
                 </dd>
 
