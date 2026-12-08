@@ -10,6 +10,7 @@ import {
   getAllTils,
   getVisibleTilBySlug,
   getVisibleTils,
+  hasPublishedTils,
   shouldShowDrafts,
 } from "@/lib/til";
 
@@ -94,6 +95,13 @@ describe("TIL drafts", () => {
     const dates = getVisibleTils("development", FIXTURES).map((til) => til.frontmatter.date);
 
     expect(dates).toEqual(["2026-12-05", "2026-12-01"]);
+  });
+
+  it("hasPublishedTils ignores drafts", () => {
+    expect(hasPublishedTils(FIXTURES)).toBe(true);
+    expect(hasPublishedTils(path.join(FIXTURES, "..", "til-drafts-only"))).toBe(false);
+    expect(hasPublishedTils(path.join(FIXTURES, "missing-folder"))).toBe(false);
+    expect(hasPublishedTils()).toBe(true);
   });
 
   it("do not resolve slugs that are not content files", () => {

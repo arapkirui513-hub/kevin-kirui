@@ -42,7 +42,8 @@ export const caseStudyFrontmatterSchema = z.object({
   status: z.enum(["Completed", "In Progress", "Published"]),
   readingTime: z.string().min(1),
   featuredImage: imageSchema,
-  ogImage: imageSchema,
+  // Optional: without it, app/work/[slug]/opengraph-image.tsx generates one.
+  ogImage: imageSchema.optional(),
 });
 
 export const blogFrontmatterSchema = z.object({

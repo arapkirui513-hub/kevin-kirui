@@ -36,6 +36,14 @@ readingTime: "7 min"
 featuredImage: "/images/og/maintenance-triage.png"
 ogImage: "/images/og/maintenance-triage.png"
 ---
+
+<CaseSummary
+  problem="Hospitals route free-text maintenance reports to operational teams by manual reading and judgment. This does not scale cleanly or leave an auditable trace of routing decisions."
+  built="Designed and built the maintenance classification and routing pipeline as a FlyRank internship assignment. The model proposes a classification, the application validates it, and the application applies the routing policy."
+  result="8 of 8 evaluation cases matched on every checked field, and 15 of 15 reliability regression tests pass."
+  limits="This is a prototype. The eight cases show the intended behaviour on selected scenarios, not statistical accuracy, and openrouter/free routes each request to a different free model, so results can vary between runs."
+/>
+
 ## Context
 
 Biomedical equipment maintenance in a hospital setting depends on maintenance reports submitted by clinical staff, most of whom are not biomedical engineers and are not expected to describe equipment failures in technical language.
@@ -45,6 +53,17 @@ These reports arrive through whatever channel is fastest in the moment, often a 
 Hospitals typically route these reports to operational teams, biomedical engineering, ICT support, facilities, or vendor escalation, based on manual reading and judgment. This works, but it does not scale cleanly or leave an auditable trace of routing decisions.
 
 This project sits at that translation point: between an unstructured report written under time pressure and the structured operational routing decision a hospital's maintenance systems actually need.
+
+<FlowDiagram
+  title="From fault report to routing decision"
+  direction="vertical"
+  steps={[
+    { label: "Free-text fault report", note: "A short written note or transcribed handoff from clinical staff" },
+    { label: "Classification", note: "Equipment type, issue type and urgency from a closed set of categories" },
+    { label: "Team routing", note: "Assigned team. Below 0.50 confidence, the application routes to biomedical engineering" },
+    { label: "Structured decision", note: "JSON response with confidence and reason" }
+  ]}
+/>
 
 ## Objectives
 

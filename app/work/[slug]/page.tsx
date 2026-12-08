@@ -10,6 +10,7 @@ import { projectImage } from "@/components/case-study/project-copy";
 import { Container } from "@/components/ui/Container";
 import Section from "@/components/ui/Section";
 import { SectionHeading } from "@/components/ui/SectionHeading";
+import { LiveBadge } from "@/components/ui/LiveBadge";
 import { TextLink } from "@/components/ui/TextLink";
 
 import {
@@ -47,6 +48,9 @@ export async function generateMetadata({
     };
   }
 
+  // Without its own ogImage, the image comes from ./opengraph-image.tsx.
+  const ogImage = caseStudy.frontmatter.ogImage;
+
   return {
     title: caseStudy.frontmatter.title,
     description: caseStudy.frontmatter.summary,
@@ -60,21 +64,23 @@ export async function generateMetadata({
       description: caseStudy.frontmatter.summary,
       url: `/work/${caseStudy.frontmatter.slug}`,
       type: "article",
-      images: [
-        {
-          url: caseStudy.frontmatter.ogImage,
-          width: 1200,
-          height: 630,
-          alt: caseStudy.frontmatter.title,
-        },
-      ],
+      ...(ogImage && {
+        images: [
+          {
+            url: ogImage,
+            width: 1200,
+            height: 630,
+            alt: caseStudy.frontmatter.title,
+          },
+        ],
+      }),
     },
 
     twitter: {
       card: "summary_large_image",
       title: caseStudy.frontmatter.title,
       description: caseStudy.frontmatter.summary,
-      images: [caseStudy.frontmatter.ogImage],
+      ...(ogImage && { images: [ogImage] }),
     },
   };
 }
@@ -128,6 +134,8 @@ export default async function CaseStudyPage({
           />
 
           <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-3">
+            {caseStudy.frontmatter.demo && <LiveBadge />}
+
             {caseStudy.frontmatter.demo && (
               <TextLink
                 href={caseStudy.frontmatter.demo}

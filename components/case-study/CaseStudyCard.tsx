@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import clsx from "clsx";
 
+import { LiveBadge } from "@/components/ui/LiveBadge";
 import { TextLink } from "@/components/ui/TextLink";
 
 import type { CaseStudyFrontmatter } from "@/types/case-study";
@@ -22,7 +23,6 @@ export function CaseStudyCard({ project }: CaseStudyCardProps) {
       <Link
         href={href}
         tabIndex={-1}
-        aria-hidden="true"
         className="block aspect-[16/9] overflow-hidden border-b border-line bg-card-strong"
         style={{ backgroundColor: image.background }}
       >
@@ -30,7 +30,7 @@ export function CaseStudyCard({ project }: CaseStudyCardProps) {
             panel background (square diagrams) are shown whole. */}
         <Image
           src={image.src}
-          alt=""
+          alt={copy?.imageAlt ?? project.title}
           width={image.width}
           height={image.height}
           sizes="(min-width: 768px) 36rem, 100vw"
@@ -42,9 +42,12 @@ export function CaseStudyCard({ project }: CaseStudyCardProps) {
       </Link>
 
       <div className="flex flex-1 flex-col p-7 md:p-8">
-        <p className="label">
-          {project.category} · {project.year}
-        </p>
+        <div className="flex flex-wrap items-center gap-3">
+          <p className="label">
+            {project.category} · {project.year}
+          </p>
+          {project.demo && <LiveBadge />}
+        </div>
 
         <h3 className="h3 mt-3">{project.title}</h3>
 

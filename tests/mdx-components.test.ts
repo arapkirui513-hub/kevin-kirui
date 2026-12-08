@@ -2,6 +2,7 @@ import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 
+import { CaseSummary, type CaseSummaryProps } from "@/components/mdx/CaseSummary";
 import { Figure } from "@/components/mdx/Figure";
 import { FlowDiagram, type FlowDiagramProps } from "@/components/mdx/FlowDiagram";
 import { compileContent } from "@/components/mdx/MDXContent";
@@ -119,6 +120,61 @@ describe("<FlowDiagram>", () => {
   });
 });
 
+const summary = {
+  problem: "Reports are routed by hand.",
+  built: "A routing pipeline.",
+  result: "8 of 8 cases matched.",
+};
+
+function renderSummary(props: CaseSummaryProps) {
+  return render(createElement(CaseSummary, props));
+}
+
+describe("<CaseSummary>", () => {
+  it("renders Problem, What I built and Result in order", () => {
+    const html = renderSummary(summary);
+
+    const order = ["Problem", "What I built", "Result"].map((term) =>
+      html.indexOf(`>${term}</dt>`),
+    );
+    expect(order.every((index) => index > -1)).toBe(true);
+    expect([...order].sort((a, b) => a - b)).toEqual(order);
+    expect(html).toContain("8 of 8 cases matched.");
+    expect(html).toContain('aria-label="60-second summary"');
+  });
+
+  it("only shows Problem when given", () => {
+    const withoutProblem = { built: summary.built, result: summary.result };
+
+    expect(renderSummary(withoutProblem)).not.toContain(">Problem</dt>");
+    expect(renderSummary(withoutProblem)).toContain(">What I built</dt>");
+  });
+
+  it("only shows Limits when given", () => {
+    expect(renderSummary(summary)).not.toContain(">Limits</dt>");
+    expect(
+      renderSummary({ ...summary, limits: "Eight curated cases only." }),
+    ).toContain(">Limits</dt>");
+  });
+
+  it("marks TODO values so they stay visible", () => {
+    const html = renderSummary({ ...summary, problem: "TODO: state the problem" });
+
+    expect(html).toContain('<span class="italic text-ink-subtle">TODO: state the problem</span>');
+  });
+
+  it.each([
+    ["a missing result", { ...summary, result: undefined }],
+    ["a blank problem", { ...summary, problem: " " }],
+    ["a blank result", { ...summary, result: " " }],
+    ["a blank limits", { ...summary, limits: "" }],
+  ])("rejects %s", (_name, props) => {
+    expect(() => renderSummary(props as CaseSummaryProps)).toThrow(
+      /Invalid <CaseSummary> props/,
+    );
+  });
+});
+
 describe("MDX components map", () => {
   async function renderMdx(source: string) {
     return render(await compileContent(source));
@@ -136,6 +192,20 @@ describe("MDX components map", () => {
     expect(html).toContain('aria-label="From MDX"');
     expect(html).toContain("<li>One: first</li>");
     expect(html).toContain("<li>Two</li>");
+  });
+
+  it("renders <CaseSummary> from string attributes in MDX", async () => {
+    const html = await renderMdx(`
+<CaseSummary
+  problem="P"
+  built="B"
+  result="R"
+  limits="L"
+/>
+`);
+
+    expect(html).toContain(">Limits</dt>");
+    expect(html).toContain(">L</dd>");
   });
 
   it("rejects non-literal expressions on <FlowDiagram>", async () => {

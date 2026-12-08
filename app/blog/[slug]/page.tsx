@@ -37,8 +37,8 @@ export async function generateMetadata({
 
   const { frontmatter } = article;
 
-  const ogImage =
-    frontmatter.ogImage ?? "/images/og/maintenance-triage.png";
+  // Without its own ogImage, the image comes from ./opengraph-image.tsx.
+  const ogImage = frontmatter.ogImage;
 
   return {
     title: frontmatter.title,
@@ -54,21 +54,23 @@ export async function generateMetadata({
       url: `/blog/${frontmatter.slug}`,
       type: "article",
       publishedTime: frontmatter.date,
-      images: [
-        {
-          url: ogImage,
-          width: 1200,
-          height: 630,
-          alt: frontmatter.title,
-        },
-      ],
+      ...(ogImage && {
+        images: [
+          {
+            url: ogImage,
+            width: 1200,
+            height: 630,
+            alt: frontmatter.title,
+          },
+        ],
+      }),
     },
 
     twitter: {
       card: "summary_large_image",
       title: frontmatter.title,
       description: frontmatter.summary,
-      images: [ogImage],
+      ...(ogImage && { images: [ogImage] }),
     },
   };
 }

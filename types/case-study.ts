@@ -52,7 +52,7 @@ export type CaseStudyFrontmatter = {
 
   featuredImage: string;
 
-  ogImage: string;
+  ogImage?: string;
 };
 
 export type PublishedCaseStudy = {

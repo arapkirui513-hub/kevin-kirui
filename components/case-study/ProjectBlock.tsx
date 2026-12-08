@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 
+import { LiveBadge } from "@/components/ui/LiveBadge";
 import { TextLink } from "@/components/ui/TextLink";
 
 import type { CaseStudyFrontmatter } from "@/types/case-study";
@@ -55,14 +56,13 @@ export function ProjectBlock({ project }: ProjectBlockProps) {
       <Link
         href={href}
         tabIndex={-1}
-        aria-hidden="true"
         className="group block overflow-hidden rounded-panel border border-line bg-card-strong shadow-[0_1px_2px_rgb(13_14_17/0.04),0_12px_32px_-16px_rgb(13_14_17/0.18)]"
         style={{ backgroundColor: image.background }}
       >
         {/* Height cap keeps square images from towering over the text. */}
         <Image
           src={image.src}
-          alt=""
+          alt={copy?.imageAlt ?? project.title}
           width={image.width}
           height={image.height}
           sizes="(min-width: 1024px) 34rem, 100vw"
@@ -71,9 +71,12 @@ export function ProjectBlock({ project }: ProjectBlockProps) {
       </Link>
 
       <div>
-        <p className="label">
-          {project.category} · {project.year}
-        </p>
+        <div className="flex flex-wrap items-center gap-3">
+          <p className="label">
+            {project.category} · {project.year}
+          </p>
+          {project.demo && <LiveBadge />}
+        </div>
 
         <h3 className="h3 mt-3 md:text-[1.625rem]">{project.title}</h3>
 

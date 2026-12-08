@@ -1,3 +1,5 @@
+import Image from "next/image";
+
 import Section from "@/components/ui/Section";
 import { Container } from "@/components/ui/Container";
 import { Button } from "@/components/ui/Button";
@@ -14,12 +16,25 @@ export function Hero() {
     >
       <Container>
         <div className="mx-auto flex max-w-3xl flex-col items-center text-center">
+          <Image
+            src={site.author.headshot}
+            alt={site.author.name}
+            width={112}
+            height={112}
+            priority
+            className="mb-8 h-24 w-24 rounded-full border-4 border-lilac object-cover md:h-28 md:w-28"
+          />
+
           <h1 className="display">
             Hi, I&apos;m {site.author.name}
           </h1>
 
           <p className="label mt-6 md:mt-8">
             {site.author.role}
+          </p>
+
+          <p className="mt-2 text-sm text-ink-muted md:text-base">
+            {home.hero.subtitle}
           </p>
 
           <p className="mt-5 max-w-2xl text-xl font-medium leading-snug tracking-tight text-ink md:text-2xl">

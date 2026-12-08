@@ -36,8 +36,15 @@ status: Completed
 readingTime: "6 min"
 
 featuredImage: "/images/og/portfolio.jpg"
-ogImage: "/images/og/portfolio.jpg"
 ---
+
+<CaseSummary
+  problem="Similarity-only image retrieval can return images that look or read as related while still showing the wrong equipment. For healthcare content, a visually similar device can still be the wrong device category."
+  built="Built the image processing, retrieval, validation and evaluation pipeline as a FlyRank capstone project. It combines structured vision metadata, semantic embeddings, cosine-similarity retrieval and a validation guard, and every accepted suggestion still goes to human review."
+  result="Across 12 posts and 120 candidates, retrieval reached 60% Precision@10 and accepted suggestions reached 66.67% guarded precision, with 89 of 89 tests passing."
+  limits="Patient monitors scored 20% retrieval Precision@10 and 28.57% guarded precision. Twelve posts across four categories is evidence for this corpus, not a general benchmark. Recall is not reported, and human review remains necessary."
+/>
+
 ## Executive Summary
 
 This engine recommends images for healthcare equipment content. It combines structured vision metadata, semantic embeddings, cosine-similarity retrieval and a validation guard, and every accepted suggestion still goes to human review.
@@ -88,6 +95,18 @@ The mismatch guard applies three checks before a candidate is accepted:
 - subject compatibility
 
 Each candidate ends as `accepted`, `rejected` or `no_confident_match`, and accepted candidates are approved or rejected by a person through the API.
+
+<FlowDiagram
+  title="From image to reviewed suggestion"
+  direction="vertical"
+  steps={[
+    { label: "Image", note: "Equipment image from the verified corpus" },
+    { label: "Vision metadata and embedding", note: "Subject, category, attributes, caption and confidence, plus an image embedding" },
+    { label: "Cosine-similarity retrieval", note: "Candidates ranked against the content post embedding" },
+    { label: "Validation guard", note: "Vision confidence 0.70, similarity 0.65 and subject compatibility" },
+    { label: "Human review", note: "A person approves or rejects each accepted suggestion" }
+  ]}
+/>
 
 ## Technical Implementation
 

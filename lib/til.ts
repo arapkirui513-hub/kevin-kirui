@@ -70,6 +70,11 @@ export function getVisibleTils(
   return getAllTils(dir).filter((til) => showDrafts || !til.frontmatter.draft);
 }
 
+/** True when at least one TIL is published (not a draft), in any environment. */
+export function hasPublishedTils(dir: string = TIL_DIR): boolean {
+  return getAllTils(dir).some((til) => !til.frontmatter.draft);
+}
+
 export function getVisibleTilBySlug(
   slug: string,
   nodeEnv: string | undefined = process.env.NODE_ENV,

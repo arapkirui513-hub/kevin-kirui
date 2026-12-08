@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 
 import { site } from "@/data/site";
@@ -26,13 +27,24 @@ export default function AboutPage() {
   return (
     <Section spacing="spacious">
       <Container>
-        <SectionHeading
-          as="h1"
-          eyebrow="About"
-          title="Healthcare AI Product Systems Specialist"
-          description="I translate breakdowns in clinical workflows into specs engineering teams can build from."
-          divider="heartbeat"
-        />
+        <div className="flex flex-col gap-8 sm:flex-row-reverse sm:items-start sm:justify-between">
+          <Image
+            src={site.author.headshot}
+            alt={site.author.name}
+            width={176}
+            height={176}
+            priority
+            className="h-32 w-32 shrink-0 rounded-full border-4 border-lilac object-cover sm:h-40 sm:w-40 lg:h-44 lg:w-44"
+          />
+
+          <SectionHeading
+            as="h1"
+            eyebrow="About"
+            title="Healthcare AI Product Systems Specialist"
+            description="I translate breakdowns in clinical workflows into specs engineering teams can build from."
+            divider="heartbeat"
+          />
+        </div>
 
         <div className="mt-12 max-w-3xl space-y-6 body">
           <p>
@@ -60,6 +72,20 @@ export default function AboutPage() {
 
           <p>
             I want to work with founders and Heads of Product at early-stage health-tech companies who need someone who can sit between clinical reality and software architecture, and hand back something the engineering team can actually build.
+          </p>
+
+          <p>
+            If you run a hospital biomedical engineering team: I hold a Diploma in Biomedical Engineering (Upgrading) from Kenya Medical Training College (KMTC). On the supervised placements above, I carried out preventive maintenance, fault finding and maintenance record checks. At Tenwek I also helped organise refresher sessions for nurses on BP cuff selection and SpO2 cable handling and cleaning, and prepared a visual guide for them. My{" "}
+            <a
+              href="/cv/Kevin-Kirui-Biomedical-Engineering-CV.pdf"
+              className="underline underline-offset-4"
+            >
+              biomedical engineering CV (PDF)
+            </a>{" "}
+            has the details, and I wrote about equipment fault workflows in{" "}
+            <Link href="/blog/keeping-hospital-equipment-in-service" className="underline underline-offset-4">
+              When a Medical Device Breaks, Where Does the Workflow Break?
+            </Link>
           </p>
 
           <div className="pt-4">
