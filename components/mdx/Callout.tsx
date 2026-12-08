@@ -7,21 +7,18 @@ type CalloutVariant =
   | "decision";
 
 type CalloutProps = {
-  title: string;
+  title?: string;
   children: ReactNode;
   variant?: CalloutVariant;
 };
 
-// Pastel tints for info/decision; success and warning keep a soft green and
-// amber so they still read as their meaning.
-const variantStyles: Record<CalloutVariant, string> = {
-  info: "border-lilac bg-lilac/25",
-
-  success: "border-emerald-300 bg-emerald-50/80",
-
-  warning: "border-amber-300 bg-amber-50/80",
-
-  decision: "border-sky bg-sky/30",
+// Every variant looks the same; the label above the content says what kind
+// of callout it is, so meaning never depends on colour.
+export const calloutLabels: Record<CalloutVariant, string> = {
+  info: "Note",
+  success: "Result",
+  warning: "Limitation",
+  decision: "Design decision",
 };
 
 export function Callout({
@@ -30,12 +27,16 @@ export function Callout({
   variant = "info",
 }: CalloutProps) {
   return (
-    <aside
-      className={`my-8 rounded-card border-l-4 p-6 ${variantStyles[variant]}`}
-    >
-      <h4 className="font-display text-lg font-semibold text-ink">
-        {title}
-      </h4>
+    <aside className="my-8 rounded-panel border border-line bg-card p-6">
+      <p className="text-xs font-semibold uppercase tracking-[0.12em] text-ink-subtle">
+        {calloutLabels[variant]}
+      </p>
+
+      {title ? (
+        <h4 className="mt-2 font-display text-lg font-semibold text-ink">
+          {title}
+        </h4>
+      ) : null}
 
       <div className="mt-3 text-ink">
         {children}
