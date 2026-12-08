@@ -1,9 +1,63 @@
-import { NextRequest, NextResponse } from "next/server";
+import { NextResponse } from "next/server";
+import { isIP } from "node:net";
+
+import { limitContactSubmission } from "@/lib/contact-rate-limit";
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-export async function POST(request: NextRequest) {
-  let body: Record<string, unknown>;
+type ClientIdentifier = {
+  value: string;
+  isFallback: boolean;
+  source: "x-forwarded-for:last" | "x-real-ip" | "shared-fallback";
+  forwardedForEntries: number;
+  selectedMatchesFirstForwardedEntry: boolean | null;
+};
+
+function getClientIdentifier(request: Request): ClientIdentifier {
+  const forwardedFor = request.headers.get("x-forwarded-for");
+
+  if (forwardedFor !== null) {
+    const forwardedIps = forwardedFor.split(",").map((ip) => ip.trim());
+    const forwardedIp = forwardedIps.at(-1) ?? "";
+
+    return isIP(forwardedIp)
+      ? {
+          value: forwardedIp,
+          isFallback: false,
+          source: "x-forwarded-for:last",
+          forwardedForEntries: forwardedIps.length,
+          selectedMatchesFirstForwardedEntry: forwardedIp === forwardedIps[0],
+        }
+      : {
+          value: "unknown",
+          isFallback: true,
+          source: "shared-fallback",
+          forwardedForEntries: forwardedIps.length,
+          selectedMatchesFirstForwardedEntry: null,
+        };
+  }
+
+  const realIp = request.headers.get("x-real-ip")?.trim() ?? "";
+
+  return isIP(realIp)
+    ? {
+        value: realIp,
+        isFallback: false,
+        source: "x-real-ip",
+        forwardedForEntries: 0,
+        selectedMatchesFirstForwardedEntry: null,
+      }
+    : {
+        value: "unknown",
+        isFallback: true,
+        source: "shared-fallback",
+        forwardedForEntries: 0,
+        selectedMatchesFirstForwardedEntry: null,
+      };
+}
+
+export async function POST(request: Request) {
+  let body: unknown;
 
   try {
     body = await request.json();
@@ -14,15 +68,66 @@ export async function POST(request: NextRequest) {
     );
   }
 
-  const name = typeof body.name === "string" ? body.name.trim() : "";
-  const email = typeof body.email === "string" ? body.email.trim() : "";
-  const message = typeof body.message === "string" ? body.message.trim() : "";
+  if (typeof body !== "object" || body === null || Array.isArray(body)) {
+    return NextResponse.json(
+      { error: "Invalid request body." },
+      { status: 400 }
+    );
+  }
+
+  const fields = body as Record<string, unknown>;
+  const name = typeof fields.name === "string" ? fields.name.trim() : "";
+  const email = typeof fields.email === "string" ? fields.email.trim() : "";
+  const message =
+    typeof fields.message === "string" ? fields.message.trim() : "";
   // Honeypot field. Real visitors never see it, so if it's filled the
   // submission came from a bot. We return a fake success and stop.
-  const company = typeof body.company === "string" ? body.company.trim() : "";
+  const company =
+    typeof fields.company === "string" ? fields.company.trim() : "";
 
   if (company) {
     return NextResponse.json({ ok: true });
+  }
+
+  let rateLimit: Awaited<ReturnType<typeof limitContactSubmission>>;
+  try {
+    const clientIdentifier = getClientIdentifier(request);
+    if (process.env.VERCEL_ENV === "preview") {
+      console.info("Contact IP diagnostic:", {
+        source: clientIdentifier.source,
+        forwardedForEntries: clientIdentifier.forwardedForEntries,
+        selectedMatchesFirstForwardedEntry:
+          clientIdentifier.selectedMatchesFirstForwardedEntry,
+        isFallback: clientIdentifier.isFallback,
+      });
+    }
+    rateLimit = await limitContactSubmission(
+      clientIdentifier.value,
+      clientIdentifier.isFallback,
+    );
+  } catch (error) {
+    console.error("Contact form rate limiting failed:", error);
+    return NextResponse.json(
+      {
+        error:
+          "The contact form isn't available right now. Please email directly instead.",
+      },
+      { status: 503 }
+    );
+  }
+
+  if (!rateLimit.success) {
+    return NextResponse.json(
+      { error: "Too many messages. Please try again later." },
+      {
+        status: 429,
+        headers: {
+          "Retry-After": String(
+            Math.max(1, Math.ceil((rateLimit.reset - Date.now()) / 1000))
+          ),
+        },
+      }
+    );
   }
 
   if (!name || name.length > 200) {
@@ -44,6 +149,16 @@ export async function POST(request: NextRequest) {
       { error: "Please enter a message between 10 and 5000 characters." },
       { status: 400 }
     );
+  }
+
+  // Dry-run mode for Preview smoke tests: validation and rate limiting
+  // still run, but no email is sent. Ignored in Production so a stray
+  // variable cannot silently drop real messages.
+  if (
+    process.env.CONTACT_DRY_RUN === "1" &&
+    process.env.VERCEL_ENV !== "production"
+  ) {
+    return NextResponse.json({ ok: true, dryRun: true });
   }
 
   const apiKey = process.env.RESEND_API_KEY;

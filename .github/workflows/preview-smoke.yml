@@ -1,0 +1,149 @@
+name: Preview smoke test
+
+on:
+  deployment_status:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: preview-smoke-${{ github.event.deployment.sha }}
+  cancel-in-progress: true
+
+jobs:
+  # Runs only when the deployed commit is the head of a branch in this
+  # repository. A fork's commit is reachable by SHA through this repository,
+  # but it is never the head of one of its branches.
+  gate:
+    if: >-
+      github.event.deployment_status.state == 'success' &&
+      startsWith(github.event.deployment.environment, 'Preview')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      trusted: ${{ steps.check.outputs.trusted }}
+    steps:
+      - name: Confirm the deployed commit is on a branch of this repository
+        id: check
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          SHA: ${{ github.event.deployment.sha }}
+        run: |
+          count="$(gh api "repos/$REPO/commits/$SHA/branches-where-head" --jq 'length')"
+          if [[ "$count" -gt 0 ]]; then
+            echo "trusted=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::notice::Skipping: $SHA is not the head of any branch in $REPO (fork, or the branch has moved on)."
+            echo "trusted=false" >> "$GITHUB_OUTPUT"
+          fi
+
+  # Lint, type-check and test the deployed code. It is untrusted, so this job
+  # gets no secrets and runs on its own runner.
+  verify:
+    needs: gate
+    if: needs.gate.outputs.trusted == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out deployed commit
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          ref: "${{ github.event.deployment.sha }}"
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5.0.0
+        with:
+          node-version: 24.x
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Type check
+        run: npx tsc --noEmit
+
+      - name: Unit tests
+        run: npm test
+
+      - name: Audit production dependencies
+        run: npm audit --omit=dev
+
+  # A branch may deploy before its smoke scripts have been merged. Check for
+  # trusted scripts without secrets, then skip the secret-bearing job if absent.
+  smoke-preflight:
+    needs: gate
+    if: needs.gate.outputs.trusted == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      available: ${{ steps.check.outputs.available }}
+    steps:
+      - name: Check out scripts from the default branch
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          persist-credentials: false
+          sparse-checkout: scripts
+
+      - name: Check the scripts exist on the default branch
+        id: check
+        env:
+          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+        run: |
+          for script in scripts/reset-preview-limiter.sh scripts/smoke-preview.sh; do
+            if [[ ! -f "$script" ]]; then
+              echo "::notice::Skipping smoke test: $script is not on $DEFAULT_BRANCH yet."
+              echo "available=false" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+          done
+          echo "available=true" >> "$GITHUB_OUTPUT"
+
+  # Holds the secrets. Runs scripts from the default branch only; the
+  # deployment is used only as the URL under test. Script changes on a
+  # branch take effect here only after they merge.
+  smoke:
+    needs: [gate, verify, smoke-preflight]
+    if: >-
+      needs.gate.outputs.trusted == 'true' &&
+      needs.smoke-preflight.outputs.available == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out scripts from the default branch
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          persist-credentials: false
+          sparse-checkout: scripts
+
+      - name: Check Upstash secrets are set
+        env:
+          UPSTASH_PREVIEW_REST_URL: ${{ secrets.UPSTASH_PREVIEW_REST_URL }}
+          UPSTASH_PREVIEW_REST_TOKEN: ${{ secrets.UPSTASH_PREVIEW_REST_TOKEN }}
+        run: |
+          missing=0
+          for name in UPSTASH_PREVIEW_REST_URL UPSTASH_PREVIEW_REST_TOKEN; do
+            if [[ -z "${!name}" ]]; then
+              echo "::error::Repository secret $name is empty or not set. Add it under Settings > Secrets and variables > Actions."
+              missing=1
+            fi
+          done
+          exit "$missing"
+
+      - name: Reset Preview contact rate limit
+        env:
+          UPSTASH_PREVIEW_REST_URL: ${{ secrets.UPSTASH_PREVIEW_REST_URL }}
+          UPSTASH_PREVIEW_REST_TOKEN: ${{ secrets.UPSTASH_PREVIEW_REST_TOKEN }}
+        run: bash scripts/reset-preview-limiter.sh
+
+      - name: Smoke test Preview deployment
+        env:
+          BYPASS: ${{ secrets.VERCEL_AUTOMATION_BYPASS_SECRET }}
+          PREVIEW_URL: ${{ github.event.deployment_status.environment_url }}
+        run: bash scripts/smoke-preview.sh "$PREVIEW_URL"
