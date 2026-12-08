@@ -39,82 +39,87 @@
    Base
    =========================== */
 
-* {
-  box-sizing: border-box;
-}
-
-html {
-  scroll-behavior: smooth;
-  background-color: var(--color-background);
-}
-
-/* The header is sticky from md up (about 80px tall). Keep in-page anchor
-   targets (#projects, table-of-contents headings) clear of it. */
-@media (min-width: 48rem) {
-  html {
-    scroll-padding-top: 6rem;
+/* In the base layer so Tailwind utilities (which live in a layer) can
+   override these. Unlayered CSS always beats layered CSS, which is why
+   e.g. text-on-brand on an <a> used to lose to a { color: inherit }. */
+@layer base {
+  * {
+    box-sizing: border-box;
   }
-}
 
-body {
-  position: relative;
-  margin: 0;
-  min-height: 100vh;
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--color-background);
+  }
 
-  color: var(--color-text);
+  /* The header is sticky from md up (about 80px tall). Keep in-page anchor
+     targets (#projects, table-of-contents headings) clear of it. */
+  @media (min-width: 48rem) {
+    html {
+      scroll-padding-top: 6rem;
+    }
+  }
 
-  font-family: var(--font-body);
-  line-height: 1.6;
+  body {
+    position: relative;
+    margin: 0;
+    min-height: 100vh;
 
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-}
+    color: var(--color-text);
 
-/* Soft pastel backdrop. A fixed layer rather than background-attachment:
-   fixed, which iOS Safari ignores. Blobs stay low-opacity so text over
-   them keeps its contrast. */
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  background-color: var(--palette-base);
-  background-image:
-    radial-gradient(
-      55rem 38rem at 8% -8%,
-      rgb(205 184 217 / 0.5),
-      transparent 65%
-    ),
-    radial-gradient(
-      48rem 34rem at 96% 4%,
-      rgb(188 205 236 / 0.55),
-      transparent 65%
-    ),
-    radial-gradient(
-      52rem 36rem at 70% 108%,
-      rgb(181 173 207 / 0.35),
-      transparent 65%
-    ),
-    radial-gradient(
-      36rem 26rem at 0% 100%,
-      rgb(158 139 161 / 0.14),
-      transparent 70%
-    );
-}
+    font-family: var(--font-body);
+    line-height: 1.6;
 
-img {
-  display: block;
-  max-width: 100%;
-}
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+  }
 
-a {
-  color: inherit;
-  text-decoration: none;
-}
+  /* Soft pastel backdrop. A fixed layer rather than background-attachment:
+     fixed, which iOS Safari ignores. Blobs stay low-opacity so text over
+     them keeps its contrast. */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-color: var(--palette-base);
+    background-image:
+      radial-gradient(
+        55rem 38rem at 8% -8%,
+        rgb(205 184 217 / 0.5),
+        transparent 65%
+      ),
+      radial-gradient(
+        48rem 34rem at 96% 4%,
+        rgb(188 205 236 / 0.55),
+        transparent 65%
+      ),
+      radial-gradient(
+        52rem 36rem at 70% 108%,
+        rgb(181 173 207 / 0.35),
+        transparent 65%
+      ),
+      radial-gradient(
+        36rem 26rem at 0% 100%,
+        rgb(158 139 161 / 0.14),
+        transparent 70%
+      );
+  }
 
-::selection {
-  background: rgb(18 40 234 / 0.16);
+  img {
+    display: block;
+    max-width: 100%;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  ::selection {
+    background: rgb(18 40 234 / 0.16);
+  }
 }
 
 /* ===========================
