@@ -1,4 +1,5 @@
 import { site } from "@/data/site";
+import { generatedOgImagePath } from "@/lib/og-card";
 import type { CaseStudyFrontmatter } from "@/types/case-study";
 
 export function personSchema() {
@@ -56,7 +57,10 @@ export function articleSchema(
 
     description: frontmatter.summary,
 
-    image: `${site.url}${frontmatter.ogImage}`,
+    image: `${site.url}${
+      frontmatter.ogImage ??
+      generatedOgImagePath(`/work/${frontmatter.slug}`)
+    }`,
 
     datePublished: frontmatter.date,
 

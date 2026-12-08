@@ -48,6 +48,9 @@ export async function generateMetadata({
     };
   }
 
+  // Without its own ogImage, the image comes from ./opengraph-image.tsx.
+  const ogImage = caseStudy.frontmatter.ogImage;
+
   return {
     title: caseStudy.frontmatter.title,
     description: caseStudy.frontmatter.summary,
@@ -61,21 +64,23 @@ export async function generateMetadata({
       description: caseStudy.frontmatter.summary,
       url: `/work/${caseStudy.frontmatter.slug}`,
       type: "article",
-      images: [
-        {
-          url: caseStudy.frontmatter.ogImage,
-          width: 1200,
-          height: 630,
-          alt: caseStudy.frontmatter.title,
-        },
-      ],
+      ...(ogImage && {
+        images: [
+          {
+            url: ogImage,
+            width: 1200,
+            height: 630,
+            alt: caseStudy.frontmatter.title,
+          },
+        ],
+      }),
     },
 
     twitter: {
       card: "summary_large_image",
       title: caseStudy.frontmatter.title,
       description: caseStudy.frontmatter.summary,
-      images: [caseStudy.frontmatter.ogImage],
+      ...(ogImage && { images: [ogImage] }),
     },
   };
 }

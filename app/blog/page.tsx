@@ -4,6 +4,7 @@ import Link from "next/link";
 import { Container } from "@/components/ui/Container";
 import Section from "@/components/ui/Section";
 import { getPublishedBlogArticles } from "@/lib/blog";
+import { generatedOgImagePath } from "@/lib/og-card";
 import { hasPublishedTils } from "@/lib/til";
 
 export const metadata = {
@@ -17,9 +18,14 @@ export const metadata = {
 
 type Article = ReturnType<typeof getPublishedBlogArticles>[number];
 
-/** The post's own image: featuredImage first, then its social image. */
-function thumbnail(article: Article): string | undefined {
-  return article.frontmatter.featuredImage ?? article.frontmatter.ogImage;
+/**
+ * The post's own image (featuredImage, then ogImage), or else the generated
+ * Open Graph card from app/blog/[slug]/opengraph-image.tsx.
+ */
+function thumbnail(article: Article): string {
+  const { featuredImage, ogImage, slug } = article.frontmatter;
+
+  return featuredImage ?? ogImage ?? generatedOgImagePath(`/blog/${slug}`);
 }
 
 export default function BlogPage() {
