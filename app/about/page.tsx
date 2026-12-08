@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 
 import { site } from "@/data/site";
 
@@ -43,7 +44,18 @@ export default function AboutPage() {
           </p>
 
           <p>
-            My background is in biomedical engineering, with hands-on experience maintaining and troubleshooting medical equipment inside Kenya&apos;s public referral hospital system. That work is where I learned to read clinical workflows the way an engineer reads a system as a set of states, transitions, and failure points, not as a general process to describe in the abstract.
+            Hospital operations have the same problem. When a medical device breaks, much of the delay sits in the handoffs around it: how the fault is reported, what the technician knows before starting, and whether the ward hears that the device is back in service.{" "}
+            <Link href="/work/maintenance-triage" className="underline underline-offset-4">
+              Maintenance Triage
+            </Link>{" "}
+            is a prototype that adds structure at the reporting stage; it has not been used in a hospital. I wrote about this workflow in{" "}
+            <Link href="/blog/keeping-hospital-equipment-in-service" className="underline underline-offset-4">
+              When a Medical Device Breaks, Where Does the Workflow Break?
+            </Link>
+          </p>
+
+          <p>
+            My foundation is biomedical engineering. I trained at Kenya Medical Training College (KMTC), with supervised placements at Tenwek Hospital, Kenyatta National Hospital and Kisii Teaching and Referral Hospital, where I carried out preventive maintenance, fault-finding and maintenance record checks on equipment from patient monitors and ventilators to mobile X-ray units. That work is where I learned to read clinical workflows the way an engineer reads a system: as a set of states, transitions, and failure points, not as a general process to describe in the abstract.
           </p>
 
           <p>
