@@ -7,7 +7,7 @@ import { getPublishedCaseStudies } from "@/lib/case-studies";
 
 export function FeaturedWork() {
   // Full frontmatter (not CaseStudy) so the blocks get featuredImage and
-  // clinicalSetting. Same filter as getFeaturedCaseStudies().
+  // clinicalSetting.
   const projects = getPublishedCaseStudies()
     .map((study) => study.frontmatter)
     .filter((frontmatter) => frontmatter.featured);

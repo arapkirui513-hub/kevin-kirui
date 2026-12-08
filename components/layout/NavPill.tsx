@@ -4,8 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import clsx from "clsx";
 
-// Defined here rather than in data/navigation.ts: the pill uses its own
-// labels ("Projects" for /work) and order.
+// The site's primary navigation. "Projects" points at /work.
 const items = [
   { label: "About", href: "/about" },
   { label: "Projects", href: "/work" },

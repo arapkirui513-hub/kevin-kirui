@@ -150,7 +150,7 @@ export default async function CaseStudyPage({
               alt={caseStudy.frontmatter.title}
               width={1200}
               height={630}
-              priority
+              preload
               className="h-auto w-full"
             />
           </div>

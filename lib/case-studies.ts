@@ -32,16 +32,6 @@ export function getAllCaseStudies(): readonly CaseStudy[] {
     .map((article) => toCaseStudy(article.frontmatter));
 }
 
-export function getFeaturedCaseStudies(): CaseStudy[] {
-  return getAllMdxCaseStudies()
-    .filter(
-      (article) =>
-        article.frontmatter.published &&
-        article.frontmatter.featured
-    )
-    .map((article) => toCaseStudy(article.frontmatter));
-}
-
 /**
  * Temporary compatibility layer.
  * Existing pages still use this function.
