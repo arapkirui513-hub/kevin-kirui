@@ -12,18 +12,16 @@ type CalloutProps = {
   variant?: CalloutVariant;
 };
 
+// Pastel tints for info/decision; success and warning keep a soft green and
+// amber so they still read as their meaning.
 const variantStyles: Record<CalloutVariant, string> = {
-  info:
-    "border-cyan-200 bg-cyan-50",
+  info: "border-lilac bg-lilac/25",
 
-  success:
-    "border-emerald-200 bg-emerald-50",
+  success: "border-emerald-300 bg-emerald-50/80",
 
-  warning:
-    "border-amber-200 bg-amber-50",
+  warning: "border-amber-300 bg-amber-50/80",
 
-  decision:
-    "border-[var(--color-primary)] bg-slate-50",
+  decision: "border-sky bg-sky/30",
 };
 
 export function Callout({
@@ -33,13 +31,13 @@ export function Callout({
 }: CalloutProps) {
   return (
     <aside
-      className={`my-8 rounded-2xl border-l-4 p-6 ${variantStyles[variant]}`}
+      className={`my-8 rounded-card border-l-4 p-6 ${variantStyles[variant]}`}
     >
-      <h4 className="font-display text-lg font-semibold text-[var(--color-primary)]">
+      <h4 className="font-display text-lg font-semibold text-ink">
         {title}
       </h4>
 
-      <div className="mt-3 text-black/80">
+      <div className="mt-3 text-ink">
         {children}
       </div>
     </aside>

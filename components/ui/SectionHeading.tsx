@@ -34,7 +34,7 @@ export function SectionHeading({
       )}
 
       {description && (
-        <p className="body-lg mt-4 max-w-2xl text-black/70">
+        <p className="body-lg mt-4 max-w-2xl text-ink-muted">
           {description}
         </p>
       )}
