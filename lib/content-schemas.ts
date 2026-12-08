@@ -27,9 +27,13 @@ export const caseStudyFrontmatterSchema = z.object({
   summary: z.string().min(1),
   published: z.boolean(),
   featured: z.boolean(),
+  featuredOrder: z.number().int().positive().optional(),
   date: dateSchema,
   year: z.string().regex(/^\d{4}$/),
-  client: z.string().min(1),
+  // May be empty until filled in (not rendered on any page).
+  client: z.string(),
+  // May be empty: the project page shows a TODO until it is filled in.
+  clinicalSetting: z.string().optional(),
   role: z.array(z.string().min(1)).min(1),
   category: z.string().min(1),
   tags: z.array(z.string().min(1)).min(1),
