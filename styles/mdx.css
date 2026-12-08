@@ -145,3 +145,34 @@
   overflow-wrap: anywhere;
   word-break: break-word;
 }
+
+/* ---------- TIL notes (compact variant) ----------
+   Applied with .case-study-content on /til/[slug] only. */
+
+.til-content {
+  font-size: 1rem;
+  line-height: 1.75;
+}
+
+.til-content > * + * {
+  margin-top: 1.1rem;
+}
+
+.til-content h2 {
+  font-size: 1.375rem;
+  margin-top: 2rem;
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.til-content h3 {
+  font-size: 1.125rem;
+  margin-top: 1.5rem;
+}
+
+.til-content pre {
+  padding: 1rem;
+  border-radius: var(--radius-md);
+  background: rgb(13 14 17 / 0.04);
+  font-size: 0.875rem;
+}

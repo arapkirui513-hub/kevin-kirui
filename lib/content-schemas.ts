@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-const slugSchema = z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/);
+export const slugSchema = z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/);
 const dateSchema = z.iso.date();
 const imageSchema = z
   .string()
@@ -56,6 +56,16 @@ export const blogFrontmatterSchema = z.object({
   readingTime: z.string().min(1),
   featuredImage: imageSchema.optional(),
   ogImage: imageSchema.optional(),
+});
+
+// TIL ("Today I Learned") notes. The slug comes from the filename, so there
+// is no slug field. Drafts are shown in development only (see lib/til.ts).
+export const tilFrontmatterSchema = z.object({
+  title: z.string().trim().min(1),
+  date: dateSchema,
+  tags: z.array(z.string().trim().min(1)).min(1),
+  summary: z.string().trim().min(1),
+  draft: z.boolean().default(false),
 });
 
 export function parseFrontmatter<T>(
