@@ -2,6 +2,7 @@ import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 
+import { Callout, calloutLabels } from "@/components/mdx/Callout";
 import { CaseSummary, type CaseSummaryProps } from "@/components/mdx/CaseSummary";
 import { Figure } from "@/components/mdx/Figure";
 import { FlowDiagram, type FlowDiagramProps } from "@/components/mdx/FlowDiagram";
@@ -14,6 +15,54 @@ function render(element: Parameters<typeof renderToStaticMarkup>[0]) {
 function countOf(haystack: string, needle: string) {
   return haystack.split(needle).length - 1;
 }
+
+type CalloutOptions = Omit<Parameters<typeof Callout>[0], "children">;
+
+function renderCallout(props: CalloutOptions) {
+  return render(
+    createElement(Callout, props as Parameters<typeof Callout>[0], "Body"),
+  );
+}
+
+describe("<Callout>", () => {
+  it.each([
+    ["warning", "Limitation"],
+    ["decision", "Design decision"],
+    ["info", "Note"],
+    ["success", "Result"],
+  ] as const)("labels the %s variant as %s", (variant, label) => {
+    const html = renderCallout({ variant });
+
+    expect(calloutLabels[variant]).toBe(label);
+    expect(html).toContain(`>${label}</p>`);
+    expect(html).toContain("Body");
+  });
+
+  it("defaults to the Note label", () => {
+    expect(renderCallout({})).toContain(">Note</p>");
+  });
+
+  it("keeps a title under the label and leaves it out when absent", () => {
+    const withTitle = renderCallout({ variant: "warning", title: "Main weakness" });
+    const withoutTitle = renderCallout({ variant: "warning" });
+
+    expect(withTitle.indexOf(">Limitation</p>")).toBeLessThan(
+      withTitle.indexOf("Main weakness"),
+    );
+    expect(withTitle).toContain("<h4");
+    expect(withoutTitle).not.toContain("<h4");
+  });
+
+  it("uses the same neutral styling for every variant", () => {
+    const classes = (["warning", "decision", "info", "success"] as const).map(
+      (variant) => renderCallout({ variant }).match(/<aside class="([^"]+)"/)?.[1],
+    );
+
+    expect(new Set(classes).size).toBe(1);
+    expect(classes[0]).toContain("border-line");
+    expect(classes[0]).not.toMatch(/amber|emerald|sky|lilac|border-l-4/);
+  });
+});
 
 describe("<Figure>", () => {
   it.each([

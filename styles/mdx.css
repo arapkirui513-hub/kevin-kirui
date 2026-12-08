@@ -52,9 +52,44 @@
 
 /* ---------- Lists ---------- */
 
+/* Markers hang outside the text column: list text shares the left edge of
+   paragraphs and callouts, and the bullets and numbers sit in the margin
+   (the Container's side padding keeps them on screen at 375px). */
 .case-study-content ul,
 .case-study-content ol {
-  padding-left: 1.5rem;
+  padding-left: 0;
+  list-style-position: outside;
+}
+
+.case-study-content ul {
+  list-style-type: disc;
+}
+
+.case-study-content ol {
+  list-style-type: decimal;
+}
+
+.case-study-content li::marker {
+  color: var(--color-subtle);
+}
+
+/* Nested lists indent so their markers hang inside the parent item's text. */
+.case-study-content li > ul,
+.case-study-content li > ol {
+  margin-top: .5rem;
+  padding-left: 1.25em;
+}
+
+.case-study-content li > ul {
+  list-style-type: circle;
+}
+
+/* On narrow screens the side padding fits one-digit numbers; give lists
+   that reach "10." a little extra room so the marker is not cut off. */
+@media (max-width: 40rem) {
+  .case-study-content ol:has(> li:nth-child(10)) {
+    padding-left: 0.6em;
+  }
 }
 
 .case-study-content li + li {
