@@ -1,0 +1,124 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+
+import { MDXContent } from "@/components/mdx/MDXContent";
+import { Container } from "@/components/ui/Container";
+import Section from "@/components/ui/Section";
+import { site } from "@/data/site";
+import { getVisibleTilBySlug, getVisibleTils } from "@/lib/til";
+
+export const dynamicParams = false;
+
+type TilPageProps = {
+  params: Promise<{
+    slug: string;
+  }>;
+};
+
+export function generateStaticParams() {
+  return getVisibleTils().map((til) => ({
+    slug: til.slug,
+  }));
+}
+
+export async function generateMetadata({
+  params,
+}: TilPageProps): Promise<Metadata> {
+  const { slug } = await params;
+  const til = getVisibleTilBySlug(slug);
+
+  if (!til) {
+    return {
+      title: "Note Not Found",
+    };
+  }
+
+  const { frontmatter } = til;
+  const url = `/til/${slug}`;
+
+  return {
+    title: frontmatter.title,
+    description: frontmatter.summary,
+    keywords: frontmatter.tags,
+
+    alternates: {
+      canonical: url,
+    },
+
+    // Drafts only render outside production; keep them out of any index.
+    ...(frontmatter.draft ? { robots: { index: false, follow: false } } : {}),
+
+    openGraph: {
+      title: frontmatter.title,
+      description: frontmatter.summary,
+      url,
+      type: "article",
+      publishedTime: frontmatter.date,
+      tags: frontmatter.tags,
+      images: [
+        {
+          url: site.seo.defaultImage,
+          width: 1200,
+          height: 630,
+          alt: frontmatter.title,
+        },
+      ],
+    },
+
+    twitter: {
+      card: "summary_large_image",
+      title: frontmatter.title,
+      description: frontmatter.summary,
+      images: [site.seo.defaultImage],
+    },
+  };
+}
+
+export default async function TilPage({ params }: TilPageProps) {
+  const { slug } = await params;
+  const til = getVisibleTilBySlug(slug);
+
+  if (!til) {
+    notFound();
+  }
+
+  const { frontmatter, content } = til;
+
+  return (
+    <Section spacing="regular">
+      <Container>
+        <header className="mx-auto max-w-3xl">
+          <Link
+            href="/til"
+            className="font-mono text-xs uppercase tracking-[0.14em] opacity-60 transition-opacity hover:opacity-100"
+          >
+            ← Today I Learned
+          </Link>
+
+          <h1 className="mt-5 font-display text-3xl font-semibold tracking-tight leading-tight md:text-4xl">
+            {frontmatter.title}
+          </h1>
+
+          <div className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-2 font-mono text-xs opacity-60">
+            <time dateTime={frontmatter.date}>{frontmatter.date}</time>
+            {frontmatter.draft ? (
+              <span className="rounded-full bg-lilac/60 px-2 py-0.5 uppercase tracking-[0.12em] text-ink">
+                Draft
+              </span>
+            ) : null}
+            <ul className="flex flex-wrap gap-2" aria-label="Tags">
+              {frontmatter.tags.map((tag) => (
+                <li key={tag}>#{tag}</li>
+              ))}
+            </ul>
+          </div>
+        </header>
+
+        <div className="mx-auto mt-10 max-w-3xl">
+          <MDXContent source={content} className="case-study-content til-content" />
+        </div>
+      </Container>
+    </Section>
+  );
+}

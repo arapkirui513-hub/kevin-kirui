@@ -4,12 +4,15 @@ import { Callout } from "./Callout";
 import { MetricCard } from "./MetricCard";
 import { MetricGrid } from "./MetricGrid";
 import { Figure } from "./Figure";
+import { FlowDiagram } from "./FlowDiagram";
 import type { ReactNode } from "react";
 
+import { remarkLiteralProps } from "@/lib/mdx-literal-props";
 import { slugify } from "@/lib/slugify";
 
 type MDXContentProps = {
   source: string;
+  className?: string;
 };
 
 type HeadingProps = {
@@ -39,22 +42,46 @@ function H3({ children }: HeadingProps) {
 const components = {
   Callout,
   Figure,
+  FlowDiagram,
   MetricCard,
   MetricGrid,
   h2: H2,
   h3: H3,
 };
 
-export async function MDXContent({
-  source,
-}: MDXContentProps) {
+// Components that may receive plain-data attribute expressions such as
+// steps={[...]}. Every other component keeps next-mdx-remote's default of
+// stripping attribute expressions (see lib/mdx-literal-props.ts).
+const LITERAL_PROP_COMPONENTS = ["FlowDiagram"] as const;
+
+export async function compileContent(source: string) {
   const { content } = await compileMDX({
     source,
     components,
+    options: {
+      // remarkLiteralProps takes over expression blocking; dangerous-call
+      // blocking stays on as a second check.
+      blockJS: false,
+      blockDangerousJS: true,
+      mdxOptions: {
+        remarkPlugins: [
+          [remarkLiteralProps, { allow: LITERAL_PROP_COMPONENTS }],
+        ],
+      },
+    },
   });
 
+  return content;
+}
+
+export async function MDXContent({
+  source,
+  className = "case-study-content",
+}: MDXContentProps) {
+  const content = await compileContent(source);
+
   return (
-    <article className="case-study-content">
+    <article className={className}>
       {content}
     </article>
   );

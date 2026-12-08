@@ -32,6 +32,16 @@ export default function BlogPage() {
             Practical write-ups on backend engineering, AI systems,
             reliability, and the engineering decisions behind my projects.
           </p>
+
+          <p className="mt-6 font-mono text-sm opacity-75">
+            Short notes:{" "}
+            <Link
+              href="/til"
+              className="underline underline-offset-4 transition-opacity hover:opacity-70"
+            >
+              Today I Learned →
+            </Link>
+          </p>
         </div>
 
         <div className="mt-16 grid gap-8">

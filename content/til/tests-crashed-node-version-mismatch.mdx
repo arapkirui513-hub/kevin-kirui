@@ -1,0 +1,36 @@
+---
+title: "Tests crashed because my Node version didn't match the project"
+date: "2026-12-08"
+tags: ["node", "testing", "tooling"]
+summary: "My Vitest test files crashed on load until I switched from Node 26 to the Node 24 the project requires."
+draft: true
+---
+
+The project's `package.json` sets the Node version it needs:
+
+```json
+"engines": {
+  "node": "24.x"
+}
+```
+
+I had Node 26 installed.
+
+npm showed an `EBADENGINE` warning. That warning was the clue: my Node version did not match the one in `engines`.
+
+Then the Vitest test files crashed on load.
+
+## The fix
+
+I switched to Node 24 with fnm:
+
+```bash
+fnm use 24
+node -v
+```
+
+After that, the tests ran again: 21/21 passing.
+
+## What I learned
+
+An `EBADENGINE` warning is worth reading. It told me about the version mismatch before the tests crashed.
