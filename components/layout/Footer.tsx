@@ -1,5 +1,6 @@
 import Link from "next/link";
 
+import { verifyUrl } from "@/components/certificates/certificate-list";
 import { Container } from "@/components/ui/Container";
 import { HeartbeatDivider } from "@/components/ui/HeartbeatDivider";
 import { site } from "@/data/site";
@@ -31,7 +32,7 @@ export function Footer() {
           <div className="flex flex-col items-start gap-5 md:items-end">
             {/* FlyRank verified credential */}
             <a
-              href="https://internship.flyrank.ai/verify?id=FR-D11-6E49A-BC453&first_name=Kevin"
+              href={verifyUrl("FR-D11-6E49A-BC453")}
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Verify Kevin Kirui's FlyRank AI Internship credential FR-D11-6E49A-BC453"
