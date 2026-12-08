@@ -2,6 +2,8 @@ export const home = {
   hero: {
     eyebrow: "Healthcare AI Product Systems Specialist",
 
+    subtitle: "Backend and data engineer · Biomedical engineering technologist",
+
     title:
       "I design systems around workflows, not just software.",
 

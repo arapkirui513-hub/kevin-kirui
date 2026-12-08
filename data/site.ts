@@ -9,6 +9,7 @@ export const site = {
   author: {
     name: "Kevin Kirui",
     role: "Healthcare AI Product Systems Specialist",
+    headshot: "/images/kevin-kirui-headshot.webp",
     email: "arapkirui513@gmail.com",
   },
 

@@ -7,8 +7,8 @@ export default function HomePage() {
   return (
     <>
       <Hero />
-      <About />
       <FeaturedWork />
+      <About />
       <CTA />
     </>
   );

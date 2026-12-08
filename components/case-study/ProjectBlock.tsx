@@ -55,14 +55,13 @@ export function ProjectBlock({ project }: ProjectBlockProps) {
       <Link
         href={href}
         tabIndex={-1}
-        aria-hidden="true"
         className="group block overflow-hidden rounded-panel border border-line bg-card-strong shadow-[0_1px_2px_rgb(13_14_17/0.04),0_12px_32px_-16px_rgb(13_14_17/0.18)]"
         style={{ backgroundColor: image.background }}
       >
         {/* Height cap keeps square images from towering over the text. */}
         <Image
           src={image.src}
-          alt=""
+          alt={copy?.imageAlt ?? project.title}
           width={image.width}
           height={image.height}
           sizes="(min-width: 1024px) 34rem, 100vw"

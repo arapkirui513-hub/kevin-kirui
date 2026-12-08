@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Container } from "@/components/ui/Container";
 import Section from "@/components/ui/Section";
 import { getPublishedBlogArticles } from "@/lib/blog";
+import { hasPublishedTils } from "@/lib/til";
 
 export const metadata = {
   title: "Technical Blog",
@@ -15,6 +16,7 @@ export const metadata = {
 
 export default function BlogPage() {
   const articles = getPublishedBlogArticles();
+  const showTilLink = hasPublishedTils();
 
   return (
     <Section spacing="spacious">
@@ -33,15 +35,17 @@ export default function BlogPage() {
             reliability, and the engineering decisions behind my projects.
           </p>
 
-          <p className="mt-6 font-mono text-sm opacity-75">
-            Short notes:{" "}
-            <Link
-              href="/til"
-              className="underline underline-offset-4 transition-opacity hover:opacity-70"
-            >
-              Today I Learned →
-            </Link>
-          </p>
+          {showTilLink ? (
+            <p className="mt-6 font-mono text-sm opacity-75">
+              Short notes:{" "}
+              <Link
+                href="/til"
+                className="underline underline-offset-4 transition-opacity hover:opacity-70"
+              >
+                Today I Learned →
+              </Link>
+            </p>
+          ) : null}
         </div>
 
         <div className="mt-16 grid gap-8">

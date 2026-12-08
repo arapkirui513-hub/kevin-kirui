@@ -11,6 +11,8 @@ export type ProjectImage = {
 };
 
 export type ProjectCopy = {
+  /** Alt text for the project image (screenshot or featuredImage). */
+  imageAlt: string;
   contribution: string;
   summary: string;
   /** True when summary reports a measured outcome, not a description. */
@@ -21,6 +23,8 @@ export type ProjectCopy = {
 
 export const projectCopy: Record<string, ProjectCopy> = {
   "ai-image-content-matching": {
+    imageAlt:
+      "AI Image Understanding and Content Matching Engine precision by equipment category chart",
     contribution:
       "Built the image processing, retrieval, validation and evaluation pipeline as a FlyRank capstone project.",
     summary:
@@ -33,6 +37,7 @@ export const projectCopy: Record<string, ProjectCopy> = {
     },
   },
   "clinical-workflow-signal-audit": {
+    imageAlt: "Clinical Workflow Signal Audit ICU dashboard overview",
     contribution:
       "Scoped, designed, and built the workflow audit and analysis.",
     summary:
@@ -45,6 +50,7 @@ export const projectCopy: Record<string, ProjectCopy> = {
     },
   },
   "kenya-health-dashboard": {
+    imageAlt: "Kenya Health Facilities Dashboard Health Need Index",
     contribution:
       "Designed and built the county-level planning and analytics tool.",
     summary:
@@ -56,6 +62,7 @@ export const projectCopy: Record<string, ProjectCopy> = {
     },
   },
   "maintenance-reporting-pipeline": {
+    imageAlt: "Biomedical Maintenance Reporting Pipeline PDF report preview",
     contribution:
       "Built the PDF report pipeline and the background job system that runs it.",
     summary:
@@ -67,12 +74,15 @@ export const projectCopy: Record<string, ProjectCopy> = {
     },
   },
   "maintenance-triage": {
+    imageAlt:
+      "Biomedical Maintenance Triage workflow from maintenance report to operational team",
     contribution:
       "Designed and built the maintenance classification and routing pipeline as a FlyRank internship assignment.",
     summary:
       "Classifies biomedical equipment maintenance reports into structured routing decisions, assigning equipment type, issue, urgency, and responsible team.",
   },
   "remote-healthai-role-matcher": {
+    imageAlt: "Remote HealthAI Role Matcher workflow diagram",
     contribution:
       "Designed and built the multi-source scraping, scoring, and ranking pipeline.",
     summary:
