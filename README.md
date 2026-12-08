@@ -1,6 +1,6 @@
 # Kevin Kirui
 
-**Healthcare Workflow & AI Systems Specialist**
+**Healthcare AI Product Systems Specialist**
 
 ![Next.js](https://img.shields.io/badge/Next.js-16-black)
 ![TypeScript](https://img.shields.io/badge/TypeScript-5-blue)
@@ -21,41 +21,43 @@ It showcases healthcare software projects, technical case studies, and the engin
 
 ## Featured Projects
 
+The same four projects, in the same order, as on the site's home page.
+
 ### Clinical Workflow Signal Audit
 
-Models how clinical signals move through ICU workflows using synthetic patient data.
-
-The project measures the time between patient deterioration signals and clinical actions to identify escalation delays, missing documentation, and workflow bottlenecks.
+Models how clinical signals move through ICU workflows using synthetic data, from signal generation to detection, acknowledgement and action.
 
 **Highlights**
 
-- Signal-to-action latency analysis
-- Escalation pathway modelling
-- Workflow bottleneck identification
-- Synthetic ICU dataset
+- 500 synthetic ICU workflow events
+- 36-minute median signal-to-action time
+- 63.8% SLA compliance, 181 breaches
+- Every metric regenerated from the repository
 
-**Case Study**
+**Links**
 
+Case Study:
 https://kevin-kirui.vercel.app/work/clinical-workflow-signal-audit
+
+Live Demo:
+https://workflow-signal-audit.lovable.app
 
 ---
 
 ### Kenya Health Facilities Dashboard
 
-Transforms fragmented Kenyan health facility data into county-level planning insights through interactive analytics and population-adjusted access metrics.
-
-Built to turn fragmented facility registry data into operational insights for health planning.
+A county-level planning tool built on 10,483 health facility records from Kenya's public facility data, combined with county population statistics and KDHS 2022 indicators.
 
 **Highlights**
 
-- 10,483 health facilities analysed
-- County comparison dashboard
-- Population-adjusted access metrics
-- Public REST API with Swagger documentation
+- County comparison and population-adjusted access analysis
+- Planning Priority Index and Health Need Index
+- Public REST API with documented endpoints
+- Mobile PageSpeed raised from 56 to 95; dashboard JavaScript reduced from about 435 kB to 48 kB
 
 **Links**
 
-Portfolio Case Study:
+Case Study:
 https://kevin-kirui.vercel.app/work/kenya-health-dashboard
 
 Live Dashboard:
@@ -66,22 +68,60 @@ https://kenya-health-dashboard-api.onrender.com/docs
 
 ---
 
-### Remote HealthAI Role Matcher
+### Biomedical Maintenance Triage
 
-Collects, structures, and ranks remote healthcare AI opportunities using a reproducible evaluation workflow.
-
-The scoring workflow reduced an initial collection of 385 opportunities to a shortlist of 10 roles for detailed review.
+A bounded LLM workflow that classifies biomedical equipment maintenance reports into structured routing decisions: equipment type, issue type, urgency, assigned team, confidence and reason. Built as a FlyRank internship assignment.
 
 **Highlights**
 
-- 385 roles collected
-- 10 shortlisted opportunities
-- Structured evaluation framework
-- AI-assisted role analysis
+- 8 of 8 evaluation cases matched on every checked field
+- 15 of 15 reliability regression tests passing
+- One repair attempt, then quarantine, for invalid model output
+- Prototype, not deployed
 
 **Case Study**
 
+https://kevin-kirui.vercel.app/work/maintenance-triage
+
+---
+
+### AI Image Understanding and Content Matching Engine
+
+Recommends images for healthcare equipment content using vision metadata, embeddings, cosine-similarity retrieval and a validation guard, with human review of every accepted suggestion. Built as a FlyRank capstone project.
+
+**Highlights**
+
+- 60% retrieval Precision@10 across 12 posts and 120 candidates
+- 66.67% guarded precision on accepted suggestions
+- 89 of 89 tests passing
+- Patient-monitor matching remains weak at 28.57%
+
+**Case Study**
+
+https://kevin-kirui.vercel.app/work/ai-image-content-matching
+
+---
+
+## More Case Studies
+
+### Biomedical Maintenance Reporting Pipeline
+
+Turns 200 synthetic maintenance records into an A4 PDF report, then runs the pipeline as Inngest background jobs with 202 Accepted, retries, idempotency and a concurrency limit of 2.
+
+https://kevin-kirui.vercel.app/work/maintenance-reporting-pipeline
+
+### Remote HealthAI Role Matcher
+
+Collects remote healthcare AI roles from six job sources, classifies and scores them with deterministic rules, and delivers prioritised outputs to Google Sheets and Telegram.
+
 https://kevin-kirui.vercel.app/work/remote-healthai-role-matcher
+
+---
+
+## Writing
+
+- Technical blog: https://kevin-kirui.vercel.app/blog
+- Today I Learned notes: https://kevin-kirui.vercel.app/til
 
 ---
 
@@ -117,19 +157,22 @@ https://github.com/arapkirui513-hub/kevin-kirui/tree/main/docs
 - React
 - TypeScript
 - Tailwind CSS
-- Framer Motion
 
 ### Content
 - MDX
 - next-mdx-remote
 - @mdx-js/react
 - gray-matter
+- Zod (frontmatter validation)
 
 ### SEO
 - Next.js Metadata API
 - JSON-LD
-- Open Graph
+- Open Graph, with generated images from `next/og`
 - Schema.org
+
+### Testing
+- Vitest
 
 ### Deployment
 - Vercel
@@ -138,7 +181,7 @@ https://github.com/arapkirui513-hub/kevin-kirui/tree/main/docs
 
 ## Repository Highlights
 
-- Three healthcare software case studies
+- Six case studies, a technical blog and Today I Learned notes
 - Twelve-document engineering handbook
 - Architecture Decision Records (ADRs)
 - Git-traceable engineering journal
@@ -152,7 +195,7 @@ https://github.com/arapkirui513-hub/kevin-kirui/tree/main/docs
 ```text
 app/            Application routes, layouts, and page components
 components/     Reusable React components organized by domain
-content/        MDX case studies and published content
+content/        MDX case studies, blog posts and TIL notes
 data/           Site configuration and shared metadata
 docs/           Portfolio Engineering Handbook and ADRs
 lib/            Utilities and application logic
