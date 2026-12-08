@@ -45,7 +45,7 @@ export default function ContactPage() {
               rel="noopener noreferrer"
               className="mt-4 inline-block"
             >
-              Book a call →
+              Book a call
             </TextLink>
           </div>
 
