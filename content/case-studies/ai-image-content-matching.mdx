@@ -1,0 +1,163 @@
+---
+title: "AI Image Understanding & Content Matching Engine"
+slug: "ai-image-content-matching"
+
+summary: "An image understanding and content matching engine for healthcare equipment content that keeps retrieval separate from validation and keeps human review in the loop."
+
+published: true
+featured: true
+featuredOrder: 4
+
+date: "2026-09-22"
+year: "2026"
+
+client: "FlyRank Capstone Project"
+clinicalSetting: "Healthcare equipment content (not clinical AI)"
+
+role:
+  - Healthcare Workflow & AI Systems Designer
+
+category: AI Systems
+
+tags:
+  - Node.js
+  - Express
+  - PostgreSQL
+  - Gemini
+  - Groq
+  - Semantic Embeddings
+  - Evaluation
+  - Docker
+
+repository: "https://github.com/arapkirui513-hub/flyrank-capstone-image-relevance"
+
+status: Completed
+
+readingTime: "6 min"
+
+featuredImage: "/images/og/portfolio.jpg"
+ogImage: "/images/og/portfolio.jpg"
+---
+## Executive Summary
+
+This engine recommends images for healthcare equipment content. It combines structured vision metadata, semantic embeddings, cosine-similarity retrieval and a validation guard, and every accepted suggestion still goes to human review.
+
+<Callout
+  title="Safety boundary"
+  variant="warning"
+>
+
+This is a content-matching system, not a clinical AI system. It does not diagnose patients, interpret clinical images for patient care, recommend treatment, diagnose equipment faults, or replace biomedical engineering judgment or clinical review.
+
+</Callout>
+
+## Problem
+
+Similarity-only image retrieval can return images that look or read as related while still showing the wrong equipment. For healthcare content that distinction matters: a visually similar device can still be the wrong device category.
+
+The system is built for teams producing healthcare equipment content who need a structured way to process equipment images, extract metadata, retrieve related candidates, reject incompatible ones, review what is accepted, and track AI usage and cost.
+
+## Approach
+
+The central decision was to separate **retrieval** from **validation**.
+
+The matching service answers one question: which images are semantically similar to this content? The mismatch guard then asks a second: is this candidate compatible enough to accept?
+
+Keeping the two stages apart means retrieval quality can be measured separately from validation behaviour. It also makes failures easier to diagnose. A bad result can be traced to retrieval, vision classification, thresholding or subject compatibility instead of being treated as one undifferentiated matching failure.
+
+## System Design
+
+```text
+Image
+  → processing job
+  → vision metadata
+      (subject, category, attributes, caption, confidence)
+  → image embedding
+  → content post
+  → post embedding
+  → cosine-similarity retrieval
+  → mismatch guard
+  → human review
+  → approved / rejected suggestion
+```
+
+The mismatch guard applies three checks before a candidate is accepted:
+
+- vision confidence threshold: `0.70`
+- similarity threshold: `0.65`
+- subject compatibility
+
+Each candidate ends as `accepted`, `rejected` or `no_confident_match`, and accepted candidates are approved or rejected by a person through the API.
+
+## Technical Implementation
+
+- **REST API** in Express for images, image-processing jobs, posts, embeddings and suggestions, with separate approve and reject endpoints.
+- **Provider contracts.** Vision analysis sits behind a common `VisionProvider` interface with Gemini and Groq implementations; embeddings use a Gemini provider. Provider-specific code stays out of the matching and validation logic.
+- **Structured metadata.** Vision output is validated against a schema before it is stored, so downstream services get predictable fields.
+- **Background processing.** Corpus processing runs as a job (`pending → running → completed / failed`) that tracks progress, failures, retries, AI usage and estimated cost. Ingestion is idempotent by filename.
+- **AI cost logging.** Every AI operation can record provider, model, tokens, duration, estimated cost, success or failure, and the associated job.
+- **PostgreSQL** stores images, metadata, embeddings, posts, suggestions, reviews, jobs and cost logs, with constraints that prevent duplicate corpus entries.
+
+The verified corpus holds 43 images across four equipment categories: patient monitors, defibrillators, sterilizers and hospital beds. Three GPL-licensed sterilizer images were excluded and replaced with verified public-domain Wikimedia Commons images.
+
+## Results
+
+The latest evaluation covered three posts for each of the four categories.
+
+<MetricGrid>
+
+<MetricCard
+  label="Posts Evaluated"
+  value="12"
+  description="Three per equipment category"
+/>
+
+<MetricCard
+  label="Candidates Evaluated"
+  value="120"
+  description="Ranked retrieval candidates"
+/>
+
+<MetricCard
+  label="Retrieval Precision@10"
+  value="60%"
+  description="72 retrieved true positives"
+/>
+
+<MetricCard
+  label="Guarded Precision"
+  value="66.67%"
+  description="30 of 45 accepted suggestions were correct"
+/>
+
+<MetricCard
+  label="Automated Tests"
+  value="89 / 89"
+  description="Passing on Node's built-in test runner"
+/>
+
+</MetricGrid>
+
+By category, retrieval Precision@10 and guarded precision were: defibrillator 80% and 100%, hospital bed 40% and 100%, patient monitor 20% and 28.57%, sterilizer 100% and 100%. The validation guard improves precision for three of the four categories. The tests cover subject normalisation, metadata validation, cosine similarity, guard behaviour, persistence, job lifecycle, retries, cost logging and the provider contracts.
+
+## Limitations
+
+<Callout
+  title="Patient-monitor matching is the main weakness"
+  variant="warning"
+>
+
+Patient monitors scored 20% retrieval Precision@10 and 28.57% guarded precision. The vision model confidently classifies some hard negatives as patient monitors, and because subject compatibility is one of the guard's checks, that agreement can let visually weaker candidates through. The limitation is documented rather than hidden by tuning thresholds against the evaluation set.
+
+</Callout>
+
+- **Small evaluation set.** Twelve posts across four categories is evidence for this corpus, not a general benchmark for healthcare image retrieval.
+- **Four categories only.** A broader equipment vocabulary would need more categories.
+- **Recall is not reported,** because the evaluation does not guarantee that every labelled positive appears in the candidate set.
+- **Human review remains necessary.** An accepted suggestion is not proof that an image suits every publishing context.
+
+AI-assisted development was used for code generation, debugging, test design and documentation. What is reported as verified comes from local execution, the test suite, corpus integrity checks and evaluation runs.
+
+## What I'd Do Next
+
+Improve subject-level discrimination for patient-monitor candidates, rather than simply tuning thresholds against the current evaluation set.

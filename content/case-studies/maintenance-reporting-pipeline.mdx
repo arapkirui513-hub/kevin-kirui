@@ -1,0 +1,141 @@
+---
+title: "Biomedical Maintenance Reporting Pipeline"
+slug: "maintenance-reporting-pipeline"
+
+summary: "A pipeline that turns biomedical equipment maintenance records into an A4 PDF report, then runs it as durable background jobs with retries, failure handling and idempotency."
+
+published: true
+featured: false
+
+date: "2026-09-17"
+year: "2026"
+
+client: ""
+clinicalSetting: "Biomedical equipment maintenance (synthetic data)"
+
+role:
+  - Healthcare Workflow & AI Systems Designer
+
+category: Backend Systems
+
+tags:
+  - Python
+  - FastAPI
+  - SQLite
+  - Playwright
+  - Inngest
+  - Background Jobs
+
+repository: "https://github.com/arapkirui513-hub/healthcare-report-job-queue"
+
+status: Completed
+
+readingTime: "5 min"
+
+featuredImage: "/images/og/portfolio.jpg"
+ogImage: "/images/og/portfolio.jpg"
+---
+## Executive Summary
+
+This project is built in two parts. The first is a synchronous pipeline that queries biomedical equipment maintenance data, renders an A4 PDF report, stores it and serves it through an API link. The second runs the same pipeline as Inngest background jobs: the API accepts a request quickly, the work happens in the background, and the client polls for status.
+
+Source code: [report generator](https://github.com/arapkirui513-hub/biomedical-report-generator) and [background job queue](https://github.com/arapkirui513-hub/healthcare-report-job-queue).
+
+<Callout
+  title="Synthetic data"
+  variant="info"
+>
+
+The dataset is 200 deterministic synthetic maintenance records. It is not production hospital data and should not be read as measured clinical or operational statistics.
+
+</Callout>
+
+## Part 1: Query, Render, Store, Serve
+
+```text
+POST /reports
+  → query SQLite maintenance data
+  → aggregate report data
+  → build HTML
+  → Playwright + Google Chrome
+  → A4 PDF stored as reports/<id>.pdf
+  → JSON with report ID and file link
+```
+
+The report contains total reports, average confidence, the top five equipment types, an urgency breakdown, and the full table of all 200 records. The table repeats its header on every page and keeps rows from splitting across page breaks.
+
+Design choices in this part:
+
+- **Store and link.** The API returns a report ID and a file URL, and `GET /reports/{id}/file` serves the PDF. PDF bytes never travel inside the JSON response.
+- **Database ID as filename.** The report ID is reserved in SQLite before rendering, so the file can be named after it. If generation fails, the temporary record and any partial file are cleaned up.
+- **Same-day idempotency.** A normal request returns the existing report for the day with HTTP 200. Sending `{"force": true}` generates a new one with HTTP 201.
+- **Clear errors.** The API distinguishes a report that does not exist from a report whose file is missing on disk.
+
+## Part 2: Background Jobs with Inngest
+
+```text
+POST /reports
+  → 202 Accepted {id, topic, status: pending}
+  → Inngest event: report/requested
+  → make-report → build-report (the Part 1 pipeline)
+      success → done
+      failure → retry → retry → on_failure → failed
+
+GET /reports/{id} → pending | done | failed
+```
+
+- **Accept fast.** Valid requests return `202 Accepted` with a `pending` status before the report is built. Requests without a topic are rejected with `400` and no background event is sent.
+- **Retries and failure handling.** `make-report` retries twice after the first attempt. A final failure is handled by an `on_failure` function that marks the report `failed`.
+- **Idempotency.** The report ID is the Inngest idempotency key, so a duplicate event for the same report does not start another run within the 24-hour window. A status guard adds a second layer: `done` and `failed` reports return their recorded result instead of rebuilding.
+- **Concurrency limit of 2.** At most two reports build at once, so extra jobs wait instead of overloading the service.
+- **Restart recovery.** In a three-step test, the FastAPI process was stopped mid-run and restarted. The run resumed from its checkpoint without repeating the completed first step.
+- **Cron heartbeat.** A scheduled function counts pending, completed and failed reports every minute.
+
+## Results
+
+<MetricGrid>
+
+<MetricCard
+  label="Synthetic Records"
+  value="200"
+  description="Maintenance reports in the dataset"
+/>
+
+<MetricCard
+  label="Report Length"
+  value="5 pages"
+  description="A4 PDF from the full dataset"
+/>
+
+<MetricCard
+  label="Retries"
+  value="2"
+  description="After the first attempt, then failed"
+/>
+
+<MetricCard
+  label="Concurrency Limit"
+  value="2"
+  description="Report builds running at once"
+/>
+
+</MetricGrid>
+
+In the end-to-end check, `POST /reports` returned `202 Accepted` with a `pending` status in about 2 seconds, and the report reached `done` in the background. Five concurrent requests all returned `202 Accepted`. All of this was verified locally with the Inngest Development Server.
+
+## Limitations
+
+<Callout
+  title="Job state is in memory"
+  variant="warning"
+>
+
+Report state is stored in an in-memory Python dictionary, so restarting FastAPI clears the report records. Inngest makes the background function durable, but the application's own report state is not yet persisted.
+
+</Callout>
+
+The renderer uses the system Google Chrome through Playwright, so Chrome must be installed wherever the service runs.
+
+## What I'd Do Next
+
+Move report state into durable application storage such as PostgreSQL.
