@@ -32,6 +32,9 @@ export type CaseStudyFrontmatter = {
 
   client: string;
 
+  /** Where the work applies (e.g. ward, facility type). Empty until filled in. */
+  clinicalSetting?: string;
+
   role: readonly string[];
 
   category: string;
