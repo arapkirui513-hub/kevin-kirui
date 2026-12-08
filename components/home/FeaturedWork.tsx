@@ -10,7 +10,11 @@ export function FeaturedWork() {
   // clinicalSetting.
   const projects = getPublishedCaseStudies()
     .map((study) => study.frontmatter)
-    .filter((frontmatter) => frontmatter.featured);
+    .filter((frontmatter) => frontmatter.featured)
+    .sort(
+      (a, b) =>
+        (a.featuredOrder ?? Infinity) - (b.featuredOrder ?? Infinity)
+    );
 
   return (
     <Section id="projects">

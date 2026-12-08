@@ -26,6 +26,8 @@ export type CaseStudyFrontmatter = {
 
   published: boolean;
   featured: boolean;
+  /** Position among featured projects on the home page (1 first). Unset goes last. */
+  featuredOrder?: number;
 
   date: string;
   year: string;

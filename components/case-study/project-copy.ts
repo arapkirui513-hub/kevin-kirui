@@ -20,6 +20,18 @@ export type ProjectCopy = {
 };
 
 export const projectCopy: Record<string, ProjectCopy> = {
+  "ai-image-content-matching": {
+    contribution:
+      "Built the image processing, retrieval, validation and evaluation pipeline as a FlyRank capstone project.",
+    summary:
+      "Across 12 posts and 120 candidates, retrieval reached 60% Precision@10 and accepted suggestions reached 66.67% guarded precision, with 89 of 89 tests passing. Patient-monitor matching remains weak at 28.57%.",
+    measuredResult: true,
+    screenshot: {
+      src: "/images/case-studies/image-matching-precision-by-category.png",
+      width: 3200,
+      height: 1800,
+    },
+  },
   "clinical-workflow-signal-audit": {
     contribution:
       "Scoped, designed, and built the workflow audit and analysis.",
@@ -41,6 +53,17 @@ export const projectCopy: Record<string, ProjectCopy> = {
       src: "/images/case-studies/kenya-health-need-index-cropped.png",
       width: 1896,
       height: 874,
+    },
+  },
+  "maintenance-reporting-pipeline": {
+    contribution:
+      "Built the PDF report pipeline and the background job system that runs it.",
+    summary:
+      "Turns 200 synthetic maintenance records into an A4 PDF report, then runs the pipeline as Inngest background jobs with 202 Accepted, retries, idempotency and a concurrency limit of 2.",
+    screenshot: {
+      src: "/images/case-studies/maintenance-report-preview.png",
+      width: 1734,
+      height: 883,
     },
   },
   "maintenance-triage": {
