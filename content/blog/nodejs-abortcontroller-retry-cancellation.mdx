@@ -25,6 +25,17 @@ Each workflow can involve a model request, transport retries, and a model-output
 
 The problem was not simply the timeout. It was cancellation propagation.
 
+<FlowDiagram
+  title="Cancellation path after the fix"
+  direction="vertical"
+  steps={[
+    { label: "Workflow deadline", note: "Creates an AbortController and passes its signal into the operation" },
+    { label: "LLM request", note: "The model request receives the same signal through the SDK request options" },
+    { label: "Retry with backoff", note: "The retry wrapper and the backoff sleep both receive the signal" },
+    { label: "Cancellation propagated", note: "When the deadline fires, the request and the backoff sleep stop, and the retry layer throws a non-retryable cancelled error" }
+  ]}
+/>
+
 ## Tracing the failure
 
 The execution path crossed several layers:

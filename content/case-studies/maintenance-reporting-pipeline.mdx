@@ -35,6 +35,13 @@ readingTime: "5 min"
 featuredImage: "/images/og/portfolio.jpg"
 ogImage: "/images/og/portfolio.jpg"
 ---
+
+<CaseSummary
+  built="Built the PDF report pipeline and the background job system that runs it. A synchronous pipeline queries maintenance data, renders an A4 PDF, stores it and serves it through an API link. The same pipeline then runs as Inngest background jobs."
+  result="POST /reports returned 202 Accepted with a pending status in about 2 seconds, and the report reached done in the background. Five concurrent requests all returned 202 Accepted. Verified locally with the Inngest Development Server."
+  limits="Report state is stored in memory, so restarting FastAPI clears the report records. The renderer needs Google Chrome installed wherever the service runs. The data is 200 synthetic records, not production hospital data."
+/>
+
 ## Executive Summary
 
 This project is built in two parts. The first is a synchronous pipeline that queries biomedical equipment maintenance data, renders an A4 PDF report, stores it and serves it through an API link. The second runs the same pipeline as Inngest background jobs: the API accepts a request quickly, the work happens in the background, and the client polls for status.
@@ -83,6 +90,17 @@ POST /reports
 
 GET /reports/{id} → pending | done | failed
 ```
+
+<FlowDiagram
+  title="Background report job"
+  direction="vertical"
+  steps={[
+    { label: "POST /reports", note: "Requests without a topic are rejected with 400 and no event is sent" },
+    { label: "202 Accepted", note: "Returns the report ID with status pending" },
+    { label: "Inngest background job", note: "Query SQLite, render the A4 PDF, store it. Two retries after the first attempt" },
+    { label: "Status done or failed", note: "The client polls GET /reports/:id until the report is done or failed" }
+  ]}
+/>
 
 - **Accept fast.** Valid requests return `202 Accepted` with a `pending` status before the report is built. Requests without a topic are rejected with `400` and no background event is sent.
 - **Retries and failure handling.** `make-report` retries twice after the first attempt. A final failure is handled by an `on_failure` function that marks the report `failed`.

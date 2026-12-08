@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 
+import { LiveBadge } from "@/components/ui/LiveBadge";
 import { TextLink } from "@/components/ui/TextLink";
 
 import type { CaseStudyFrontmatter } from "@/types/case-study";
@@ -70,9 +71,12 @@ export function ProjectBlock({ project }: ProjectBlockProps) {
       </Link>
 
       <div>
-        <p className="label">
-          {project.category} · {project.year}
-        </p>
+        <div className="flex flex-wrap items-center gap-3">
+          <p className="label">
+            {project.category} · {project.year}
+          </p>
+          {project.demo && <LiveBadge />}
+        </div>
 
         <h3 className="h3 mt-3 md:text-[1.625rem]">{project.title}</h3>
 

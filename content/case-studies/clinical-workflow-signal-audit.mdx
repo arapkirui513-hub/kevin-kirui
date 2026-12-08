@@ -39,6 +39,13 @@ featuredImage: "/images/og/clinical-workflow-signal-audit.jpg"
 ogImage: "/images/og/clinical-workflow-signal-audit.jpg"
 ---
 
+<CaseSummary
+  problem="Hospital information systems record alerts, results and documentation, but often give limited visibility into how signals progress from detection to acknowledgement, escalation and completed action."
+  built="Scoped, designed, and built the workflow audit and analysis: a simulation specification, a synthetic ICU workflow dataset generator, an automated metrics engine and a dashboard."
+  result="Across 500 synthetic ICU workflow events, 63.8% met their response targets and 181 breached them, with a 36-minute median signal-to-action time. Every metric can be regenerated from the repository."
+  limits="Uses 500 synthetic events. Shows how the model behaves in simulation, not how it performs in a live clinical setting."
+/>
+
 ## Executive Summary
 
 The Clinical Workflow Signal Audit demonstrates how workflow analytics can identify delayed clinical responses, missed escalations, and operational bottlenecks before deployment using reproducible simulation and evidence-driven reporting.
@@ -103,6 +110,17 @@ As healthcare organisations place greater emphasis on quality improvement and op
 Workflow analytics addresses this challenge by analysing how signals move from detection to action rather than focusing solely on the signals themselves. Measuring signal-to-action latency, SLA compliance, workflow routing, and data quality provides operational insight into where processes succeed and where they begin to fail.
 
 This project models the lifecycle of simulated clinical signals as they progress through detection, acknowledgement, escalation, and completed action within an ICU workflow. A synthetic dataset and reproducible evidence generation pipeline were developed to evaluate workflow behaviour in a controlled environment, enabling repeatable analysis without processing patient-identifiable information.
+
+<FlowDiagram
+  title="Signal lifecycle"
+  direction="vertical"
+  steps={[
+    { label: "Signal generated" },
+    { label: "Detected" },
+    { label: "Acknowledged" },
+    { label: "Action", note: "36 min median signal-to-action time across 500 synthetic events" }
+  ]}
+/>
 
 ## Problem
 

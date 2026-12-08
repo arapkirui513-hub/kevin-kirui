@@ -1,6 +1,7 @@
 import { compileMDX } from "next-mdx-remote/rsc";
 
 import { Callout } from "./Callout";
+import { CaseSummary } from "./CaseSummary";
 import { MetricCard } from "./MetricCard";
 import { MetricGrid } from "./MetricGrid";
 import { Figure } from "./Figure";
@@ -41,6 +42,7 @@ function H3({ children }: HeadingProps) {
 
 const components = {
   Callout,
+  CaseSummary,
   Figure,
   FlowDiagram,
   MetricCard,

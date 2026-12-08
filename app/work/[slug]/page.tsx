@@ -10,6 +10,7 @@ import { projectImage } from "@/components/case-study/project-copy";
 import { Container } from "@/components/ui/Container";
 import Section from "@/components/ui/Section";
 import { SectionHeading } from "@/components/ui/SectionHeading";
+import { LiveBadge } from "@/components/ui/LiveBadge";
 import { TextLink } from "@/components/ui/TextLink";
 
 import {
@@ -128,6 +129,8 @@ export default async function CaseStudyPage({
           />
 
           <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-3">
+            {caseStudy.frontmatter.demo && <LiveBadge />}
+
             {caseStudy.frontmatter.demo && (
               <TextLink
                 href={caseStudy.frontmatter.demo}

@@ -33,11 +33,18 @@ featuredImage: "/images/og/remote-healthai-role-matcher.jpg"
 ogImage: "/images/og/remote-healthai-role-matcher.jpg"
 ---
 
+<CaseSummary
+  problem="Finding relevant remote healthcare AI roles meant repeatedly searching several job boards that describe similar roles in different terms, then deciding which ones deserved attention before they disappeared."
+  built="Designed and built the multi-source scraping, scoring, and ranking pipeline. It collects roles from six remote job platforms, classifies them with deterministic pattern matching, scores them with keyword rules and delivers prioritised outputs to Google Sheets and Telegram."
+  result="A captured run of the earlier three-source version processed 393 opportunities from 112 organisations."
+  limits="Classification and scoring use deterministic pattern matching and keyword rules, not machine learning. The pipeline does not evaluate candidate qualifications or predict hiring outcomes."
+/>
+
 ## Executive Summary
 
 Remote HealthAI Role Matcher is a rule-based decision-support pipeline designed to automate the discovery, evaluation, and prioritisation of remote healthcare AI job opportunities.
 
-The project addresses the challenge of navigating a fragmented remote job market by collecting opportunities from three remote job platforms, classifying them into domain-specific role categories, applying transparent relevance scoring, and progressively narrowing them into structured decision outputs for human review.
+The project addresses the challenge of navigating a fragmented remote job market by collecting opportunities from six remote job platforms, classifying them into domain-specific role categories, applying transparent relevance scoring, and progressively narrowing them into structured decision outputs for human review.
 
 Rather than functioning as a traditional job scraper, the pipeline transforms large volumes of job listings into increasingly actionable opportunities through a repeatable workflow of collection, processing, prioritisation, and automated delivery. Structured outputs are exported to Google Sheets and supported by Telegram notifications, creating a workflow that reduces manual effort while maintaining transparent decision logic.
 
@@ -47,7 +54,7 @@ The project demonstrates workflow automation, rule-based decision support, struc
 
 This project demonstrates a transparent, rule-based workflow for discovering and prioritising remote healthcare AI opportunities. It is designed to automate information gathering and opportunity prioritisation while ensuring that every processing decision remains explainable, reproducible, and open to inspection.
 
-The current implementation aggregates opportunities from three remote job platforms, classifies them into domain-specific role categories using deterministic pattern matching, applies rule-based relevance scoring, progressively prioritises opportunities for review, and delivers structured outputs through CSV exports, Google Sheets, and Telegram notifications.
+The current implementation aggregates opportunities from six remote job platforms, classifies them into domain-specific role categories using deterministic pattern matching, applies rule-based relevance scoring, progressively prioritises opportunities for review, and delivers structured outputs through CSV exports, Google Sheets, and Telegram notifications.
 
 The pipeline is intended to support human decision-making rather than replace it. It does not evaluate candidate qualifications, predict hiring outcomes, or generate personalised recommendations. Instead, it applies transparent processing rules consistently across all collected opportunities, allowing users to understand how opportunities are classified and prioritised before making their own application decisions.
 
@@ -84,7 +91,7 @@ The goal of this project was therefore not to build another job scraper. Instead
 
 This project was designed around five objectives that together support a structured opportunity prioritisation workflow.
 
-- **Automate opportunity collection** by aggregating remote healthcare AI job listings from three independent job platforms into a single processing pipeline.
+- **Automate opportunity collection** by aggregating remote healthcare AI job listings from six independent job platforms into a single processing pipeline.
 
 - **Reduce manual review effort** by classifying roles into domain-specific categories and applying consistent, transparent relevance scoring before human review.
 
@@ -122,7 +129,7 @@ The architecture consists of five logical components.
 
 ### 1. Data Collection
 
-The collection component gathers job listings from three independent remote job platforms and combines them into a unified processing pipeline. Source-specific retrieval remains isolated from downstream processing so that additional providers can be incorporated without affecting the rest of the workflow.
+The collection component gathers job listings from six independent remote job platforms and combines them into a unified processing pipeline. Source-specific retrieval remains isolated from downstream processing so that additional providers can be incorporated without affecting the rest of the workflow.
 
 ### 2. Data Processing
 
@@ -168,11 +175,14 @@ The project was implemented as a transparent workflow automation pipeline that c
 
 ### 1. Multi-Source Collection
 
-The pipeline collects job listings from three remote job platforms:
+The pipeline collects job listings from six remote job platforms:
 
-- Remote OK (JSON API)
-- Remotive (JSON API)
-- We Work Remotely (HTML scraping)
+- Remote OK
+- Remotive
+- We Work Remotely
+- Himalayas
+- Jobicy
+- RemoteJobs.org
 
 Although each source requires a different collection method, all retrieved listings are normalised into a common structure before entering the processing pipeline. Separating collection from downstream processing allows additional sources to be incorporated without changing the rest of the workflow.
 
@@ -217,14 +227,14 @@ The completed project transformed a fragmented remote job search workflow into a
 
 ### Workflow Outcomes
 
-The repository snapshot demonstrates the following operational outputs from a captured pipeline run.
+The repository snapshot demonstrates the following operational outputs from a captured pipeline run of the earlier three-source version.
 
 <MetricGrid>
 
 <MetricCard
   label="Job Sources"
   value="3"
-  description="Remote job platforms integrated into the collection pipeline"
+  description="Remote job platforms in the earlier version used for this run"
 />
 
 <MetricCard
@@ -247,7 +257,7 @@ The repository snapshot demonstrates the following operational outputs from a ca
 
 </MetricGrid>
 
-The pipeline successfully combines three independent job sources into a unified processing workflow, producing structured datasets that support different stages of opportunity review. These outputs include scored opportunities, shortlisted roles, application-ready opportunities, top-priority recommendations, source summaries, and company summaries.
+The pipeline combines six independent job sources into a unified processing workflow, producing structured datasets that support different stages of opportunity review. These outputs include scored opportunities, shortlisted roles, application-ready opportunities, top-priority recommendations, source summaries, and company summaries.
 
 <Figure
   src="/images/case-studies/remote-role-matcher-priority-output.png"
@@ -269,7 +279,7 @@ The pipeline successfully combines three independent job sources into a unified 
 
 The implemented workflow provides:
 
-- Three-source opportunity aggregation
+- Six-source opportunity aggregation
 - Role classification using deterministic pattern matching
 - Rule-based relevance scoring
 - Progressive opportunity prioritisation
