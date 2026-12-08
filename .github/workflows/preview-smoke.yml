@@ -73,14 +73,15 @@ jobs:
       - name: Audit production dependencies
         run: npm audit --omit=dev
 
-  # Holds the secrets. Runs scripts from the default branch only; the
-  # deployment is used only as the URL under test. Script changes on a
-  # branch take effect here only after they merge.
-  smoke:
-    needs: [gate, verify]
+  # A branch may deploy before its smoke scripts have been merged. Check for
+  # trusted scripts without secrets, then skip the secret-bearing job if absent.
+  smoke-preflight:
+    needs: gate
     if: needs.gate.outputs.trusted == 'true'
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 5
+    outputs:
+      available: ${{ steps.check.outputs.available }}
     steps:
       - name: Check out scripts from the default branch
         uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
@@ -90,15 +91,36 @@ jobs:
           sparse-checkout: scripts
 
       - name: Check the scripts exist on the default branch
+        id: check
         env:
           DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
         run: |
           for script in scripts/reset-preview-limiter.sh scripts/smoke-preview.sh; do
             if [[ ! -f "$script" ]]; then
-              echo "::error::$script is not on $DEFAULT_BRANCH yet. The smoke test runs scripts from $DEFAULT_BRANCH only, so it can run once they are merged."
-              exit 1
+              echo "::notice::Skipping smoke test: $script is not on $DEFAULT_BRANCH yet."
+              echo "available=false" >> "$GITHUB_OUTPUT"
+              exit 0
             fi
           done
+          echo "available=true" >> "$GITHUB_OUTPUT"
+
+  # Holds the secrets. Runs scripts from the default branch only; the
+  # deployment is used only as the URL under test. Script changes on a
+  # branch take effect here only after they merge.
+  smoke:
+    needs: [gate, verify, smoke-preflight]
+    if: >-
+      needs.gate.outputs.trusted == 'true' &&
+      needs.smoke-preflight.outputs.available == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out scripts from the default branch
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          persist-credentials: false
+          sparse-checkout: scripts
 
       - name: Check Upstash secrets are set
         env:
