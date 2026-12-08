@@ -1,6 +1,7 @@
 ﻿import type { Metadata } from "next";
 
 import { site } from "@/data/site";
+import { CvDownloads } from "@/components/cv/CvDownloads";
 
 import { Container } from "@/components/ui/Container";
 import Section from "@/components/ui/Section";
@@ -87,19 +88,12 @@ export default function ContactPage() {
               </TextLink>
             </div>
 
-            <div className="rounded-card border border-line bg-card p-5">
-              <h2 className="text-base font-semibold text-ink">CV</h2>
-              <TextLink
-                href="/cv/kevin-kirui-cv.pdf"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="mt-3"
-              >
-                View CV
-              </TextLink>
-            </div>
+            <CvDownloads
+              headingLevel="h2"
+              className="sm:col-span-2 lg:grid-cols-1"
+            />
 
-            <div className="rounded-card border border-line bg-card p-5">
+            <div className="rounded-card border border-line bg-card p-5 sm:col-span-2">
               <h2 className="text-base font-semibold text-ink">See the work</h2>
               <TextLink
                 href={site.social.github}

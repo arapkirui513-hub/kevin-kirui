@@ -6,6 +6,7 @@ import { Container } from "@/components/ui/Container";
 import Section from "@/components/ui/Section";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Button } from "@/components/ui/Button";
+import { CvDownloads } from "@/components/cv/CvDownloads";
 
 export const metadata: Metadata = {
   title: "About",
@@ -53,6 +54,11 @@ export default function AboutPage() {
               Let&apos;s Talk
             </Button>
           </div>
+        </div>
+
+        <div className="mt-16 max-w-3xl">
+          <h2 className="h3">CV</h2>
+          <CvDownloads className="mt-5" />
         </div>
       </Container>
     </Section>
