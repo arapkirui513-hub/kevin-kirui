@@ -64,7 +64,6 @@ export function Certificates({ className }: CertificatesProps) {
                 href={verifyUrl(certificate.id)}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-describedby={`certificate-${certificate.id}-verify-hint`}
                 className={linkClass}
               >
                 Verify
@@ -75,13 +74,6 @@ export function Certificates({ className }: CertificatesProps) {
               </a>
             </li>
           </ul>
-
-          <p
-            id={`certificate-${certificate.id}-verify-hint`}
-            className="mt-2 text-xs text-ink-muted"
-          >
-            Enter first name: Kevin
-          </p>
         </div>
       ))}
     </div>

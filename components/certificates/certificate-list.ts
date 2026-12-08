@@ -23,8 +23,9 @@ export const certificates = [
 
 export type Certificate = (typeof certificates)[number];
 
+/** FlyRank's verify page; first_name opens the verified record directly. */
 export function verifyUrl(id: string): string {
-  return `https://internship.flyrank.ai/verify/${encodeURIComponent(id)}`;
+  return `https://internship.flyrank.ai/verify/${encodeURIComponent(id)}?first_name=Kevin`;
 }
 
 const MONTHS = [

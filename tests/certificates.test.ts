@@ -35,7 +35,7 @@ describe("certificates", () => {
 
   it("builds the FlyRank verify URL and the display date", () => {
     expect(verifyUrl("FR-D11-6E49A-BC453")).toBe(
-      "https://internship.flyrank.ai/verify/FR-D11-6E49A-BC453",
+      "https://internship.flyrank.ai/verify/FR-D11-6E49A-BC453?first_name=Kevin",
     );
     expect(formatIssued("2026-09-20")).toBe("20 Sep 2026");
   });
