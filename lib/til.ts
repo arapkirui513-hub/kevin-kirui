@@ -11,18 +11,18 @@ import type { Til } from "@/types/til";
 
 const TIL_DIR = path.join(process.cwd(), "content", "til");
 
-function getTilFiles(): string[] {
-  if (!fs.existsSync(TIL_DIR)) {
+function getTilFiles(dir: string): string[] {
+  if (!fs.existsSync(dir)) {
     return [];
   }
 
   return fs
-    .readdirSync(TIL_DIR)
+    .readdirSync(dir)
     .filter((file) => file.endsWith(".mdx"));
 }
 
-function readTil(filename: string): Til {
-  const filePath = path.join(TIL_DIR, filename);
+function readTil(dir: string, filename: string): Til {
+  const filePath = path.join(dir, filename);
   const slug = filename.replace(/\.mdx$/, "");
 
   if (!slugSchema.safeParse(slug).success) {
@@ -47,10 +47,12 @@ export function shouldShowDrafts(
   return nodeEnv !== "production";
 }
 
+// `dir` defaults to content/til; tests pass a fixtures folder.
+
 /** Every TIL, drafts included, newest first. */
-export function getAllTils(): Til[] {
-  return getTilFiles()
-    .map(readTil)
+export function getAllTils(dir: string = TIL_DIR): Til[] {
+  return getTilFiles(dir)
+    .map((filename) => readTil(dir, filename))
     .sort(
       (a, b) =>
         b.frontmatter.date.localeCompare(a.frontmatter.date) ||
@@ -61,19 +63,21 @@ export function getAllTils(): Til[] {
 /** TILs that may be shown in the given environment, newest first. */
 export function getVisibleTils(
   nodeEnv: string | undefined = process.env.NODE_ENV,
+  dir: string = TIL_DIR,
 ): Til[] {
   const showDrafts = shouldShowDrafts(nodeEnv);
 
-  return getAllTils().filter((til) => showDrafts || !til.frontmatter.draft);
+  return getAllTils(dir).filter((til) => showDrafts || !til.frontmatter.draft);
 }
 
 export function getVisibleTilBySlug(
   slug: string,
   nodeEnv: string | undefined = process.env.NODE_ENV,
+  dir: string = TIL_DIR,
 ): Til | undefined {
-  if (!getTilFiles().includes(`${slug}.mdx`)) {
+  if (!getTilFiles(dir).includes(`${slug}.mdx`)) {
     return undefined;
   }
 
-  return getVisibleTils(nodeEnv).find((til) => til.slug === slug);
+  return getVisibleTils(nodeEnv, dir).find((til) => til.slug === slug);
 }

@@ -1,3 +1,5 @@
+import path from "node:path";
+
 import { describe, expect, it } from "vitest";
 
 import {
@@ -11,7 +13,12 @@ import {
   shouldShowDrafts,
 } from "@/lib/til";
 
-const SAMPLE_DRAFT = "tests-crashed-node-version-mismatch";
+// Fixture folder with one draft and one published note, so these tests do
+// not depend on whether real content in content/til is a draft.
+const FIXTURES = path.join(process.cwd(), "tests", "fixtures", "til");
+const DRAFT = "draft-note";
+const PUBLISHED = "published-note";
+const NODE_VERSION_TIL = "tests-crashed-node-version-mismatch";
 
 const valid = {
   title: "A thing I learned",
@@ -58,7 +65,11 @@ describe("TIL frontmatter schema", () => {
 
   it("validates every TIL file in content/til", () => {
     expect(() => getAllTils()).not.toThrow();
-    expect(getAllTils().map((til) => til.slug)).toContain(SAMPLE_DRAFT);
+    expect(getAllTils().map((til) => til.slug)).toContain(NODE_VERSION_TIL);
+  });
+
+  it("publishes the Node version TIL in production", () => {
+    expect(getVisibleTilBySlug(NODE_VERSION_TIL, "production")?.frontmatter.draft).toBe(false);
   });
 });
 
@@ -66,22 +77,23 @@ describe("TIL drafts", () => {
   it("are hidden in production", () => {
     expect(shouldShowDrafts("production")).toBe(false);
 
-    const slugs = getVisibleTils("production").map((til) => til.slug);
-    expect(slugs).not.toContain(SAMPLE_DRAFT);
+    const slugs = getVisibleTils("production", FIXTURES).map((til) => til.slug);
+    expect(slugs).toEqual([PUBLISHED]);
+    expect(getVisibleTilBySlug(DRAFT, "production", FIXTURES)).toBeUndefined();
+    expect(getVisibleTilBySlug(PUBLISHED, "production", FIXTURES)).toBeDefined();
     expect(getVisibleTils("production").every((til) => !til.frontmatter.draft)).toBe(true);
-    expect(getVisibleTilBySlug(SAMPLE_DRAFT, "production")).toBeUndefined();
   });
 
   it("are shown in development and test", () => {
     expect(shouldShowDrafts("development")).toBe(true);
-    expect(getVisibleTilBySlug(SAMPLE_DRAFT, "development")?.frontmatter.draft).toBe(true);
-    expect(getVisibleTils("test").map((til) => til.slug)).toContain(SAMPLE_DRAFT);
+    expect(getVisibleTilBySlug(DRAFT, "development", FIXTURES)?.frontmatter.draft).toBe(true);
+    expect(getVisibleTils("test", FIXTURES).map((til) => til.slug)).toEqual([DRAFT, PUBLISHED]);
   });
 
   it("are listed newest first", () => {
-    const dates = getVisibleTils("development").map((til) => til.frontmatter.date);
+    const dates = getVisibleTils("development", FIXTURES).map((til) => til.frontmatter.date);
 
-    expect(dates).toEqual([...dates].sort().reverse());
+    expect(dates).toEqual(["2026-12-05", "2026-12-01"]);
   });
 
   it("do not resolve slugs that are not content files", () => {
