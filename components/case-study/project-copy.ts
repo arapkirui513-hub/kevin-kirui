@@ -2,11 +2,21 @@
 // cards. Moved verbatim from CaseStudyCard.tsx.
 //   contribution -> "What I built"
 //   summary      -> "Result", shown only when measuredResult is true
+export type ProjectImage = {
+  src: string;
+  width: number;
+  height: number;
+  /** Panel colour behind images that don't fill it (e.g. square diagrams). */
+  background?: string;
+};
+
 export type ProjectCopy = {
   contribution: string;
   summary: string;
   /** True when summary reports a measured outcome, not a description. */
   measuredResult?: boolean;
+  /** Real product screenshot shown in place of the social-preview card. */
+  screenshot?: ProjectImage;
 };
 
 export const projectCopy: Record<string, ProjectCopy> = {
@@ -16,12 +26,22 @@ export const projectCopy: Record<string, ProjectCopy> = {
     summary:
       "Modeled signal-to-action latency across 500 synthetic ICU workflow events. Found a 36-minute median response time and 63.8% SLA compliance, with a full audit trail from signal to action.",
     measuredResult: true,
+    screenshot: {
+      src: "/images/case-studies/clinical-dashboard-overview.png",
+      width: 1672,
+      height: 941,
+    },
   },
   "kenya-health-dashboard": {
     contribution:
       "Designed and built the county-level planning and analytics tool.",
     summary:
       "Built a county-level planning tool on 10,483 health facility records from Kenya's public facility data, surfacing service and ownership gaps by region.",
+    screenshot: {
+      src: "/images/case-studies/kenya-health-need-index-cropped.png",
+      width: 1896,
+      height: 874,
+    },
   },
   "maintenance-triage": {
     contribution:
@@ -34,5 +54,29 @@ export const projectCopy: Record<string, ProjectCopy> = {
       "Designed and built the multi-source scraping, scoring, and ranking pipeline.",
     summary:
       "Aggregates live roles from 6 job sources, scores and ranks them, and surfaces a fixed top-30 priority list.",
+    screenshot: {
+      src: "/images/case-studies/remote-role-matcher-workflow.png",
+      width: 1080,
+      height: 1080,
+      background: "#f8fafb",
+    },
   },
 };
+
+/**
+ * The image to show for a project: its screenshot when one is mapped above,
+ * otherwise the frontmatter featuredImage (social-preview size).
+ * Social-preview/OG metadata keeps using featuredImage/ogImage directly.
+ */
+export function projectImage(
+  slug: string,
+  featuredImage: string
+): ProjectImage {
+  return (
+    projectCopy[slug]?.screenshot ?? {
+      src: featuredImage,
+      width: 1200,
+      height: 630,
+    }
+  );
+}

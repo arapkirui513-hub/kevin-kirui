@@ -10,15 +10,15 @@ export function MetricCard({
   description,
 }: MetricCardProps) {
   return (
-    <div className="flex h-full flex-col rounded-2xl border border-black/10 bg-white p-6 shadow-sm">
+    <div className="flex h-full flex-col rounded-card border border-line bg-card p-6 shadow-[0_1px_2px_rgb(13_14_17/0.04)]">
       <p className="label">{label}</p>
 
-      <p className="mt-3 font-display text-4xl font-semibold tracking-tight text-[var(--color-primary)]">
+      <p className="mt-3 font-display text-4xl font-semibold tracking-tight text-ink">
         {value}
       </p>
 
       {description && (
-        <p className="mt-3 text-sm text-black/60">
+        <p className="mt-3 text-sm text-ink-muted">
           {description}
         </p>
       )}

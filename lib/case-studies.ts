@@ -26,12 +26,6 @@ function toCaseStudy(
   };
 }
 
-export function getAllCaseStudies(): readonly CaseStudy[] {
-  return getAllMdxCaseStudies()
-    .filter((article) => article.frontmatter.published)
-    .map((article) => toCaseStudy(article.frontmatter));
-}
-
 /**
  * Temporary compatibility layer.
  * Existing pages still use this function.

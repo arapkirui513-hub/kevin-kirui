@@ -6,13 +6,13 @@ import { MDXContent } from "@/components/mdx/MDXContent";
 import { ReadingProgress } from "@/components/reading/ReadingProgress";
 import { TableOfContents } from "@/components/reading/TableOfContents";
 import { CaseStudyCard } from "@/components/case-study/CaseStudyCard";
+import { projectImage } from "@/components/case-study/project-copy";
 import { Container } from "@/components/ui/Container";
 import Section from "@/components/ui/Section";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { TextLink } from "@/components/ui/TextLink";
 
 import {
-  getAllCaseStudies,
   getPublishedCaseStudies,
   getPublishedCaseStudyBySlug,
 } from "@/lib/case-studies";
@@ -89,10 +89,12 @@ export default async function CaseStudyPage({
   }
 
   const article = articleSchema(caseStudy.frontmatter);
+  const image = projectImage(slug, caseStudy.frontmatter.featuredImage);
   const headings = extractHeadings(caseStudy.source);
 
-  const relatedCaseStudies = getAllCaseStudies()
-    .filter((study) => study.slug !== slug)
+  const relatedProjects = getPublishedCaseStudies()
+    .map((study) => study.frontmatter)
+    .filter((project) => project.slug !== slug)
     .slice(0, 2);
 
   return (
@@ -121,10 +123,9 @@ export default async function CaseStudyPage({
             eyebrow={caseStudy.frontmatter.category}
             title={caseStudy.frontmatter.title}
             description={caseStudy.frontmatter.summary}
-            divider="heartbeat"
           />
 
-          <div className="flex flex-wrap items-center gap-4">
+          <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-3">
             {caseStudy.frontmatter.demo && (
               <TextLink
                 href={caseStudy.frontmatter.demo}
@@ -144,25 +145,30 @@ export default async function CaseStudyPage({
             </TextLink>
           </div>
 
-          <div className="mt-12 overflow-hidden rounded-2xl border border-black/10 shadow-sm">
+          <div
+            className="mt-12 overflow-hidden rounded-panel border border-line bg-card-strong shadow-[0_1px_2px_rgb(13_14_17/0.04),0_12px_32px_-16px_rgb(13_14_17/0.18)]"
+            style={{ backgroundColor: image.background }}
+          >
+            {/* Height cap keeps square images (e.g. a workflow diagram) from
+                towering; wide screenshots never reach it. */}
             <Image
-              src={caseStudy.frontmatter.featuredImage}
+              src={image.src}
               alt={caseStudy.frontmatter.title}
-              width={1200}
-              height={630}
+              width={image.width}
+              height={image.height}
               preload
-              className="h-auto w-full"
+              className="mx-auto h-auto max-h-[36rem] w-auto max-w-full"
             />
           </div>
 
-          <div className="mt-16 border-t border-black/10 pt-12">
+          <div className="mt-16 border-t border-line pt-12">
             <h2 className="label mb-6">
               Project Overview
             </h2>
 
             <dl className="grid gap-6 sm:grid-cols-3">
-              <div className="rounded-2xl border border-black/10 bg-white px-6 py-5 transition-shadow duration-200 hover:shadow-sm">
-                <dd className="font-display text-3xl font-semibold leading-none tracking-tight text-[var(--color-primary)]">
+              <div className="rounded-card border border-line bg-card px-6 py-5">
+                <dd className="font-display text-3xl font-semibold leading-none tracking-tight text-ink">
                   {caseStudy.frontmatter.year}
                 </dd>
 
@@ -171,8 +177,8 @@ export default async function CaseStudyPage({
                 </dt>
               </div>
 
-              <div className="rounded-2xl border border-black/10 bg-white px-6 py-5 transition-shadow duration-200 hover:shadow-sm">
-                <dd className="font-display text-3xl font-semibold leading-none tracking-tight text-[var(--color-primary)]">
+              <div className="rounded-card border border-line bg-card px-6 py-5">
+                <dd className="font-display text-3xl font-semibold leading-none tracking-tight text-ink">
                   {caseStudy.frontmatter.status}
                 </dd>
 
@@ -181,8 +187,8 @@ export default async function CaseStudyPage({
                 </dt>
               </div>
 
-              <div className="rounded-2xl border border-black/10 bg-white px-6 py-5 transition-shadow duration-200 hover:shadow-sm">
-                <dd className="font-display text-3xl font-semibold leading-none tracking-tight text-[var(--color-primary)]">
+              <div className="rounded-card border border-line bg-card px-6 py-5">
+                <dd className="font-display text-3xl font-semibold leading-none tracking-tight text-ink">
                   {caseStudy.frontmatter.readingTime}
                 </dd>
 
@@ -201,7 +207,7 @@ export default async function CaseStudyPage({
                 {caseStudy.frontmatter.tags.map((tag) => (
                   <span
                     key={tag}
-                    className="rounded-full border border-[var(--color-accent)] px-3.5 py-1.5 text-sm font-medium tracking-wide text-[var(--color-accent)] transition-colors duration-200 hover:bg-[var(--color-accent)] hover:text-white"
+                    className="rounded-full border border-line bg-card px-3.5 py-1.5 text-sm font-medium text-ink-muted"
                   >
                     {tag}
                   </span>
@@ -209,7 +215,7 @@ export default async function CaseStudyPage({
               </div>
             </div>
 
-            <div className="my-16 border-t border-black/10" />
+            <div className="my-16 border-t border-line" />
 
             <div className="mt-16 grid gap-16 lg:grid-cols-[minmax(0,1fr)_260px]">
               <article className="min-w-0">
@@ -219,21 +225,17 @@ export default async function CaseStudyPage({
               <TableOfContents headings={headings} />
             </div>
 
-            <div className="mt-24 border-t border-black/10 pt-16">
+            <div className="mt-24 border-t border-line pt-16">
               <SectionHeading
                 eyebrow="Continue Exploring"
                 title="More Case Studies"
                 description="Explore additional healthcare AI and clinical workflow design projects."
-                divider="heartbeat"
                 className="mb-12"
               />
 
               <div className="grid gap-8 md:grid-cols-2">
-                {relatedCaseStudies.map((study) => (
-                  <CaseStudyCard
-                    key={study.slug}
-                    caseStudy={study}
-                  />
+                {relatedProjects.map((project) => (
+                  <CaseStudyCard key={project.slug} project={project} />
                 ))}
               </div>
             </div>

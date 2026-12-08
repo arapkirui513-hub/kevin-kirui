@@ -1,6 +1,7 @@
 ﻿import type { Metadata } from "next";
 
 import { site } from "@/data/site";
+import { CvDownloads } from "@/components/cv/CvDownloads";
 
 import { Container } from "@/components/ui/Container";
 import Section from "@/components/ui/Section";
@@ -29,13 +30,15 @@ export default function ContactPage() {
           eyebrow="Contact"
           title="Have a clinical workflow problem worth solving?"
           description="I work with founders and Heads of Product at early-stage health-tech companies who need clinical workflows translated into specs their engineering team can build from. If that's the kind of problem you're facing, I'd like to hear from you."
-          divider="heartbeat"
         />
 
-        <div className="mt-12 grid max-w-5xl gap-8 body md:grid-cols-2">
-          <div className="rounded-xl border border-black/10 p-6">
-            <h2 className="h2">Book a 30-minute intro call</h2>
-            <p className="mt-2 text-sm text-muted">
+        {/* Desktop: call card + link cards on the left, form on the right,
+            top-aligned so nothing stretches. Mobile (DOM order): call card,
+            form, link cards. */}
+        <div className="mt-12 grid gap-6 md:mt-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)] lg:grid-rows-[auto_1fr] lg:items-start lg:gap-8">
+          <div className="rounded-panel border border-line bg-card p-7 md:p-8">
+            <h2 className="h3">Book a 30-minute intro call</h2>
+            <p className="mt-3 text-sm leading-relaxed text-ink-muted">
               Have a workflow, product, or healthcare AI problem you want to
               discuss? Grab a time directly on my calendar.
             </p>
@@ -43,69 +46,64 @@ export default function ContactPage() {
               href="https://calendly.com/kiruikevin388/intro-call"
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-4 inline-block"
+              className="mt-5"
             >
               Book a call
             </TextLink>
           </div>
 
-          <div className="rounded-xl border border-black/10 p-6">
-            <h2 className="h2">Send a message</h2>
-            <p className="mt-2 text-sm text-black/70">
+          <div className="rounded-panel border border-line bg-card p-7 md:p-8 lg:col-start-2 lg:row-span-2 lg:row-start-1">
+            <h2 className="h3">Send a message</h2>
+            <p className="mt-3 text-sm leading-relaxed text-ink-muted">
               Quickest way to reach me. A real message sent from here lands
               directly in my inbox.
             </p>
             <ContactForm />
           </div>
 
-          <div>
-            <h2 className="h3">Email</h2>
-            <p className="mt-2 text-sm text-muted">
-              Best for a first message: a short description of the problem
-              and where the project stands.
-            </p>
-            <TextLink
-              href={`mailto:${site.author.email}`}
-              className="mt-2 inline-block"
-            >
-              {site.author.email}
-            </TextLink>
-          </div>
+          <div className="grid gap-4 sm:grid-cols-2">
+            <div className="rounded-card border border-line bg-card p-5">
+              <h2 className="text-base font-semibold text-ink">Email</h2>
+              <p className="mt-1.5 text-sm leading-relaxed text-ink-muted">
+                Best for a first message: a short description of the problem
+                and where the project stands.
+              </p>
+              <TextLink
+                href={`mailto:${site.author.email}`}
+                className="mt-3 break-all"
+              >
+                {site.author.email}
+              </TextLink>
+            </div>
 
-          <div>
-            <h2 className="h3">LinkedIn</h2>
-            <TextLink
-              href={site.social.linkedin}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mt-2 inline-block"
-            >
-              Connect on LinkedIn
-            </TextLink>
-          </div>
+            <div className="rounded-card border border-line bg-card p-5">
+              <h2 className="text-base font-semibold text-ink">LinkedIn</h2>
+              <TextLink
+                href={site.social.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-3"
+              >
+                Connect on LinkedIn
+              </TextLink>
+            </div>
 
-          <div>
-            <h2 className="h3">CV</h2>
-            <TextLink
-              href="/cv/kevin-kirui-cv.pdf"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mt-2 inline-block"
-            >
-              View CV
-            </TextLink>
-          </div>
+            <CvDownloads
+              headingLevel="h2"
+              className="sm:col-span-2 lg:grid-cols-1"
+            />
 
-          <div className="border-t border-border pt-8">
-            <h2 className="h3">See the work</h2>
-            <TextLink
-              href={site.social.github}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mt-2 inline-block"
-            >
-              View GitHub Projects
-            </TextLink>
+            <div className="rounded-card border border-line bg-card p-5 sm:col-span-2">
+              <h2 className="text-base font-semibold text-ink">See the work</h2>
+              <TextLink
+                href={site.social.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-3"
+              >
+                View GitHub Projects
+              </TextLink>
+            </div>
           </div>
         </div>
       </Container>

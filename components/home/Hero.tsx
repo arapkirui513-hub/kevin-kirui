@@ -1,6 +1,7 @@
 import Section from "@/components/ui/Section";
 import { Container } from "@/components/ui/Container";
 import { Button } from "@/components/ui/Button";
+import { CvMenu } from "@/components/cv/CvMenu";
 
 import { home } from "@/data/home";
 import { site } from "@/data/site";
@@ -28,13 +29,7 @@ export function Hero() {
           <div className="mt-10 flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:justify-center">
             <Button href="#projects">View Projects</Button>
 
-            <Button
-              href="/cv/kevin-kirui-cv.pdf"
-              variant="secondary"
-              download="kevin-kirui-cv.pdf"
-            >
-              Download CV
-            </Button>
+            <CvMenu />
           </div>
 
           <div className="mt-12 max-w-xl space-y-2 text-sm leading-relaxed text-ink-muted">

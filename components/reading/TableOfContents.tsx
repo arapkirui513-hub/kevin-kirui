@@ -71,8 +71,8 @@ export function TableOfContents({
                 className={clsx(
                   "block border-l-2 pl-3 text-sm transition-all duration-200",
                   activeId === heading.id
-                    ? "border-[var(--color-accent)] text-[var(--color-accent)] font-medium"
-                    : "border-transparent text-black/60 hover:border-[var(--color-accent)] hover:text-[var(--color-accent)]"
+                    ? "border-brand font-medium text-brand"
+                    : "border-transparent text-ink-muted hover:border-brand hover:text-brand"
                 )}
               >
                 {heading.text}

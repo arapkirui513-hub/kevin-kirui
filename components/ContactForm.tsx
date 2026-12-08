@@ -5,7 +5,7 @@ import { useState, type FormEvent } from "react";
 type Status = "idle" | "submitting" | "success" | "error";
 
 const inputStyles =
-  "w-full rounded-md border border-black/15 bg-white px-4 py-2.5 text-sm text-[var(--color-text)] focus:border-[var(--color-accent)] focus:outline-none focus:ring-1 focus:ring-[var(--color-accent)]";
+  "w-full rounded-card border border-line-strong bg-card-strong px-4 py-3 text-sm text-ink transition-colors duration-200 hover:border-ink/30 focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/25";
 
 export function ContactForm() {
   const [status, setStatus] = useState<Status>("idle");
@@ -60,7 +60,7 @@ export function ContactForm() {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="mt-4 max-w-md space-y-4">
+    <form onSubmit={handleSubmit} className="mt-6 space-y-5">
       {/* Honeypot field, hidden off-screen. Bots that auto-fill every field
           will fill this one; real visitors never see or reach it. No visible
           label: nothing here should be perceivable, not even briefly. */}
@@ -75,7 +75,7 @@ export function ContactForm() {
       </div>
 
       <div>
-        <label htmlFor="name" className="mb-1 block text-sm text-black/70">
+        <label htmlFor="name" className="mb-1.5 block text-sm font-medium text-ink">
           Name
         </label>
         <input
@@ -89,7 +89,7 @@ export function ContactForm() {
       </div>
 
       <div>
-        <label htmlFor="email" className="mb-1 block text-sm text-black/70">
+        <label htmlFor="email" className="mb-1.5 block text-sm font-medium text-ink">
           Email
         </label>
         <input
@@ -103,7 +103,7 @@ export function ContactForm() {
       </div>
 
       <div>
-        <label htmlFor="message" className="mb-1 block text-sm text-black/70">
+        <label htmlFor="message" className="mb-1.5 block text-sm font-medium text-ink">
           Message
         </label>
         <textarea
@@ -124,7 +124,7 @@ export function ContactForm() {
       <button
         type="submit"
         disabled={status === "submitting"}
-        className="inline-flex items-center justify-center rounded-md bg-[var(--color-primary)] px-6 py-3 text-sm font-medium !text-white transition-colors duration-200 hover:bg-[var(--color-accent)] disabled:cursor-not-allowed disabled:opacity-60"
+        className="inline-flex items-center justify-center rounded-full bg-brand px-6 py-3 text-sm font-semibold text-on-brand transition-colors duration-200 hover:bg-brand-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-canvas disabled:cursor-not-allowed disabled:opacity-60"
       >
         {status === "submitting" ? "Sending..." : "Send message"}
       </button>
