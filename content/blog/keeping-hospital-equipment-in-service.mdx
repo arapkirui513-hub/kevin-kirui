@@ -1,84 +1,104 @@
 ---
-title: "Keeping Hospital Equipment in Service: What My Placements Taught Me"
+title: "When a Medical Device Breaks, Where Does the Workflow Break?"
 slug: "keeping-hospital-equipment-in-service"
-summary: "What I learned as a biomedical engineering trainee at three Kenyan hospitals about downtime, user training, maintenance records and planned maintenance."
+summary: "What equipment downtime reveals about clinical workflows, information gaps and hospital operations, drawn from my biomedical engineering placements."
 published: true
 date: "2026-12-08"
-category: "Biomedical Engineering"
+category: "Clinical Workflows"
 tags:
+  - Clinical Workflows
   - Biomedical Engineering
   - Medical Equipment
-  - Preventive Maintenance
   - Healthcare Operations
-  - Maintenance Records
-readingTime: "5 min"
+  - System Design
+readingTime: "6 min"
 ogImage: "/images/og/portfolio.jpg"
 ---
 
-A ward calls the biomedical engineering workshop. A patient monitor is showing an error, or an alarm keeps sounding with no clear cause. The nurse needs a working monitor now. The technician needs to know what happened before they can fix it.
+A patient monitor on a ward starts showing an error. The nurse needs a working monitor now. The biomedical engineering team needs to know what happened before they can fix it. Between those two needs sits a workflow: a report, an assessment, a repair or an escalation, and a decision about whether the device can go back into service.
 
-A lot of the work in a biomedical department sits between those two needs. I saw some of it during my training, and this post is what I took from it.
+When people talk about equipment downtime, they usually mean the device. Much of the delay sits in the information that moves around it.
 
-## Where I trained
+## Where this comes from
 
-I trained at Kenya Medical Training College (KMTC), first for a Certificate in Medical Engineering and then for a Diploma in Biomedical Engineering. My supervised placements were at Tenwek Hospital (February to April 2022), Kenyatta National Hospital (September to November 2022) and Kisii Teaching and Referral Hospital (February to April 2025).
+I trained in biomedical engineering at Kenya Medical Training College (KMTC), first for a Certificate in Medical Engineering and then for a Diploma in Biomedical Engineering. My supervised placements were at Tenwek Hospital (February to April 2022), Kenyatta National Hospital (September to November 2022) and Kisii Teaching and Referral Hospital (February to April 2025).
 
 Under supervision I carried out preventive maintenance, fault-finding, functional checks and record verification. The equipment included patient monitors, ventilators, infusion and syringe pumps, anaesthesia machines, operating tables and lights, and mobile X-ray and C-arm units, across ICU, theatre, radiology and outpatient areas.
 
-I was a trainee. Everything below comes from that position: watching how experienced technologists work and doing the tasks they trusted me with.
+I saw this work as a trainee, alongside experienced technologists. What follows is how I now read it as a workflow.
 
-## Downtime is measured on the ward
+## The fault resolution workflow
 
-In the workshop, a fault is a job card. On the ward, it is a missing monitor in the middle of a shift. Staff look for a spare, move a patient, or wait.
+<FlowDiagram
+  title="Medical equipment fault resolution"
+  direction="vertical"
+  steps={[
+    { label: "Fault detected", note: "Clinical staff notice abnormal equipment behaviour" },
+    { label: "Fault reported", note: "Device ID, symptoms, department and urgency" },
+    { label: "Technical assessment", note: "Inspection, troubleshooting and maintenance action" },
+    { label: "Resolution and communication", note: "Repair, escalation, status update and return-to-service decision" },
+  ]}
+/>
 
-That changed how I think about urgency. A fault on the only working ventilator in a unit is a different job from the same fault on a spare in storage. Good triage asks what the device is used for and whether a backup exists, as well as what is wrong with it.
+Each step hands information to the next person. A nurse passes a symptom to the workshop. A technician passes a finding to a supplier or a manager. Someone passes a status back to the ward. If any of those handoffs is late, vague or lost, the ward feels it as downtime, even when the repair itself was quick.
 
-## Some faults start with how equipment is used
+## Detection: the first person to notice is rarely an engineer
 
-At Tenwek I helped organise refresher sessions for nurses on choosing the right BP cuff and on handling and cleaning SpO2 cables. I also prepared a visual guide for them.
+Nurses and other clinical staff are usually the first to notice when a device behaves differently. Some of what they notice is a device fault. Some of it starts with how the equipment is used.
 
-A wrong cuff size gives a wrong reading. A cable that is pulled, kinked or cleaned with the wrong agent fails early. Neither looks like a device fault until someone calls the workshop. Short training where the equipment is used can prevent some of those calls, and it builds trust between the ward and the department.
+At Tenwek I helped organise refresher sessions for nurses on choosing the right BP cuff and on handling and cleaning SpO2 cables, and I prepared a visual guide for them. A wrong cuff size gives a wrong reading. A cable that is pulled, kinked or cleaned with the wrong agent fails early. From the ward, neither looks like a usage problem. Both arrive at the workshop as faults.
 
-Nurses are often the first to notice when a device behaves differently. They should feel free to call early and describe what they saw, and the department should make that easy.
+Detection depends on the people at the bedside. Short training where the equipment is used, and an easy way to report what staff saw, belong in the design of the workflow.
 
-## The maintenance record is part of the device
+## Reporting: what the technician needs to know
 
-At Kisii and Kenyatta I checked maintenance records and test results for accuracy and completeness.
+A report that says "monitor not working" starts an investigation from zero. A useful report answers four questions:
 
-A record tells the next technician when the device was last serviced, what failed before and which parts were replaced. Without it, the same fault gets investigated twice. With it, a manager can see that one pump keeps coming back for repair and start a replacement or supplier conversation backed by evidence.
+1. Which device is it, and where is it?
+2. What did staff see, and when did it start?
+3. Is the device in use, and is there a backup?
+4. How urgent is it for patient care?
 
-A record only helps if it is filled in the same way every time: equipment ID, the fault as reported, what was found, what was done, parts used, and whether the device went back into service.
+The last two questions matter as much as the first two. A fault on the only working ventilator in a unit is a different job from the same fault on a spare in storage. Triage that only asks what is wrong with the device treats them the same.
 
-## Planned maintenance slips when faults pile up
+This is the problem I explored in [Maintenance Triage](/work/maintenance-triage), a prototype that takes a free-text fault report and suggests the equipment type, issue type, urgency and the team that should handle it. It has not been used in a hospital. I built it to test whether adding structure at the reporting stage could shorten the first response. Software can take on that kind of paperwork. The diagnosis stays with the technician.
 
-When urgent faults arrive, planned maintenance often waits. If that keeps happening, a backlog builds, and it becomes harder to know which device is most overdue.
+## Assessment: history saves time
 
-A basic structure helps, even on paper or in a spreadsheet:
+When a technician picks up a fault, the device's history answers questions before the case is opened: when it was last serviced, what failed before and which parts were replaced.
 
-1. An up-to-date equipment inventory.
-2. A preventive maintenance schedule for each device type, following the manufacturer's guidance.
-3. Priorities set by clinical risk and by whether a backup exists.
-4. A list of overdue maintenance and repeat faults, reviewed regularly.
+At Kisii and Kenyatta I checked maintenance records and test results for accuracy and completeness. A record only helps if it is filled in the same way every time: equipment ID, the fault as reported, what was found, what was done, parts used, and whether the device went back into service. Without that, the same fault gets investigated twice.
 
-A department can start this without new software, as long as someone owns the list and keeps it current.
+Some faults leave the department because a part has to be ordered or the supplier has to be involved. At Tenwek I supported the commissioning of equipment in the maternity and surgical ward alongside the supplier's clinical applications specialist. Commissioning is the best time to collect the documentation and write down the service contacts, before the first fault turns into a search for who to call.
 
-## Suppliers are part of the team
+## Resolution: the ward needs to know too
 
-At Tenwek I supported the commissioning of equipment in the maternity and surgical ward alongside the supplier's clinical applications specialist. Commissioning is the best time to get user training done, collect the documentation and write down the service contacts, before the first fault.
+For the ward, a repair is finished when staff know the device is back. They need to know whether it is under repair, waiting for a part or cleared for use. Without that status, staff keep looking for a spare, move patients or avoid a device that already works again. A missing update can keep a device out of service after the repair is done.
 
-## Where my software work fits
+## What structured maintenance data makes visible
 
-Alongside my training I build software for health data. One prototype, [Maintenance Triage](/work/maintenance-triage), takes a free-text fault report and suggests the equipment type, issue type, urgency and the team that should handle it. It is a prototype and has not been used in a hospital. I built it because unclear fault reports slow down the first response, and I wanted to test whether adding structure at the reporting stage could help.
+When every step produces consistent data, patterns appear that no single job card shows:
 
-Software can take on the paperwork side of the job, such as logging faults clearly, tracking overdue maintenance and pulling up a device's history quickly. The diagnosis stays with the technician.
+- the same pump coming back for repair, which supports a replacement or supplier conversation backed by evidence
+- faults that come from how a device is used, which point to training
+- planned maintenance slipping because urgent faults keep taking priority, and which devices are now most overdue
 
-## What I can bring to a department
+A department can start with a spreadsheet: an up-to-date equipment inventory, a preventive maintenance schedule for each device type following the manufacturer's guidance, priorities set by clinical risk and by whether a backup exists, and a list of overdue maintenance and repeat faults that is reviewed regularly. Someone has to own that list and keep it current.
 
-I am an entry-level biomedical engineering technologist. I can:
+## The same pattern in clinical alerts
 
-1. Carry out preventive maintenance and fault-finding under the department's procedures and supervision.
-2. Keep maintenance records complete and consistent.
-3. Prepare short user guides and help run refresher sessions for clinical staff.
-4. Set up or tidy an equipment register and an overdue-maintenance list in a spreadsheet or simple database.
+My [Clinical Workflow Signal Audit](/work/clinical-workflow-signal-audit) looks at how clinical signals move toward action in an ICU. Equipment faults follow the same shape. Something is detected, it has to reach the right person in a usable form, and someone has to act and close the loop. In both cases, the delays worth finding are in the handoffs.
 
-I learn how a department already works before suggesting changes. If your department is looking for a technologist who takes records seriously and works well with ward staff, I would like to hear from you. You can email me at [kiruikevin91@gmail.com](mailto:kiruikevin91@gmail.com) or use the [contact page](/contact) on this site.
+## From equipment maintenance to better clinical systems
+
+My biomedical engineering training and hospital experience have shaped how I approach healthcare technology.
+
+Working around medical equipment taught me that technical problems rarely exist in isolation. They affect people, information, decisions and the workflows that connect them.
+
+That perspective now informs my work on healthcare AI and product systems.
+
+I am interested in understanding how clinical and operational processes actually work, identifying where information gets delayed or lost, and translating those breakdowns into structured requirements that engineering teams can implement.
+
+Whether the problem involves medical equipment maintenance, clinical alerts or fragmented hospital information, I believe better systems begin with understanding the workflow behind the problem.
+
+I write about these challenges to explore how healthcare technology can become more reliable, more practical and better aligned with the people who use it.
