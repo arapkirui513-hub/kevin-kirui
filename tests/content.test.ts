@@ -13,7 +13,7 @@ import {
 describe("content loaders", () => {
   it("validates and loads published case studies and blog articles", () => {
     expect(getAllMdxCaseStudies()).toHaveLength(6);
-    expect(getPublishedBlogArticles()).toHaveLength(1);
+    expect(getPublishedBlogArticles()).toHaveLength(2);
     expect(
       getPublishedBlogArticleBySlug("nodejs-abortcontroller-retry-cancellation"),
     ).toBeDefined();
