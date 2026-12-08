@@ -31,6 +31,17 @@ node -v
 
 After that, the tests ran again: 21/21 passing.
 
+<FlowDiagram
+  title="From warning to passing tests"
+  direction="horizontal"
+  steps={[
+    { label: "EBADENGINE warning", note: "Node 26, project needs 24.x" },
+    { label: "Tests crash", note: "Vitest files crash on load" },
+    { label: "Switch Node", note: "fnm use 24" },
+    { label: "Tests pass", note: "21/21 passing" },
+  ]}
+/>
+
 ## What I learned
 
 An `EBADENGINE` warning is worth reading. It told me about the version mismatch before the tests crashed.
