@@ -1,45 +1,45 @@
 import Section from "@/components/ui/Section";
 import { Container } from "@/components/ui/Container";
-import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Button } from "@/components/ui/Button";
 
 import { home } from "@/data/home";
+import { site } from "@/data/site";
 
 export function Hero() {
   return (
     <Section
-  spacing="spacious"
-  className="pt-16 md:pt-20 pb-12 md:pb-16"
->
+      spacing="spacious"
+      className="pt-20 md:pt-28"
+    >
       <Container>
-        <div className="max-w-4xl">
-          <SectionHeading
-            as="h1"
-            eyebrow={home.hero.eyebrow}
-            title={home.hero.title}
-            description={home.hero.description}
-            divider="heartbeat"
-          />
+        <div className="mx-auto flex max-w-3xl flex-col items-center text-center">
+          <h1 className="display">
+            Hi, I&apos;m {site.author.name}
+          </h1>
 
-          <p className="body-lg mt-6 max-w-2xl font-medium text-black/80">
-            {home.hero.proof}
+          <p className="label mt-6 md:mt-8">
+            {site.author.role}
           </p>
 
-          <p className="body mt-3 max-w-2xl text-black/60">
-            {home.hero.credibility}
+          <p className="mt-5 max-w-2xl text-xl font-medium leading-snug tracking-tight text-ink md:text-2xl">
+            {home.hero.title}
           </p>
 
-          <div className="mt-8 flex flex-wrap gap-4">
-            <Button href={home.hero.primaryCta.href}>
-              {home.hero.primaryCta.label}
-            </Button>
+          <div className="mt-10 flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:justify-center">
+            <Button href="#projects">View Projects</Button>
 
             <Button
-              href={home.hero.secondaryCta.href}
+              href="/cv/kevin-kirui-cv.pdf"
               variant="secondary"
+              download="kevin-kirui-cv.pdf"
             >
-              {home.hero.secondaryCta.label}
+              Download CV
             </Button>
+          </div>
+
+          <div className="mt-12 max-w-xl space-y-2 text-sm leading-relaxed text-ink-muted">
+            <p>{home.hero.proof}</p>
+            <p>{home.hero.credibility}</p>
           </div>
         </div>
       </Container>

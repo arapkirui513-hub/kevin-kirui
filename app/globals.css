@@ -48,6 +48,14 @@ html {
   background-color: var(--color-background);
 }
 
+/* The header is sticky from md up (about 80px tall). Keep in-page anchor
+   targets (#projects, table-of-contents headings) clear of it. */
+@media (min-width: 48rem) {
+  html {
+    scroll-padding-top: 6rem;
+  }
+}
+
 body {
   position: relative;
   margin: 0;
