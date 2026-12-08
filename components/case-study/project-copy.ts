@@ -38,9 +38,9 @@ export const projectCopy: Record<string, ProjectCopy> = {
     summary:
       "Built a county-level planning tool on 10,483 health facility records from Kenya's public facility data, surfacing service and ownership gaps by region.",
     screenshot: {
-      src: "/images/case-studies/kenya-health-need-index.png",
+      src: "/images/case-studies/kenya-health-need-index-cropped.png",
       width: 1896,
-      height: 880,
+      height: 874,
     },
   },
   "maintenance-triage": {

@@ -5,7 +5,7 @@ import { TextLink } from "@/components/ui/TextLink";
 
 import type { CaseStudyFrontmatter } from "@/types/case-study";
 
-import { projectCopy } from "./project-copy";
+import { projectCopy, projectImage } from "./project-copy";
 
 type ProjectBlockProps = {
   project: CaseStudyFrontmatter;
@@ -23,6 +23,7 @@ const isDev = process.env.NODE_ENV === "development";
 
 export function ProjectBlock({ project }: ProjectBlockProps) {
   const copy = projectCopy[project.slug];
+  const image = projectImage(project.slug, project.featuredImage);
   const href = `/work/${project.slug}`;
 
   const fields: Field[] = [
@@ -56,14 +57,16 @@ export function ProjectBlock({ project }: ProjectBlockProps) {
         tabIndex={-1}
         aria-hidden="true"
         className="group block overflow-hidden rounded-panel border border-line bg-card-strong shadow-[0_1px_2px_rgb(13_14_17/0.04),0_12px_32px_-16px_rgb(13_14_17/0.18)]"
+        style={{ backgroundColor: image.background }}
       >
+        {/* Height cap keeps square images from towering over the text. */}
         <Image
-          src={project.featuredImage}
+          src={image.src}
           alt=""
-          width={1200}
-          height={630}
+          width={image.width}
+          height={image.height}
           sizes="(min-width: 1024px) 34rem, 100vw"
-          className="h-auto w-full transition-transform duration-500 ease-out group-hover:scale-[1.02] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+          className="mx-auto h-auto max-h-[26rem] w-auto max-w-full transition-transform duration-500 ease-out group-hover:scale-[1.02] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
         />
       </Link>
 

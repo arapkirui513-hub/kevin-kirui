@@ -13,7 +13,6 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 import { TextLink } from "@/components/ui/TextLink";
 
 import {
-  getAllCaseStudies,
   getPublishedCaseStudies,
   getPublishedCaseStudyBySlug,
 } from "@/lib/case-studies";
@@ -93,8 +92,9 @@ export default async function CaseStudyPage({
   const image = projectImage(slug, caseStudy.frontmatter.featuredImage);
   const headings = extractHeadings(caseStudy.source);
 
-  const relatedCaseStudies = getAllCaseStudies()
-    .filter((study) => study.slug !== slug)
+  const relatedProjects = getPublishedCaseStudies()
+    .map((study) => study.frontmatter)
+    .filter((project) => project.slug !== slug)
     .slice(0, 2);
 
   return (
@@ -234,11 +234,8 @@ export default async function CaseStudyPage({
               />
 
               <div className="grid gap-8 md:grid-cols-2">
-                {relatedCaseStudies.map((study) => (
-                  <CaseStudyCard
-                    key={study.slug}
-                    caseStudy={study}
-                  />
+                {relatedProjects.map((project) => (
+                  <CaseStudyCard key={project.slug} project={project} />
                 ))}
               </div>
             </div>

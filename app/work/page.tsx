@@ -5,7 +5,7 @@ import { Container } from "@/components/ui/Container";
 import Section from "@/components/ui/Section";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 
-import { getAllCaseStudies } from "@/lib/case-studies";
+import { getPublishedCaseStudies } from "@/lib/case-studies";
 import { site } from "@/data/site";
 
 export const metadata: Metadata = {
@@ -27,7 +27,9 @@ export const metadata: Metadata = {
 };
 
 export default function WorkPage() {
-  const caseStudies = getAllCaseStudies();
+  const projects = getPublishedCaseStudies().map(
+    (study) => study.frontmatter
+  );
 
   return (
     <Section spacing="spacious">
@@ -37,16 +39,12 @@ export default function WorkPage() {
           eyebrow={site.work.eyebrow}
           title={site.work.title}
           description={site.work.description}
-          divider="heartbeat"
-          className="mb-16"
+          className="mb-14 md:mb-16"
         />
 
-        <div className="grid gap-8 md:grid-cols-2">
-          {caseStudies.map((caseStudy) => (
-            <CaseStudyCard
-              key={caseStudy.slug}
-              caseStudy={caseStudy}
-            />
+        <div className="grid gap-6 md:grid-cols-2 md:gap-8">
+          {projects.map((project) => (
+            <CaseStudyCard key={project.slug} project={project} />
           ))}
         </div>
       </Container>
