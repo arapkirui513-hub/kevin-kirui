@@ -2,6 +2,7 @@ import { compileMDX } from "next-mdx-remote/rsc";
 
 import { Callout } from "./Callout";
 import { CaseSummary } from "./CaseSummary";
+import { DataTable } from "./DataTable";
 import { MetricCard } from "./MetricCard";
 import { MetricGrid } from "./MetricGrid";
 import { Figure } from "./Figure";
@@ -43,6 +44,7 @@ function H3({ children }: HeadingProps) {
 const components = {
   Callout,
   CaseSummary,
+  DataTable,
   Figure,
   FlowDiagram,
   MetricCard,
@@ -54,7 +56,7 @@ const components = {
 // Components that may receive plain-data attribute expressions such as
 // steps={[...]}. Every other component keeps next-mdx-remote's default of
 // stripping attribute expressions (see lib/mdx-literal-props.ts).
-const LITERAL_PROP_COMPONENTS = ["FlowDiagram"] as const;
+const LITERAL_PROP_COMPONENTS = ["DataTable", "FlowDiagram", "MetricGrid"] as const;
 
 export async function compileContent(source: string) {
   const { content } = await compileMDX({

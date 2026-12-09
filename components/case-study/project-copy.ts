@@ -37,16 +37,17 @@ export const projectCopy: Record<string, ProjectCopy> = {
     },
   },
   "clinical-workflow-signal-audit": {
-    imageAlt: "Clinical Workflow Signal Audit ICU dashboard overview",
+    imageAlt: "Signal Audit ICU dashboard prototype showing the operations overview",
     contribution:
       "Scoped, designed, and built the workflow audit and analysis.",
     summary:
-      "Modeled signal-to-action latency across 500 synthetic ICU workflow events. Found a 36-minute median response time and 63.8% SLA compliance, with a full audit trail from signal to action.",
+      "In a simulation of 500 synthetic ICU workflow events, measured a 36.0-minute median signal-to-action time, 63.8% SLA compliance and 181 breaches, with every number regenerated from the repository.",
     measuredResult: true,
     screenshot: {
-      src: "/images/case-studies/clinical-dashboard-overview.png",
-      width: 1672,
-      height: 941,
+      src: "/images/case-studies/signal-audit-dashboard-overview.png",
+      width: 1407,
+      height: 811,
+      background: "#0b1015",
     },
   },
   "kenya-health-dashboard": {

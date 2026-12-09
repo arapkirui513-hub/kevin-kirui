@@ -2,7 +2,7 @@
 title: "Clinical Workflow Signal Audit"
 slug: "clinical-workflow-signal-audit"
 
-summary: "A workflow analytics system that models ICU signal-to-action pathways using synthetic clinical workflow data to measure latency, SLA compliance, escalation performance, and data quality."
+summary: "ICU warning signals stall between detection and action because they are spread across separate systems. I built a simulation, a metrics pipeline and a dashboard prototype that measure signal-to-action time against escalation targets, using 500 synthetic events."
 
 published: true
 featured: true
@@ -22,348 +22,292 @@ category: Healthcare AI
 tags:
   - Clinical Workflows
   - Workflow Analytics
-  - Healthcare AI
-  - Product Systems
+  - Python
+  - PostgreSQL
+  - FHIR R4
+  - FastAPI
   - Synthetic Data
-  - Workflow Simulation
-  - Operational Analytics
 
 repository: "https://github.com/arapkirui513-hub/clinical-workflow-signal-audit"
 demo: "https://workflow-signal-audit.lovable.app"
 
 status: Completed
 
-readingTime: "8 min"
+readingTime: "9 min"
 
 featuredImage: "/images/og/clinical-workflow-signal-audit.jpg"
 ogImage: "/images/og/clinical-workflow-signal-audit.jpg"
 ---
 
 <CaseSummary
-  problem="Hospital information systems record alerts, results and documentation, but often give limited visibility into how signals progress from detection to acknowledgement, escalation and completed action."
-  built="Scoped, designed, and built the workflow audit and analysis: a simulation specification, a synthetic ICU workflow dataset generator, an automated metrics engine and a dashboard."
-  result="Across 500 synthetic ICU workflow events, 63.8% met their response targets and 181 breached them, with a 36-minute median signal-to-action time. Every metric can be regenerated from the repository."
-  limits="Uses 500 synthetic events. Shows how the model behaves in simulation, not how it performs in a live clinical setting."
+  problem="Vitals, labs, notes and pages live in separate systems, so a warning signal can sit unseen or unacknowledged. Teams have to rebuild the timeline by hand to find where it stalled."
+  built="A synthetic ICU workflow dataset, a Python metrics pipeline, a PostgreSQL schema, four action tiers with response targets, an SLA breach model, a FHIR R4 layer with a small API, and a clickable dashboard prototype."
+  result="Across 500 simulated events: 36.0-minute median signal-to-action time, 63.8% SLA compliance, 181 breaches and 74 records with data quality issues. Every number is regenerated from the repository."
+  limits="All data is synthetic and the system has not been used in a hospital. The results show that the measurement works. They say nothing about how a real ICU performs."
 />
 
-## Executive Summary
-
-The Clinical Workflow Signal Audit demonstrates how workflow analytics can identify delayed clinical responses, missed escalations, and operational bottlenecks before deployment using reproducible simulation and evidence-driven reporting.
-
-Rather than focusing on predictive models, the project evaluates operational performance by measuring signal-to-action latency, SLA compliance, workflow routing, and data quality across simulated ICU workflow events.
-
-To support reproducible evaluation, I designed a complete evidence pipeline consisting of a simulation specification, a synthetic workflow dataset generator, and an automated metrics engine. Every reported result can be regenerated directly from the project repository, ensuring the evaluation process is transparent, repeatable, and verifiable.
-
-The simulation generated a reproducible synthetic ICU workflow dataset together with automated evidence reports that quantify workflow performance, SLA compliance, latency, and data quality. The key outcomes are summarized below.
-
-<MetricGrid>
+<MetricGrid columns={4}>
 
 <MetricCard
-  label="Workflow Events"
+  label="Workflow events"
   value="500"
-  description="Synthetic ICU workflow events"
+  description="Synthetic ICU workflow events, 497 synthetic patients"
 />
 
 <MetricCard
-  label="Unique Patients"
-  value="497"
-  description="Synthetic patient encounters"
+  label="Median signal-to-action"
+  value="36.0 min"
+  description="From signal generated to action started"
 />
 
 <MetricCard
-  label="SLA Compliance"
+  label="SLA compliance"
   value="63.8%"
-  description="Workflow events meeting response targets"
+  description="181 events breached their tier target"
 />
 
 <MetricCard
-  label="Median Latency"
-  value="36 min"
-  description="Median signal-to-action time"
-/>
-
-<MetricCard
-  label="Data Quality Issues"
+  label="Data quality issues"
   value="74"
-  description="14.8% intentionally simulated"
+  description="14.8% of records carry a simulated defect"
 />
 
 </MetricGrid>
 
-<Callout
-  variant="decision"
->
+<Callout variant="warning">
 
-The project evaluates workflow performance rather than diagnostic accuracy. Synthetic ICU workflow data was intentionally used to validate workflow logic, escalation rules, and evidence generation without processing patient-identifiable information.
+Every result on this page comes from a simulation. The events, patients and timings were generated by a script. No real patient data was used and nothing here was measured in a clinical setting.
 
 </Callout>
 
-The following sections describe the clinical workflow challenge that motivated the project, the system architecture, and the reproducible evaluation pipeline used to generate the reported evidence.
+## The problem
 
-## Context
+In an ICU, the signs that a patient is getting worse come from many places at once. Time is lost between a signal appearing and someone acting on it. Five gaps cause most of that delay:
 
-Modern intensive care units operate as complex information environments where patient monitors, laboratory systems, electronic medical records, nursing documentation, and clinical communication tools continuously generate and exchange clinical information. While these systems capture large volumes of data, delivering safe and timely care depends on how effectively that information is acknowledged, prioritised, escalated, and acted upon by clinical teams.
+- **Fragmented systems.** Vitals sit on the bedside monitor, lab results in the lab system, notes in the EMR and escalations on a pager or phone. Nobody sees the whole trajectory in one place.
+- **Delayed escalation.** A page can go unacknowledged, and pagers often have no read receipt. Without a clock on each escalation, nobody knows it is late until something goes wrong.
+- **Documentation lag.** Notes and vitals are often charted after the event. The record then looks cleaner and more on time than the work was.
+- **Handoff gaps.** Shift handoff summaries can drop a slow trend, such as lactate creeping up over several hours.
+- **Data quality.** Missing labs, backdated vitals, duplicate records and clocks that drift between systems can push a risk score up or down for the wrong reason.
 
-As healthcare organisations place greater emphasis on quality improvement and operational performance, understanding how information moves through clinical workflows has become as important as measuring patient outcomes. Delayed acknowledgements, missed escalations, inconsistent documentation, and prolonged response times can introduce operational risk even when the underlying clinical information is accurate.
+The question the project asks is: how long does it take a signal to move from generation to detection, acknowledgement, action and completion, and where does it stall?
 
-Workflow analytics addresses this challenge by analysing how signals move from detection to action rather than focusing solely on the signals themselves. Measuring signal-to-action latency, SLA compliance, workflow routing, and data quality provides operational insight into where processes succeed and where they begin to fail.
+## Scenario: Bed 12
 
-This project models the lifecycle of simulated clinical signals as they progress through detection, acknowledgement, escalation, and completed action within an ICU workflow. A synthetic dataset and reproducible evidence generation pipeline were developed to evaluate workflow behaviour in a controlled environment, enabling repeatable analysis without processing patient-identifiable information.
+A fictional example of the problem. The times are illustrative and do not come from the dataset.
 
 <FlowDiagram
-  title="Signal lifecycle"
+  title="Bed 12: from lactate result to completed fluids"
   direction="vertical"
   steps={[
-    { label: "Signal generated" },
-    { label: "Detected" },
-    { label: "Acknowledged" },
-    { label: "Action", note: "36 min median signal-to-action time across 500 synthetic events" }
+    { label: "10:05 Lactate result posts", note: "Rising lactate appears in the lab system. Nobody is watching that screen." },
+    { label: "10:20 Heart rate climbs", note: "Tachycardia shows on the bedside monitor. It is not linked to the lactate result." },
+    { label: "11:40 Notes catch up", note: "Nursing notes covering the last two hours are charted late." },
+    { label: "12:30 Resident paged", note: "The page is not acknowledged and there is no read receipt." },
+    { label: "13:15 Attending sees the full picture", note: "Escalation is already late. The team rebuilds the timeline by hand." },
+    { label: "13:25 Fluids ordered", note: "Action starts 3 hours 20 minutes after the first signal." },
+    { label: "14:05 Fluids completed", note: "4 hours after the lactate result." }
   ]}
 />
 
-## Problem
+With Signal Audit, the same four hours become one timeline. The lactate result is timestamped when it is generated, detected and acknowledged. It is given a tier with a response target, and the SLA clock starts. If nobody acknowledges it in time, the event is marked as breached and routed to the next level. Data quality problems, such as the late notes, are flagged on the event. That answers the practical questions: what changed, who saw it, who acted, whether the target was met and where the signal stalled.
 
-Modern hospital information systems capture large volumes of clinical data, but they are not designed to evaluate workflow performance as information moves between clinical teams. While individual systems record alerts, laboratory results, documentation updates, and communication events, they often provide limited visibility into how these signals progress from detection to acknowledgement, escalation, and completed action.
+## What I built
 
-As a result, operational questions such as whether an alert was acknowledged within its service-level target, whether an escalation followed the intended pathway, or where delays occurred between detection and intervention can be difficult to answer without manually reconstructing events across multiple systems.
+Each part below is in the [source repository](https://github.com/arapkirui513-hub/clinical-workflow-signal-audit). Some parts run as code and some exist as a schema, a written rule or a prototype screen. The list says which.
 
-This lack of workflow visibility makes it challenging to evaluate operational performance independently of clinical outcomes. Teams may know that an alert occurred, but have limited insight into whether workflow delays, communication gaps, or documentation quality contributed to slower responses or reduced coordination.
+1. **Synthetic dataset.** A Python generator writes 500 ICU workflow events. Each has a unit, a signal type, five timestamps (generated, detected, acknowledged, action started, action completed), a tier, an escalation state, an SLA target, a breach flag, routing attempts and a data quality label.
+2. **Python metrics pipeline.** `calculate_metrics.py` reads the dataset, checks that the required columns exist, and writes `metrics.json` and a Markdown evidence report. Every result on this page comes from that file.
+3. **PostgreSQL schema.** A schema with a signal audit fact table, dimension tables for patients, signal sources, clinical actors and bottlenecks, a clinician override table, and indexes for patient trajectory, tier and SLA breach queries.
+4. **Data quality gate.** Five defect types (missing lab, clock drift, backdated vital, duplicate record, missing documentation) are labelled in the dataset and counted by the pipeline. The suppression rule is written down: if a vital is backdated, a clock has drifted or more than two inputs are missing, the risk score is withheld and the event goes to a data review queue. The metrics pipeline does not run that rule yet.
+5. **Risk tiering.** Four tiers, Monitor, Review, Escalate and Activate, each with a response target and a route. The interface shows the action ("Resident review needed within 15 minutes") instead of a raw score.
+6. **SLA escalation model.** Each event with a target is checked against it. If signal-to-action time exceeds the target, the event is marked as breached. Routing attempts are recorded per event.
+7. **FHIR R4 layer.** Workflow events are mapped to FHIR Patient, Observation and Task resources and packaged as a Bundle, with custom CodeSystems for tiers and escalation states. A small FastAPI service exposes `/fhir` endpoints. Samples pass the HAPI FHIR validator against FHIR 4.0.1 with no errors. It is not a full FHIR server.
+8. **Dashboard prototype.** A clickable prototype built in Lovable, with an operations overview, a high-risk patient queue, an escalation SLA tracker and a data quality panel. It uses illustrative values and is not connected to the pipeline.
+9. **Human override loop.** Accept, Review and Override controls on each recommendation in the prototype, and an override table in the schema that records the reason.
 
-This project addresses that gap by modelling operational behaviour as measurable workflow events rather than isolated system logs. The objective was to develop a reproducible workflow simulation capable of quantifying signal-to-action latency, SLA compliance, workflow routing, and data quality using synthetic ICU workflow data. The resulting evidence provides an operational perspective that complements traditional clinical reporting while remaining fully reproducible.
+## System architecture
 
-## Objectives
-
-The project was developed around five primary objectives:
-
-1. **Model clinical workflow events as measurable operational processes** by representing each stage of a workflow from signal generation through acknowledgement, escalation, and completed action.
-
-2. **Measure workflow performance using reproducible operational metrics**, including signal-to-action latency, SLA compliance, workflow routing, and data quality.
-
-3. **Build a reproducible simulation and evidence pipeline** capable of generating synthetic workflow events, calculating performance metrics, and producing evidence-backed reports directly from the generated dataset.
-
-4. **Design a workflow analytics dashboard** that presents operational performance in a structured format, enabling healthcare teams to monitor workflow reliability and service-level performance.
-
-5. **Demonstrate a workflow-first approach to healthcare AI product design** by showing how workflow analytics can complement existing clinical information systems through transparent, measurable, and reproducible evaluation.
-
-## Approach
-
-I approached the project from a workflow analytics perspective rather than a traditional predictive AI perspective. Instead of modelling patient outcomes, the project models the operational journey of a clinical signal as it moves through an ICU workflow, from generation and detection to acknowledgement, escalation, and completed action.
-
-The implementation was guided by three design principles.
-
-### 1. Treat workflows as observable systems
-
-Each workflow event was represented as a measurable operational process with defined timestamps, escalation states, service-level targets, and completion outcomes. This made it possible to analyse how information moved through the workflow rather than treating alerts as isolated system events.
-
-### 2. Build reproducible evidence into the system
-
-Rather than manually documenting project metrics, the system includes a reproducible evidence pipeline consisting of a simulation specification, synthetic dataset generator, automated metrics engine, and generated evidence reports. Every published metric can be regenerated directly from the project repository, making the evaluation process transparent, repeatable, and verifiable.
-
-### 3. Separate analysis from implementation details
-
-The workflow model, simulation engine, evidence generation pipeline, and dashboard presentation were designed as independent layers with clearly defined responsibilities. This separation improves maintainability, simplifies validation, and allows each layer to evolve without affecting the overall workflow model.
-
-These principles shaped both the technical architecture and the documentation strategy, ensuring that implementation decisions remain traceable from the simulation specification through to the published evidence and final case study.
-
-## System Design
-
-The system was designed as a layered workflow analytics architecture in which each layer has a single, clearly defined responsibility. This separation allows workflow simulation, evidence generation, operational analysis, and presentation to evolve independently while producing consistent, traceable, and reproducible outputs.
-
-The architecture consists of five logical layers.
-
-### 1. Workflow Simulation Layer
-
-The workflow simulation layer generates synthetic ICU workflow events representing the operational lifecycle of a clinical signal. Each event captures timestamps, workflow tier, escalation state, routing behaviour, service-level targets, and data quality status, producing a reproducible dataset for downstream analysis.
-
-### 2. Evidence Generation Layer
-
-The evidence generation layer processes the simulated workflow dataset and calculates operational metrics including workflow volume, signal-to-action latency, SLA compliance, workflow tier distribution, routing behaviour, and data quality statistics. The resulting metrics are exported as both machine-readable JSON and human-readable Markdown reports, ensuring that every published result is reproducible.
-
-### 3. Operational Analysis Layer
-
-The operational analysis layer transforms raw operational metrics into aggregated insights that describe overall system behaviour rather than individual workflow events. This layer enables evaluation of workflow reliability, operational performance, and process bottlenecks across the simulated environment.
-
-### 4. Presentation Layer
-
-The presentation layer exposes these operational insights through role-oriented dashboard views that highlight workflow latency, escalation performance, service-level compliance, and data quality trends. Rather than presenting isolated workflow events, the interface emphasises operational visibility across the complete workflow.
-
-### 5. Documentation Layer
-
-The documentation layer connects the simulation specification, generated datasets, evidence reports, project repository, and published case study into a single traceable workflow. This ensures that every reported metric, architectural decision, and implementation outcome can be traced back to reproducible project artefacts, allowing the project to evolve without losing consistency between implementation, evidence, and documentation.
-
-<Figure
-  src="/images/case-studies/clinical-dashboard-overview.png"
-  alt="Clinical Workflow Signal Audit ICU dashboard overview"
-  caption="The ICU dashboard brings signal-to-action latency, active escalations, risk tiers, and workflow data quality into a single operational view."
-  width={1672}
-  height={941}
+<FlowDiagram
+  title="Signal Audit system architecture"
+  direction="vertical"
+  steps={[
+    { label: "Data sources", note: "Vitals, labs, EMR notes, alarms, handoffs. Simulated here by the synthetic dataset generator." },
+    { label: "Signal audit trail", note: "Generated, detected, acknowledged, action started, action completed. One timestamp per stage." },
+    { label: "Data quality gate", note: "Flags missing labs, backdated vitals, clock drift, duplicates and missing notes. Unreliable events go to data review." },
+    { label: "Risk tiering", note: "Monitor, Review, Escalate or Activate, each with a response target and a route." },
+    { label: "SLA escalation model", note: "Compares signal-to-action time with the tier target. A breach marks the event and routes it to the next level." },
+    { label: "Outputs", note: "metrics.json and an evidence report from the Python pipeline. FHIR R4 Bundles through the FastAPI service. Rows in the PostgreSQL schema." },
+    { label: "Dashboard prototype", note: "Patient queue, SLA tracker and data quality panel for nurse managers, charge nurses and residents." },
+    { label: "Human override and audit", note: "Clinicians accept, review or override. The schema stores each override with its reason, for later rule review." }
+  ]}
 />
 
-## Technical Implementation
+Steps 3 and 8 are designed and documented (rules, schema and prototype screens). The metrics pipeline does not run them yet. The workflow rules are deterministic and testable. FHIR is used to represent the events in a standard format, not to run the workflow, and no routing decision is handed to a language model.
 
-The project was implemented as a reproducible workflow analytics system centred on simulation, evidence generation, and operational reporting. Rather than treating the dashboard as the primary deliverable, the implementation was structured so that every published metric could be traced back to generated workflow events and reproducible analysis.
+## Risk tiering
 
-The implementation consists of four major components.
-
-### 1. Workflow Simulation
-
-A Python-based simulation engine generates synthetic ICU workflow events that represent the operational lifecycle of clinical signals. Each generated event records timestamps for signal generation, detection, acknowledgement, action initiation, and workflow completion together with workflow tier, escalation state, routing behaviour, service-level targets, and simulated data quality conditions.
-
-The simulation follows a documented specification, allowing identical datasets to be regenerated consistently while avoiding the use of patient-identifiable information.
-
-### 2. Evidence Generation
-
-A dedicated metrics engine processes the generated workflow dataset and calculates operational performance indicators including workflow volume, signal-to-action latency, SLA compliance, workflow tier distribution, routing behaviour, and data quality statistics.
-
-The analysis exports both machine-readable (`metrics.json`) and human-readable (`evidence_report.md`) outputs, ensuring that every published metric is generated directly from the underlying dataset rather than being manually assembled.
-
-### 3. Dashboard Implementation
-
-The dashboard consumes the generated evidence and presents aggregated operational metrics through role-oriented visualisations. Rather than displaying individual workflow events, the interface focuses on workflow latency, escalation performance, service-level compliance, workflow tier distribution, and data quality indicators, providing an operational view of system performance.
-
-### 4. Documentation and Reproducibility
-
-Documentation forms an integral part of the implementation rather than existing separately from it. The project includes a simulation specification, reproducible dataset generator, evidence generation scripts, generated reports, and a structured technical case study. Together these artefacts create a transparent workflow in which implementation, evidence generation, and published documentation remain aligned and reproducible as the project evolves.
-
-## Results
-
-The completed simulation generated a reproducible dataset of **500 synthetic workflow events** involving **497 unique synthetic patients**, providing a controlled environment for evaluating workflow behaviour without the use of real clinical data.
-
-Analysis of the generated dataset produced the following operational results.
-
-<MetricGrid>
-
-<MetricCard
-  label="Workflow Events"
-  value="500"
-  description="Synthetic ICU workflow events"
+<DataTable
+  caption="Workflow tiers, response targets and routes, from docs/risk_tiering_logic.md. Event counts are from metrics.json."
+  columns={["Tier", "Meaning", "Response target", "Route", "Simulated events"]}
+  numeric={[4]}
+  rows={[
+    ["Monitor", "Routine observation", "None", "Continue monitoring", 218],
+    ["Review", "Nurse review needed", "30 min", "Bedside nurse", 157],
+    ["Escalate", "Clinician review needed", "15 min", "Resident or charge nurse", 89],
+    ["Activate", "Critical workflow risk", "5 min", "Rapid response team or attending", 36]
+  ]}
 />
 
-<MetricCard
-  label="Unique Patients"
-  value="497"
-  description="Synthetic patient encounters"
-/>
+A tier describes what should happen next and how fast. It is not a diagnosis. The tier tells the person looking at the screen who needs to act and by when.
 
-<MetricCard
-  label="SLA Compliance"
-  value="63.8%"
-  description="Workflow events meeting response targets"
-/>
+<Callout variant="decision">
 
-<MetricCard
-  label="SLA Breaches"
-  value="181"
-  description="Exceeded configured response targets"
-/>
-
-<MetricCard
-  label="Median Latency"
-  value="36 min"
-  description="Median signal-to-action time"
-/>
-
-<MetricCard
-  label="Mean Latency"
-  value="34.4 min"
-  description="Average signal-to-action time"
-/>
-
-<MetricCard
-  label="Data Quality Issues"
-  value="74"
-  description="14.8% intentionally simulated"
-/>
-
-</MetricGrid>
-
-<Figure
-  src="/images/case-studies/clinical-escalation-sla.png"
-  alt="Clinical Workflow Signal Audit escalation and SLA tracking"
-  caption="The escalation view makes acknowledgement latency, SLA compliance, escalation state, and channel performance visible across active signals."
-  width={1672}
-  height={941}
-/>
-
-<Figure
-  src="/images/case-studies/clinical-signal-detail.png"
-  alt="Clinical Workflow Signal Audit signal detail and audit trail"
-  caption="The signal detail view traces each workflow event from generation through detection, acknowledgement, action, completion, and follow-up."
-  width={1672}
-  height={941}
-/>
-
-### Workflow Tier Distribution
-
-The generated workflow events were distributed across four workflow tiers, producing a realistic mix of routine monitoring, clinician review, escalation, and critical activation scenarios.
-
-<MetricGrid>
-
-<MetricCard
-  label="Monitor"
-  value="218"
-  description="Routine monitoring events"
-/>
-
-<MetricCard
-  label="Review"
-  value="157"
-  description="Clinical review required"
-/>
-
-<MetricCard
-  label="Escalate"
-  value="89"
-  description="Escalation workflow initiated"
-/>
-
-<MetricCard
-  label="Activate"
-  value="36"
-  description="Highest-priority workflow events"
-/>
-
-</MetricGrid>
-
-<Figure
-  src="/images/case-studies/clinical-patient-queue.png"
-  alt="Clinical Workflow Signal Audit patient queue and risk prioritization"
-  caption="The patient queue prioritizes patients by workflow risk tier, surfacing higher-risk cases and their required actions before routine monitoring cases."
-  width={1672}
-  height={941}
-/>
-
-<Callout
-  title="Key Result"
-  variant="success"
->
-
-The workflow simulation consistently generated reproducible operational evidence across workflow latency, escalation performance, workflow routing, and data quality. Every published metric was calculated automatically from the generated dataset through the evidence generation pipeline, ensuring that reported results remain transparent, traceable, and reproducible.
+Tiers are written in action language. "Tier: Escalate. Resident review needed within 15 minutes" tells a busy clinician what to do. "Composite risk score: 84.2" does not.
 
 </Callout>
 
-These results demonstrate that the simulation successfully models measurable operational behaviour across multiple workflow pathways while producing evidence that can be regenerated directly from the project repository. Rather than relying on manually documented outcomes, the project establishes a repeatable evaluation process in which workflow simulation, evidence generation, and reporting remain fully aligned.
+## Results
 
-## Lessons Learned
+These results come from one run of the simulation: 500 synthetic events and 497 synthetic patients. I recomputed every value from the generated CSV, and each one matches `output/metrics.json`.
 
-This project reinforced that workflow analytics is not simply about visualising operational data. A dashboard can display workflow metrics, but those metrics become far more valuable when they are supported by reproducible evidence that explains how they were generated and what they represent.
+<MetricGrid columns={3}>
 
-Designing the simulation specification, synthetic dataset generator, and automated evidence pipeline fundamentally changed how I think about healthcare AI product development. Rather than manually documenting project outcomes, I now prefer building systems that generate their own evidence directly from reproducible workflows. This approach improves transparency, reduces inconsistencies between implementation and documentation, and makes future validation significantly easier.
+<MetricCard
+  label="Median signal-to-action"
+  value="36.0 min"
+  description="Mean 34.4 min, range 3 to 67 min"
+/>
 
-The project also demonstrated that documentation should be treated as part of the product rather than as a separate deliverable created after implementation. Integrating simulation specifications, generated evidence, technical documentation, and the published case study into a single workflow created a traceable relationship between the implementation, generated artefacts, and published conclusions.
+<MetricCard
+  label="SLA compliance"
+  value="63.8%"
+  description="181 breaches across 500 events"
+/>
 
-Perhaps the most important lesson was recognising that healthcare workflow systems should be evaluated by how reliably they measure, explain, and reproduce operational behaviour—not simply by what they display. That perspective now shapes how I approach workflow analytics, healthcare AI product design, and technical documentation.
+<MetricCard
+  label="Routing attempts"
+  value="1.18"
+  description="Mean per event, maximum 3"
+/>
 
-## What I'd Do Next
+</MetricGrid>
 
-If I continued developing this project, I would focus on evolving the workflow analytics framework from a controlled simulation environment into a reusable operational platform capable of supporting multiple healthcare workflows.
+### Latency and SLA by tier
 
-The first priority would be introducing configurable workflow models. Rather than relying on a single simulated ICU workflow, the system should allow departments such as emergency medicine, radiology, laboratory services, and inpatient wards to define their own escalation pathways, service-level targets, workflow tiers, and operational rules.
+<DataTable
+  caption="Signal-to-action time and SLA results by tier, from metrics.json. Monitor events have no response target, so they cannot breach."
+  columns={["Tier", "Events", "Median", "Range", "Target", "Breaches", "Compliance"]}
+  numeric={[1, 2, 3, 4, 5, 6]}
+  rows={[
+    ["Activate", 36, "10.0 min", "3 to 16 min", "5 min", 33, "8.3%"],
+    ["Escalate", 89, "17.0 min", "10 to 27 min", "15 min", 54, "39.3%"],
+    ["Review", 157, "32.0 min", "20 to 45 min", "30 min", 94, "40.1%"],
+    ["Monitor", 218, "47.0 min", "32 to 67 min", "None", 0, "100.0%"]
+  ]}
+/>
 
-The second priority would be expanding interoperability. Supporting healthcare standards such as HL7 FHIR would allow workflow events to be generated from realistic system interactions while maintaining a clear separation between operational workflow analysis and clinical decision support.
+Two things matter when reading this table.
 
-The third priority would be strengthening the analytics layer through longitudinal trend analysis, workflow benchmarking, and comparative reporting across departments and workflow types. This would make it possible to evaluate operational performance over time rather than analysing individual simulation runs in isolation.
+First, the overall 63.8% includes the 218 Monitor events, which have no target and always count as compliant. Of the 282 events that do have a target, 181 breached it.
 
-Finally, I would package the workflow simulation engine, evidence generation pipeline, and reporting framework as reusable platform components rather than project-specific scripts. This would enable future workflow analytics projects to share a common simulation, evaluation, and publishing pipeline while maintaining the same reproducible evidence standard established throughout this project.
+Second, the breach rates come from the timing ranges I set in the generator. Activate events were given a signal-to-action time of up to 16 minutes against a 5-minute target, so most of them breach. The table shows that the pipeline catches breaches and reports them by tier. It does not show how fast any real team responds.
 
-Collectively, these improvements would evolve the project from a reproducible proof of concept into a scalable operational analytics platform capable of supporting operational analysis across diverse healthcare environments.
+### Escalation state and data quality
+
+<DataTable
+  caption="Escalation state of each event at the end of the simulation, from metrics.json."
+  columns={["State", "Events"]}
+  numeric={[1]}
+  rows={[
+    ["Completed", 352],
+    ["Acknowledged", 109],
+    ["Pending", 39]
+  ]}
+/>
+
+<DataTable
+  caption="Simulated data quality issues, from metrics.json. 74 of 500 records (14.8%) carry one issue."
+  columns={["Issue", "Records"]}
+  numeric={[1]}
+  rows={[
+    ["Duplicate record", 20],
+    ["Missing lab", 20],
+    ["Backdated vital", 14],
+    ["Clock drift", 12],
+    ["Missing documentation", 8],
+    ["No issue", 426]
+  ]}
+/>
+
+## Dashboard prototype
+
+The prototype shows how the outputs would look to the people who use them. All four screens use illustrative values written for the mockup. They are not pipeline output, and they are not the results above.
+
+<Figure
+  src="/images/case-studies/signal-audit-dashboard-overview.png"
+  alt="Dark dashboard titled Signal Audit ICU Dashboard with five cards: average signal-to-action 48 minutes, 4 active escalations, 2 SLA breaches today, 1,240 alarms suppressed and 3 preventable events averted"
+  caption="Operations overview for a nurse manager. It answers how the shift is going in one glance. The figures are mockup values."
+/>
+
+<Figure
+  src="/images/case-studies/signal-audit-high-risk-queue.png"
+  alt="High-risk patient queue listing Bed 12 as Activate, Bed 04 as Escalate, Bed 08 as Review and Bed 19 as Monitor, with SLA clocks and actions, above a recommended action panel for Bed 12 with Accept, Review and Override buttons"
+  caption="High-risk patient queue and recommended action. Each bed shows its tier, primary driver, time left on the SLA clock and next action. The clinician can accept, ask for review or override. Mockup values."
+/>
+
+<Figure
+  src="/images/case-studies/signal-audit-escalation-sla-tracker.png"
+  alt="Escalation SLA tracker table with four escalations showing channel, routing attempts, acknowledgement latency bars, SLA target and a status of On Track, Breached, Acknowledged or At Risk"
+  caption="Escalation SLA tracker. It shows which page went by which channel, how many routing attempts it took and whether it met its target. Mockup values."
+/>
+
+<Figure
+  src="/images/case-studies/signal-audit-data-quality.png"
+  alt="Lab delay and data quality panel with four tiles: 7 delayed labs, 12 backdated vitals, 2.4 seconds of clock drift and 3 suppressed scores"
+  caption="Lab delay and data quality panel. It shows defects before they distort a score, including scores withheld because inputs were missing. Mockup values."
+/>
+
+You can click through the prototype in the [live demo](https://workflow-signal-audit.lovable.app).
+
+## Before vs after
+
+The "after" column describes what the design is meant to do. It has not been measured in a hospital.
+
+<DataTable
+  caption="Workflow before and after, adapted from docs/case_study.md."
+  columns={["Area", "Before", "With Signal Audit"]}
+  rows={[
+    ["Where data lives", "Monitors, EMR, labs, pagers and handoff notes, each separate", "One signal audit trail per event"],
+    ["Prioritisation", "Static rounding lists and alert overload", "Patient queue sorted by action tier"],
+    ["Delays", "No clear view of where a signal stalled", "Latency per stage and an SLA clock per escalation"],
+    ["Escalation record", "Hard to reconstruct who was paged and when", "Full signal-to-action history with routing attempts"],
+    ["Risk output", "Raw scores without a clear action", "Monitor, Review, Escalate or Activate, with a target"],
+    ["Data quality", "Defects hidden inside the score", "Backdated vitals, clock drift and missing data flagged before scoring"],
+    ["Handoffs", "Slow trends lost between shifts", "Trend and open escalations visible to the incoming shift"]
+  ]}
+/>
+
+## Responsible AI
+
+- **Synthetic data only.** No real patient records, protected health information (PHI), hospital-identifiable data or real clinician identifiers are used anywhere in the project.
+- **No diagnostic claims.** The system tracks workflow risk: which signal needs action, who should act and how fast. It does not say what is wrong with a patient and does not replace clinical judgement.
+- **Clinicians stay in control.** Every recommendation can be accepted, reviewed or overridden, and the reason for an override is recorded.
+- **Bad data does not drive escalation.** The rule is to withhold a score when its inputs are unreliable and send the event to data review.
+- **Every route can be explained.** Tiers and breaches come from fixed, testable rules, so anyone can see why a signal was routed.
+
+## Lessons learned
+
+- **Check what a metric includes.** The 63.8% compliance figure counts 218 Monitor events that have no target and cannot breach. A headline number needs its denominator next to it.
+- **Synthetic results reflect the generator.** The breach rates are set by the timing ranges I chose. That makes the simulation good for testing the measurement and no use as evidence about real performance, so this page says so next to the numbers.
+- **Generate the evidence, don't type it.** Because `metrics.json` is produced by a script, I could check every number on this page against it. Hand-copied figures drift out of date.
+- **Keep the spec separate from the code.** The data quality gate and the override loop exist as a written rule, a schema and a prototype. Saying which parts run and which are designed keeps the case study honest.
+
+## What I'd do next
+
+1. **Run the data quality gate in the pipeline**, so flagged events are withheld from scoring and counted in a data review queue.
+2. **Connect the dashboard to `metrics.json`** so the prototype shows pipeline output instead of mockup values.
+3. **Load the dataset into the PostgreSQL schema** and build the shift and bottleneck views from real queries.
+4. **Base the timing ranges on published ICU escalation studies** so the simulated breach rates are closer to realistic.
+5. **Measure acknowledgement time separately from total time.** The routing rule is written for acknowledgement, but breaches are currently judged on total signal-to-action time.
+6. **Test with clinicians.** Show the queue and SLA tracker to ICU nurses and residents, and find out whether the tiers and wording match how they work.

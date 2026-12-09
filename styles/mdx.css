@@ -152,6 +152,14 @@
   font-weight: 600;
 }
 
+/* Number columns in <DataTable> (the "numeric" prop). */
+.case-study-content th.num,
+.case-study-content td.num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
 /* ---------- Blockquotes ---------- */
 
 .case-study-content blockquote {
