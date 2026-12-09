@@ -11,7 +11,7 @@ export function Container({
 }: ContainerProps) {
   return (
     <div
-      className={`mx-auto w-full max-w-[var(--layout-max-width)] px-6 ${className}`}
+      className={`mx-auto w-full max-w-[var(--layout-max-width)] px-6 max-[339px]:px-4 ${className}`}
     >
       {children}
     </div>
