@@ -1,34 +1,32 @@
 KEVIN KIRUI
 Biomedical Engineering Technologist
-Nairobi, Kenya | +254 111 803 677 | kiruikevin91@gmail.com | linkedin.com/in/kevin-kirui-ba9593275
+Nairobi, Kenya | +254 111 803 677 | arapkirui513@gmail.com | linkedin.com/in/kevin-kirui-ba9593275
 
 PROFILE
 
-Biomedical Engineering Technologist trained at Kenya Medical Training College (KMTC), with a Diploma in Biomedical Engineering (Upgrading) and a Certificate in Medical Engineering. Completed supervised placements at Kisii Teaching and Referral Hospital, Kenyatta National Hospital and Tenwek Hospital, covering preventive maintenance, fault finding, equipment record verification and ward commissioning in ICU, theatre, radiology and outpatient areas. Also works with Python, SQL and health information systems.
+Biomedical Engineering graduate of Kenya Medical Training College (KMTC), with a Diploma in Biomedical Engineering (Upgrading) and a Certificate in Medical Engineering. Trained on supervised clinical placements at Kisii Teaching and Referral Hospital, Kenyatta National Hospital and Tenwek Hospital, covering preventive and corrective maintenance, equipment record and test checks, and equipment commissioning. Former Backend AI Engineering intern at FlyRank AI; also works with Python, SQL and health information systems.
 
 EXPERIENCE
 
-Biomedical Engineering Trainee (Supervised Placement)
+Biomedical Engineering Trainee (Supervised Clinical Placement)
 Kisii Teaching and Referral Hospital | Feb 2025 – Apr 2025
-- Performed supervised preventive maintenance, fault finding and functional checks on medical equipment in ICU, theatre, radiology and outpatient departments.
-- Worked on patient monitors, ventilators, infusion and syringe pumps, anaesthesia machines, operating tables and lights, and mobile X-ray and C-arm units.
-- Checked equipment maintenance records and test results for accuracy and completeness.
+- Carried out preventive and corrective maintenance on clinical equipment under supervision.
+- Checked equipment records and test results for accuracy as part of device maintenance.
 
-Biomedical Engineering Trainee (Supervised Placement)
+Biomedical Engineering Trainee (Supervised Clinical Placement)
 Kenyatta National Hospital | Sep 2022 – Nov 2022
-- Carried out supervised preventive maintenance, routine inspections and fault diagnostics in critical care and surgical units.
-- Supported equipment record auditing and verification of test results under senior technologist supervision.
+- Did supervised maintenance work in the biomedical engineering department of Kenya's largest national referral hospital.
 
-Biomedical Engineering Trainee (Supervised Placement)
+Biomedical Engineering Trainee (Supervised Clinical Placement)
 Tenwek Hospital | Feb 2022 – Apr 2022
-- Supported equipment commissioning in the maternity and surgical ward alongside the supplier's clinical applications specialist.
-- Helped organise refresher sessions for nurses on BP cuff selection and SpO2 cable handling and cleaning, and prepared a visual guide for them.
-- Conducted supervised preventive maintenance and fault finding on ward and theatre equipment.
+- Took part in commissioning new equipment for a maternity and surgical ward.
+- With the supplier's clinical applications specialist, helped run short refresher sessions for nurses at shift handover on BP cuff selection and SpO2 cable handling and cleaning, and made a one-page visual guide for the ward.
 
 Backend AI Engineering Intern
-FlyRank AI | Jul 2026 – Sep 2026
-- Checked data quality for an image matching system built with Node.js and PostgreSQL, covering output formats, matching accuracy and missing values.
-- Delivered the work with all automated tests passing: 89 of 89 on the main project and 33 of 33 on a separate widget platform project.
+FlyRank AI (remote) | Jul 2026 – Sep 2026
+- Worked on an image understanding and content matching system covering structured vision metadata, semantic embeddings, retrieval evaluation, validation guards and automated tests, built with Node.js, PostgreSQL and Gemini, with 89 of 89 automated tests passing.
+- Built Maintenance Triage, a bounded LLM workflow that routes biomedical equipment fault reports, during the internship.
+- Completed a capstone project: an embeddable lead-capture widget platform with tenant isolation, rate limiting and provider fallback, with 33 of 33 automated tests passing.
 
 EDUCATION AND CERTIFICATIONS
 
@@ -46,7 +44,7 @@ Kabianga School | 2019
 
 SKILLS
 
-Clinical equipment: Patient monitors, ventilators, infusion and syringe pumps (ICU); anaesthesia machines, operating tables and lights (theatre); mobile X-ray and C-arm units (radiology).
+Clinical equipment worked on: ICU patient monitors, ventilators, infusion and syringe pumps, anaesthesia machines, operating tables and theatre lights, and mobile X-ray and C-arm units.
 Engineering operations: Preventive maintenance, fault finding, equipment commissioning, maintenance log and test record verification, clinical user refresher support.
 Software and health data: Python, SQL, PostgreSQL, FastAPI, Git, KHIS/DHIS2 data structures, React, Next.js.
-Portfolio prototypes: Kenya Health Facilities Dashboard (public KHIS/DHIS2 data on 10,483 facilities across all 47 counties, with a public REST API) and Maintenance Triage (routes unstructured equipment fault reports by equipment type, issue type, urgency and responsible team).
+Portfolio prototypes: Kenya Health Facilities Dashboard (public KHIS/DHIS2 data on 10,483 facilities across all 47 counties, with a public REST API) and Maintenance Triage (built during the FlyRank AI internship; routes unstructured equipment fault reports by equipment type, issue type, urgency and responsible team).

@@ -1,24 +1,26 @@
 KEVIN KIRUI
 Healthcare AI Product Systems Specialist
-Nairobi, Kenya | +254 111 803 677 | kiruikevin91@gmail.com | kevin-kirui.vercel.app | github.com/arapkirui513-hub | linkedin.com/in/kevin-kirui-ba9593275
+Nairobi, Kenya | +254 111 803 677 | arapkirui513@gmail.com | kevin-kirui.vercel.app | github.com/arapkirui513-hub | linkedin.com/in/kevin-kirui-ba9593275
 
 PROFILE
 
-Biomedical Engineering Technologist (KMTC Diploma, 2026) who builds healthcare data and workflow systems. Combines clinical placements in Kenyan public referral hospitals with backend and data engineering skills in Python, SQL, FastAPI and PostgreSQL. Validated AI data pipelines at FlyRank AI and builds health information prototypes on public Kenyan KHIS/DHIS2 facility data.
+Biomedical Engineering graduate (KMTC, 2026) and former Backend AI Engineering intern at FlyRank AI. Trained across three Kenyan referral hospitals on supervised clinical placements, and builds backend and data systems in Python, SQL, FastAPI, Node.js and PostgreSQL, including health information prototypes on public Kenyan KHIS/DHIS2 facility data.
 
 EXPERIENCE
 
 Backend AI Engineering Intern
-FlyRank AI | Jul 2026 – Sep 2026
-- Worked on an image understanding and content matching engine built with Node.js, PostgreSQL, Gemini and embeddings, focusing on validation of output formats, matching accuracy and missing values.
-- Evaluated the matching engine on 12 posts and 120 candidate images (22 Sep 2026): validation guardrails raised precision from 60% at retrieval to 66.7% after filtering, with 89 of 89 automated tests passing.
-- Documented 28.6% guarded precision on patient monitors as an open limitation, and delivered a separate widget platform project with 33 of 33 automated tests passing.
+FlyRank AI (remote) | Jul 2026 – Sep 2026
+- Worked on an image understanding and content matching system covering structured vision metadata, semantic embeddings, retrieval evaluation, validation guards and automated tests, built with Node.js, PostgreSQL and Gemini.
+- Evaluated the matching engine on 12 posts and 120 candidate images (22 Sep 2026): validation guards raised precision from 60% at retrieval to 66.7% after filtering, with 89 of 89 automated tests passing. Documented 28.6% guarded precision on patient monitors as an open limitation.
+- Built Maintenance Triage, a bounded LLM workflow that routes biomedical equipment fault reports, during the internship.
+- Completed a capstone project: an embeddable lead-capture widget platform with tenant isolation, rate limiting and provider fallback, with 33 of 33 automated tests passing.
 
-Biomedical Engineering Trainee (Supervised Placements)
+Biomedical Engineering Trainee (Supervised Clinical Placements)
 Kisii Teaching and Referral Hospital (Feb – Apr 2025), Kenyatta National Hospital (Sep – Nov 2022), Tenwek Hospital (Feb – Apr 2022) | 2022 – 2025
-- Performed supervised preventive maintenance, fault finding and equipment record verification in ICU, theatre, radiology and outpatient departments.
-- Worked on patient monitors, ventilators, infusion and syringe pumps, anaesthesia machines, operating tables and lights, and mobile X-ray and C-arm units.
-- At Tenwek Hospital, supported maternity and surgical ward equipment commissioning with the supplier's clinical applications specialist, and co-organised nurse refresher sessions on BP cuff selection and SpO2 cable handling, with a visual guide.
+- Kisii: preventive and corrective maintenance on clinical equipment under supervision, including checking equipment records and test results for accuracy.
+- Kenyatta National Hospital: supervised maintenance work in the biomedical engineering department of Kenya's largest national referral hospital.
+- Tenwek: took part in commissioning new equipment for a maternity and surgical ward. With the supplier's clinical applications specialist, helped run short refresher sessions for nurses at shift handover on BP cuff selection and SpO2 cable handling and cleaning, and made a one-page visual guide for the ward.
+- Equipment worked on: ICU patient monitors, ventilators, infusion and syringe pumps, anaesthesia machines, operating tables and theatre lights, and mobile X-ray and C-arm units.
 
 PROJECTS
 
@@ -28,11 +30,11 @@ Organises public KHIS/DHIS2 data on 10,483 health facilities across all 47 Kenya
 
 Maintenance Triage
 Python, FastAPI
-Working prototype that turns unstructured biomedical equipment fault reports into structured routing decisions: equipment type, issue type, urgency and responsible team.
+Working prototype, built during the FlyRank AI internship, that turns unstructured biomedical equipment fault reports into structured routing decisions: equipment type, issue type, urgency and responsible team.
 
 Clinical Workflow Signal Audit
 Workflow modelling, synthetic data
-Models signal-to-action delays across 500 synthetic ICU workflow events, finding a 36-minute median response time and 63.8% SLA compliance, with an audit trail from signal to action. Synthetic data only; not a deployed system.
+Models signal-to-action delays across 500 synthetic ICU workflow events, finding a 36-minute median response time. Of the 282 events with a response target, 101 (35.8%) met it. Includes an audit trail from signal to action. Synthetic data only; not a deployed system.
 
 SKILLS
 
