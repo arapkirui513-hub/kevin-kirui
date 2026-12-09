@@ -196,14 +196,14 @@ These results come from one run of the simulation: 500 synthetic events and 497 
 ### Latency and SLA by tier
 
 <DataTable
-  caption="Signal-to-action time and SLA results by tier, from metrics.json. Monitor events have no response target, so they cannot breach."
+  caption="Signal-to-action time and SLA results by tier, from metrics.json. Monitor events have no response target, so they cannot breach and have no compliance figure."
   columns={["Tier", "Events", "Median", "Range", "Target", "Breaches", "Compliance"]}
   numeric={[1, 2, 3, 4, 5, 6]}
   rows={[
     ["Activate", 36, "10.0 min", "3 to 16 min", "5 min", 33, "8.3%"],
     ["Escalate", 89, "17.0 min", "10 to 27 min", "15 min", 54, "39.3%"],
     ["Review", 157, "32.0 min", "20 to 45 min", "30 min", 94, "40.1%"],
-    ["Monitor", 218, "47.0 min", "32 to 67 min", "None", 0, "100.0%"]
+    ["Monitor", 218, "47.0 min", "32 to 67 min", "None", 0, "n/a (no target)"]
   ]}
 />
 
