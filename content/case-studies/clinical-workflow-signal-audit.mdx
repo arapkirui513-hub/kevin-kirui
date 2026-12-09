@@ -117,7 +117,7 @@ With Signal Audit, the same four hours become one timeline. The lactate result i
 Each part below is in the [source repository](https://github.com/arapkirui513-hub/clinical-workflow-signal-audit). Items 1, 2, 6 and 7 run as code. Item 3 is a schema file that has not been loaded with data. Item 5 is partly built. Items 4, 8 and 9 are designed or specified, not built: they exist as a written rule, a schema or a prototype screen.
 
 1. **Synthetic dataset.** A Python generator writes 500 ICU workflow events. Each has a unit, a signal type, five timestamps (generated, detected, acknowledged, action started, action completed), a tier, an escalation state, an SLA target, a breach flag, routing attempts and a data quality label.
-2. **Python metrics pipeline.** `calculate_metrics.py` reads the dataset, checks that the required columns exist, and writes `metrics.json` and a Markdown evidence report. Every result on this page comes from that file or is computed from its figures, such as 35.8% = 101 / 282.
+2. **Python metrics pipeline.** `calculate_metrics.py` reads the dataset, checks that the required columns exist, and writes `metrics.json` and a Markdown evidence report. Every result on this page comes from that file.
 3. **PostgreSQL schema.** A schema with a signal audit fact table, dimension tables for patients, signal sources, clinical actors and bottlenecks, a clinician override table, and indexes for patient trajectory, tier and SLA breach queries.
 4. **Data quality gate (designed and specified, not built).** Five defect types (missing lab, clock drift, backdated vital, duplicate record, missing documentation) are labelled in the dataset and counted by the pipeline. The suppression rule is written down: if a vital is backdated, a clock has drifted or more than two inputs are missing, the risk score is withheld and the event goes to a data review queue. The metrics pipeline does not run that rule yet.
 5. **Risk tiering (partly built).** Four tiers, Monitor, Review, Escalate and Activate, each with a response target and a route. The interface shows the action ("Resident review needed within 15 minutes") instead of a raw score. In the simulation, the generator assigns each event's tier using fixed proportions. No scoring rule computes tiers from the signals yet.
@@ -169,7 +169,7 @@ Tiers are written in action language. "Tier: Escalate. Resident review needed wi
 
 ## Results
 
-These results come from one run of the simulation: 500 synthetic events and 497 synthetic patients. I recomputed every value from the generated CSV. Each one matches `output/metrics.json` or, for the 35.8% compliance figure, is computed from its per-tier counts.
+These results come from one run of the simulation: 500 synthetic events and 497 synthetic patients. I recomputed every value from the generated CSV, and each one matches `output/metrics.json`.
 
 <MetricGrid columns={3}>
 
@@ -209,7 +209,7 @@ These results come from one run of the simulation: 500 synthetic events and 497 
 
 Two things matter when reading this table.
 
-First, compliance is measured on the 282 events that have a target: 101 met it and 181 breached it, which is 35.8%. The pipeline's `metrics.json` reports 63.8% because it divides by all 500 events, including the 218 Monitor events that have no target and always count as compliant. I use 35.8% because 63.8% overstates performance.
+First, compliance is measured on the 282 events that have a target: 101 met it and 181 breached it, which is 35.8%. The pipeline reports 35.8% as its main figure. It also reports an all-events figure of 63.8% (319 of 500), which counts the 218 Monitor events that have no target as compliant. That figure overstates performance, so it is shown only for comparison.
 
 Second, the breach rates come from the timing ranges I set in the generator. Activate events were given a signal-to-action time of up to 16 minutes against a 5-minute target, so most of them breach. The table shows that the pipeline catches breaches and reports them by tier. It does not show how fast any real team responds.
 
@@ -298,7 +298,7 @@ The "after" column describes what the design is meant to do. It has not been mea
 
 ## Lessons learned
 
-- **Check what a metric includes.** The pipeline's 63.8% compliance figure counts 218 Monitor events that have no target and cannot breach. Among events that have a target, compliance is 35.8%. A headline number needs its denominator next to it.
+- **Check what a metric includes.** The pipeline first reported 63.8% compliance, which divided by all 500 events and counted 218 Monitor events that have no target and cannot breach. Among events that have a target, compliance is 35.8%, and the pipeline now reports that as its main figure. A headline number needs its denominator next to it.
 - **Synthetic results reflect the generator.** The breach rates are set by the timing ranges I chose. That makes the simulation good for testing the measurement and no use as evidence about real performance, so this page says so next to the numbers.
 - **Generate the evidence, don't type it.** Because `metrics.json` is produced by a script, I could check every number on this page against it. Hand-copied figures drift out of date.
 - **Keep the spec separate from the code.** The data quality gate and the override loop exist as a written rule, a schema and a prototype. Saying which parts run and which are designed keeps the case study honest.
