@@ -2,7 +2,7 @@
 
 **Biomedical Engineering Technologist**
 
-Nairobi, Kenya | +254 111 803 677 | kiruikevin91@gmail.com | linkedin.com/in/kevin-kirui-ba9593275
+Nairobi, Kenya | +254 111 803 677 | arapkirui513@gmail.com | linkedin.com/in/kevin-kirui-ba9593275
 
 ## Profile
 

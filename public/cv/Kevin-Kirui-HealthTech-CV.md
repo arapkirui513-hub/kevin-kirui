@@ -2,7 +2,7 @@
 
 **Healthcare AI Product Systems Specialist**
 
-Nairobi, Kenya | +254 111 803 677 | kiruikevin91@gmail.com | kevin-kirui.vercel.app | github.com/arapkirui513-hub | linkedin.com/in/kevin-kirui-ba9593275
+Nairobi, Kenya | +254 111 803 677 | arapkirui513@gmail.com | kevin-kirui.vercel.app | github.com/arapkirui513-hub | linkedin.com/in/kevin-kirui-ba9593275
 
 ## Profile
 
