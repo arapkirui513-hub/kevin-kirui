@@ -135,7 +135,7 @@ export default async function CaseStudyPage({
           />
 
           <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-3">
-            {caseStudy.frontmatter.demo && <LiveBadge />}
+            {caseStudy.frontmatter.demo && !copy?.hideLiveBadge && <LiveBadge />}
 
             {caseStudy.frontmatter.demo && (
               <TextLink

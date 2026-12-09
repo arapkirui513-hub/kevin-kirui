@@ -23,6 +23,8 @@ export type ProjectCopy = {
   heroCaption?: string;
   /** Text for the demo link on the case study page. Defaults to "View Live Demo". */
   demoLabel?: string;
+  /** Hide the "Live" badge even when the case study has a demo link. */
+  hideLiveBadge?: boolean;
 };
 
 export const projectCopy: Record<string, ProjectCopy> = {
@@ -56,6 +58,7 @@ export const projectCopy: Record<string, ProjectCopy> = {
     heroCaption:
       "Prototype screen with illustrative values. These figures are not results from the simulation.",
     demoLabel: "Earlier prototype (Lovable)",
+    hideLiveBadge: true,
   },
   "kenya-health-dashboard": {
     imageAlt: "Kenya Health Facilities Dashboard Health Need Index",
