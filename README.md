@@ -39,8 +39,8 @@ Models how clinical signals move through ICU workflows using synthetic data, fro
 Case Study:
 https://kevin-kirui.vercel.app/work/clinical-workflow-signal-audit
 
-Live Demo:
-https://workflow-signal-audit.lovable.app
+Earlier prototype (Lovable), with illustrative values:
+https://icu-signal-to-action.lovable.app
 
 ---
 
