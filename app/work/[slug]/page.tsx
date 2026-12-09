@@ -134,6 +134,12 @@ export default async function CaseStudyPage({
             description={caseStudy.frontmatter.summary}
           />
 
+          {copy?.headerNote && (
+            <p className="mt-4 text-sm font-medium text-ink-muted">
+              {copy.headerNote}
+            </p>
+          )}
+
           <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-3">
             {caseStudy.frontmatter.demo && !copy?.hideLiveBadge && <LiveBadge />}
 

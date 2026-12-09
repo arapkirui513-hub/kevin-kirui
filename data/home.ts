@@ -2,7 +2,8 @@ export const home = {
   hero: {
     eyebrow: "Healthcare AI Product Systems Specialist",
 
-    subtitle: "Backend and data engineer · Biomedical engineering technologist",
+    subtitle:
+      "Biomedical Engineering graduate (KMTC, 2026). Former Backend AI Engineering intern at FlyRank AI.",
 
     title:
       "I design systems around workflows, not just software.",
