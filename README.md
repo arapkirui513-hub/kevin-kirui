@@ -31,7 +31,7 @@ Models how clinical signals move through ICU workflows using synthetic data, fro
 
 - 500 synthetic ICU workflow events
 - 36-minute median signal-to-action time
-- 63.8% SLA compliance, 181 breaches
+- 35.8% SLA compliance (101 of 282 events with a response target), 181 breaches
 - Every metric regenerated from the repository
 
 **Links**
