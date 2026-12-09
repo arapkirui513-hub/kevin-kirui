@@ -25,6 +25,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: new Date(),
     },
     {
+      url: `${site.url}/experience`,
+      lastModified: new Date(),
+    },
+    {
       url: `${site.url}/contact`,
       lastModified: new Date(),
     },

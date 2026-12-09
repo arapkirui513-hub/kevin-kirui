@@ -25,6 +25,8 @@ export type ProjectCopy = {
   demoLabel?: string;
   /** Hide the "Live" badge even when the case study has a demo link. */
   hideLiveBadge?: boolean;
+  /** Short context line under the case study title. Omitted when unset. */
+  headerNote?: string;
 };
 
 export const projectCopy: Record<string, ProjectCopy> = {
@@ -91,6 +93,7 @@ export const projectCopy: Record<string, ProjectCopy> = {
       "Designed and built the maintenance classification and routing pipeline as a FlyRank internship assignment.",
     summary:
       "Classifies biomedical equipment maintenance reports into structured routing decisions, assigning equipment type, issue, urgency, and responsible team.",
+    headerNote: "Built during the FlyRank AI internship.",
   },
   "remote-healthai-role-matcher": {
     imageAlt: "Remote HealthAI Role Matcher workflow diagram",

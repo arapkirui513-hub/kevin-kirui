@@ -32,6 +32,15 @@ export default function ContactPage() {
           description="I work with founders and Heads of Product at early-stage health-tech companies who need clinical workflows translated into specs their engineering team can build from. If that's the kind of problem you're facing, I'd like to hear from you."
         />
 
+        <div className="mt-10 max-w-3xl rounded-panel border border-line bg-card p-7 md:p-8">
+          <h2 className="h3">Available now</h2>
+          <p className="mt-3 body">
+            Open to full-time roles in healthcare AI, backend and data
+            engineering, and biomedical engineering. Based in Nairobi, open to
+            remote work and contracts.
+          </p>
+        </div>
+
         {/* Desktop: call card + link cards on the left, form on the right,
             top-aligned so nothing stretches. Mobile (DOM order): call card,
             form, link cards. */}
