@@ -36,6 +36,9 @@ export function Footer() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Verify Kevin Kirui's FlyRank AI Internship credential FR-D11-6E49A-BC453"
+              // Below 360px the Verify pill wraps onto its own row, indented
+              // to line up with the text. `!` beats the inline styles.
+              className="max-[359px]:flex-wrap! max-[359px]:gap-y-2.5!"
               style={{
                 boxSizing: "border-box",
                 margin: "0",
@@ -167,6 +170,8 @@ export function Footer() {
               </span>
 
               <span
+                // 54px = 40px logo + 14px gap, so the wrapped pill sits under the text.
+                className="max-[359px]:ml-[54px]!"
                 style={{
                   margin: "0",
                   padding: "6px 12px",
