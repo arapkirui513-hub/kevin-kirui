@@ -38,7 +38,7 @@ ogImage: "/images/og/kenya-health-dashboard.jpg"
 <CaseSummary
   problem="Facility records, population statistics and household survey indicators are published separately and each answer only part of the planning problem, which makes counties hard to compare consistently."
   built="Designed and built the county-level planning and analytics tool: a React frontend on Vercel, a FastAPI backend on Render and a documented public REST API that combine health facility records, county population statistics and KDHS 2022 indicators."
-  result="Mobile PageSpeed rose from 56 to 95 and the dashboard JavaScript bundle fell from about 435 kB to 48 kB, with Lighthouse scores of 100 for Accessibility, Best Practices and SEO."
+  result="Mobile PageSpeed rose from 56 to 95 and the dashboard JavaScript bundle fell from about 435 kB to 48 kB, with Lighthouse scores of 100 for Accessibility, Best Practices and SEO. A later fix removed the 30 to 60 second wait for a sleeping backend from every page except facility search."
   limits="The Planning Priority and Health Need indices support exploratory planning, not definitive recommendations. They leave out workforce, facility quality, capacity, funding and patient outcomes, and inherit the limits of the 2019 census, KDHS 2022 and the facility registry."
 />
 
@@ -173,7 +173,7 @@ The documentation layer connects methodology, implementation, deployment, API do
 
 The project was implemented as a full-stack healthcare planning application that combines public data integration, analytical methodologies, REST API services, and interactive visualisation into a unified planning workflow. Rather than treating the dashboard as the primary artefact, the implementation was organised so that data processing, analytical methodologies, presentation, and documentation remain clearly separated while producing consistent planning outputs.
 
-The implementation consists of five major components.
+The implementation consists of six major components.
 
 ### 1. Data Processing
 
@@ -213,6 +213,16 @@ The application was deployed using Vercel for the frontend and Render for the ba
 
 Production optimisation focused on route-level code splitting, lazy loading, deferred API requests, and JavaScript bundle reduction. These improvements reduced the primary dashboard bundle from approximately **435 kB** to **48 kB**, increasing the mobile PageSpeed Insights performance score from **56** to **95** while maintaining perfect Lighthouse scores for Accessibility, Best Practices, and SEO.
 
+### 6. Cold-Start Handling
+
+The backend runs on Render's free tier, which puts the service to sleep after 15 minutes without traffic. A visitor arriving after a quiet spell waited 30 to 60 seconds behind a "backend is waking up" message before any numbers appeared. I first tried a scheduled GitHub Actions workflow that pinged the API every 10 minutes. GitHub ran it every five to nine hours instead, then disabled it for inactivity, so I removed it.
+
+The figures on the dashboard, the map and the county explorer are aggregates of fixed data files, so they do not need a live server. A Python script now calls the same functions the API uses and writes each aggregate response to JSON files that ship with the frontend. Those pages render from the bundled files and make no API calls. A unit test fails if the committed files drift from what the backend would produce, so a data update cannot leave the site showing old figures. The bundled data adds about 58 kB to the dashboard chunk, which is now 106 kB (32 kB compressed).
+
+Facility search and CSV export still use the live API, because shipping all 10,483 facility records to every visitor would cost more than it saves. On load, the dashboard sends one background request to the API's health endpoint, so the backend is usually awake by the time someone scrolls down to search. If it is not, the search panel shows its own waiting message and a retry button, and the rest of the page stays usable.
+
+The county map had a separate problem. Its boundary file was 4.6 MB, with 107,059 points and coordinates to 15 decimal places, and it took about 20 seconds to download. I simplified it with mapshaper, which keeps shared county borders aligned, rounded the coordinates to five decimal places and dropped every property except the county name. The file fell to 131 kB, and the map page's JavaScript fell from 1.5 MB to 92 kB compressed. A second test checks that all 47 counties still match the dashboard data by name.
+
 ## Results
 
 The completed project evolved from an exploratory healthcare facility dashboard into a production-ready healthcare planning application that integrates multiple public datasets into a structured county-level analytical workflow. The final release combines transparent analytical methodologies, interactive planning tools, public API access, and production-quality frontend engineering within a single platform.
@@ -250,12 +260,26 @@ The production release focused on improving performance, accessibility, and depl
 <MetricCard
   label="Bundle Size"
   value="435 → 48 kB"
-  description="Dashboard JavaScript after optimisation"
+  description="Dashboard JavaScript after the V5 optimisation"
+/>
+
+<MetricCard
+  label="Backend Wait"
+  value="30-60 s → 0 s"
+  description="Dashboard, map and county explorer"
+/>
+
+<MetricCard
+  label="Map Download"
+  value="1.5 MB → 92 kB"
+  description="Map page JavaScript, compressed"
 />
 
 </MetricGrid>
 
 Production optimisation reduced the primary dashboard JavaScript bundle from approximately **435 kB** to **48 kB** through route-level code splitting, lazy loading, deferred API requests, and page-level optimisation. These improvements increased the mobile PageSpeed Insights score from **56** to **95** while maintaining perfect Lighthouse scores for Accessibility, Best Practices, and SEO.
+
+A later round of work removed the wait for the sleeping backend. The dashboard, the map and the county explorer now render from bundled data with no API calls, and the map's boundary file went from 4.6 MB to 131 kB. Facility search still uses the live API and shows its own message while the backend starts.
 
 ### Planning Capabilities
 
@@ -265,6 +289,7 @@ By the final production release, the application supported a complete county-lev
 - County Explorer with side-by-side comparison
 - Planning Priority Index
 - Health Need Index
+- Need-Access Gap Index
 - Ownership and service availability analysis
 - Printable county comparison reports
 - Public REST API with documented endpoints
@@ -305,11 +330,11 @@ That experience now shapes how I approach healthcare analytics, data-driven prod
 
 If I continued developing this project, I would focus on strengthening the analytical methodologies, expanding the planning framework, and validating the platform against established healthcare planning practice.
 
-The first priority would be completing the Need-Access Gap Intelligence workflow. Although the backend implementation and API endpoint have already been developed, the functionality has not yet been fully integrated into the production planning experience. Completing this work would allow planners to compare healthcare need and healthcare access within a single analytical workflow while preserving the transparency of the existing methodologies.
+The Need-Access Gap Index is now part of the live dashboard. It ranks counties by a weighted score that combines health need (40%), weak facility access (30%), service gaps (20%) and planning priority (10%). Like the other indices, its weights have not yet been tested against established planning methods.
 
-The second priority would be validating the Planning Priority Index and Health Need Index through sensitivity analysis, comparison with established healthcare planning methodologies, and benchmarking against published research on county-level healthcare priority-setting in Kenya, including studies examining how equity and efficiency considerations influence county planning and budgeting decisions. Rather than introducing additional analytical models, I would first strengthen confidence in the existing methodologies by evaluating how their outputs change under different assumptions and how well they align with recognised planning approaches.
+The first priority would be validating the Planning Priority Index, the Health Need Index and the Need-Access Gap Index through sensitivity analysis, comparison with established healthcare planning methodologies, and benchmarking against published research on county-level healthcare priority-setting in Kenya, including studies examining how equity and efficiency considerations influence county planning and budgeting decisions. Rather than introducing additional analytical models, I would first strengthen confidence in the existing methodologies by evaluating how their outputs change under different assumptions and how well they align with recognised planning approaches.
 
-The third priority would be expanding the analytical framework with additional planning dimensions, including healthcare workforce distribution, facility capacity, travel-time accessibility, service utilisation, county health expenditure, and longitudinal trend analysis. These additions would provide a more comprehensive representation of healthcare access while maintaining the project's emphasis on transparent and interpretable analytical methodologies.
+The second priority would be expanding the analytical framework with additional planning dimensions, including healthcare workforce distribution, facility capacity, travel-time accessibility, service utilisation, county health expenditure, and longitudinal trend analysis. These additions would provide a more comprehensive representation of healthcare access while maintaining the project's emphasis on transparent and interpretable analytical methodologies.
 
 Finally, I would package the data processing pipeline, analytical methodologies, public API, and reporting workflow into reusable platform components that could support future healthcare planning projects built on different datasets or deployed in other public health contexts.
 
