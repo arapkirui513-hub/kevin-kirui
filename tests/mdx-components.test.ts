@@ -4,6 +4,7 @@ import { describe, expect, it } from "vitest";
 
 import { Callout, calloutLabels } from "@/components/mdx/Callout";
 import { CaseSummary, type CaseSummaryProps } from "@/components/mdx/CaseSummary";
+import { DataTable } from "@/components/mdx/DataTable";
 import { Figure } from "@/components/mdx/Figure";
 import { FlowDiagram, type FlowDiagramProps } from "@/components/mdx/FlowDiagram";
 import { compileContent } from "@/components/mdx/MDXContent";
@@ -224,6 +225,46 @@ describe("<CaseSummary>", () => {
   });
 });
 
+describe("<DataTable>", () => {
+  const props = {
+    caption: "Tiers",
+    columns: ["Tier", "Target", "Events"],
+    rows: [
+      ["Review", "30 min", 157],
+      ["Activate", "5 min", 36],
+    ],
+    numeric: [2],
+  };
+
+  it("renders a header row, row headers and cells in order", () => {
+    const html = render(createElement(DataTable, props));
+
+    expect(html).toContain('<th scope="col"');
+    expect(countOf(html, 'scope="row"')).toBe(2);
+    expect(html.indexOf("Review")).toBeLessThan(html.indexOf("Activate"));
+    expect(html).toContain(">157</td>");
+  });
+
+  it("right-aligns numeric columns only", () => {
+    const html = render(createElement(DataTable, props));
+
+    expect(html).toMatch(/<td class="num">157<\/td>/);
+    expect(html).toMatch(/<td>30 min<\/td>/);
+  });
+
+  it("gives the table a caption for screen readers", () => {
+    expect(render(createElement(DataTable, props))).toContain(
+      '<caption class="sr-only">Tiers</caption>',
+    );
+  });
+
+  it("rejects a row with the wrong number of cells", () => {
+    expect(() =>
+      render(createElement(DataTable, { ...props, rows: [["Review", 1]] })),
+    ).toThrow(/rows\.0: has 2 cells, expected 3/);
+  });
+});
+
 describe("MDX components map", () => {
   async function renderMdx(source: string) {
     return render(await compileContent(source));
@@ -255,6 +296,19 @@ describe("MDX components map", () => {
 
     expect(html).toContain(">Limits</dt>");
     expect(html).toContain(">L</dd>");
+  });
+
+  it("passes array props to <DataTable> and columns to <MetricGrid> from MDX", async () => {
+    const html = await renderMdx(`
+<DataTable caption="T" columns={["A", "B"]} rows={[["x", 1]]} numeric={[1]} />
+
+<MetricGrid columns={4}>
+<MetricCard label="L" value="V" />
+</MetricGrid>
+`);
+
+    expect(html).toContain('<th scope="row" class="font-semibold text-ink">x</th>');
+    expect(html).toContain("lg:grid-cols-4");
   });
 
   it("rejects non-literal expressions on <FlowDiagram>", async () => {

@@ -75,7 +75,7 @@ export function ProjectBlock({ project }: ProjectBlockProps) {
           <p className="label">
             {project.category} · {project.year}
           </p>
-          {project.demo && <LiveBadge />}
+          {project.demo && !copy?.hideLiveBadge && <LiveBadge />}
         </div>
 
         <h3 className="h3 mt-3 md:text-[1.625rem]">{project.title}</h3>

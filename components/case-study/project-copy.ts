@@ -19,6 +19,12 @@ export type ProjectCopy = {
   measuredResult?: boolean;
   /** Real product screenshot shown in place of the social-preview card. */
   screenshot?: ProjectImage;
+  /** Caption under the case study hero image. Omitted when unset. */
+  heroCaption?: string;
+  /** Text for the demo link on the case study page. Defaults to "View Live Demo". */
+  demoLabel?: string;
+  /** Hide the "Live" badge even when the case study has a demo link. */
+  hideLiveBadge?: boolean;
 };
 
 export const projectCopy: Record<string, ProjectCopy> = {
@@ -37,17 +43,22 @@ export const projectCopy: Record<string, ProjectCopy> = {
     },
   },
   "clinical-workflow-signal-audit": {
-    imageAlt: "Clinical Workflow Signal Audit ICU dashboard overview",
+    imageAlt: "Signal Audit ICU dashboard prototype showing the operations overview",
     contribution:
       "Scoped, designed, and built the workflow audit and analysis.",
     summary:
-      "Modeled signal-to-action latency across 500 synthetic ICU workflow events. Found a 36-minute median response time and 63.8% SLA compliance, with a full audit trail from signal to action.",
+      "In a simulation of 500 synthetic ICU workflow events, measured a 36.0-minute median signal-to-action time. Of the 282 events with a response target, 101 met it (35.8%) and 181 breached it.",
     measuredResult: true,
     screenshot: {
-      src: "/images/case-studies/clinical-dashboard-overview.png",
-      width: 1672,
-      height: 941,
+      src: "/images/case-studies/signal-audit-dashboard-overview.png",
+      width: 1407,
+      height: 811,
+      background: "#0b1015",
     },
+    heroCaption:
+      "Prototype screen with illustrative values. These figures are not results from the simulation.",
+    demoLabel: "Earlier prototype (Lovable)",
+    hideLiveBadge: true,
   },
   "kenya-health-dashboard": {
     imageAlt: "Kenya Health Facilities Dashboard Health Need Index",
