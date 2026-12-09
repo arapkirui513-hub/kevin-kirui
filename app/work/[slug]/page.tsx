@@ -6,7 +6,7 @@ import { MDXContent } from "@/components/mdx/MDXContent";
 import { ReadingProgress } from "@/components/reading/ReadingProgress";
 import { TableOfContents } from "@/components/reading/TableOfContents";
 import { CaseStudyCard } from "@/components/case-study/CaseStudyCard";
-import { projectImage } from "@/components/case-study/project-copy";
+import { projectCopy, projectImage } from "@/components/case-study/project-copy";
 import { Container } from "@/components/ui/Container";
 import Section from "@/components/ui/Section";
 import { SectionHeading } from "@/components/ui/SectionHeading";
@@ -98,6 +98,7 @@ export default async function CaseStudyPage({
 
   const article = articleSchema(caseStudy.frontmatter);
   const image = projectImage(slug, caseStudy.frontmatter.featuredImage);
+  const copy = projectCopy[slug];
   const headings = extractHeadings(caseStudy.source);
 
   const relatedProjects = getPublishedCaseStudies()
@@ -142,7 +143,7 @@ export default async function CaseStudyPage({
                 target="_blank"
                 rel="noreferrer"
               >
-                View Live Demo
+                {copy?.demoLabel ?? "View Live Demo"}
               </TextLink>
             )}
 
@@ -155,21 +156,29 @@ export default async function CaseStudyPage({
             </TextLink>
           </div>
 
-          <div
-            className="mt-12 overflow-hidden rounded-panel border border-line bg-card-strong shadow-[0_1px_2px_rgb(13_14_17/0.04),0_12px_32px_-16px_rgb(13_14_17/0.18)]"
-            style={{ backgroundColor: image.background }}
-          >
-            {/* Height cap keeps square images (e.g. a workflow diagram) from
-                towering; wide screenshots never reach it. */}
-            <Image
-              src={image.src}
-              alt={caseStudy.frontmatter.title}
-              width={image.width}
-              height={image.height}
-              preload
-              className="mx-auto h-auto max-h-[36rem] w-auto max-w-full"
-            />
-          </div>
+          <figure className="mt-12">
+            <div
+              className="overflow-hidden rounded-panel border border-line bg-card-strong shadow-[0_1px_2px_rgb(13_14_17/0.04),0_12px_32px_-16px_rgb(13_14_17/0.18)]"
+              style={{ backgroundColor: image.background }}
+            >
+              {/* Height cap keeps square images (e.g. a workflow diagram) from
+                  towering; wide screenshots never reach it. */}
+              <Image
+                src={image.src}
+                alt={caseStudy.frontmatter.title}
+                width={image.width}
+                height={image.height}
+                preload
+                className="mx-auto h-auto max-h-[36rem] w-auto max-w-full"
+              />
+            </div>
+
+            {copy?.heroCaption ? (
+              <figcaption className="mt-3 text-sm leading-relaxed text-ink-muted">
+                {copy.heroCaption}
+              </figcaption>
+            ) : null}
+          </figure>
 
           <div className="mt-16 border-t border-line pt-12">
             <h2 className="label mb-6">

@@ -19,6 +19,10 @@ export type ProjectCopy = {
   measuredResult?: boolean;
   /** Real product screenshot shown in place of the social-preview card. */
   screenshot?: ProjectImage;
+  /** Caption under the case study hero image. Omitted when unset. */
+  heroCaption?: string;
+  /** Text for the demo link on the case study page. Defaults to "View Live Demo". */
+  demoLabel?: string;
 };
 
 export const projectCopy: Record<string, ProjectCopy> = {
@@ -41,7 +45,7 @@ export const projectCopy: Record<string, ProjectCopy> = {
     contribution:
       "Scoped, designed, and built the workflow audit and analysis.",
     summary:
-      "In a simulation of 500 synthetic ICU workflow events, measured a 36.0-minute median signal-to-action time, 63.8% SLA compliance and 181 breaches, with every number regenerated from the repository.",
+      "In a simulation of 500 synthetic ICU workflow events, measured a 36.0-minute median signal-to-action time. Of the 282 events with a response target, 101 met it (35.8%) and 181 breached it.",
     measuredResult: true,
     screenshot: {
       src: "/images/case-studies/signal-audit-dashboard-overview.png",
@@ -49,6 +53,9 @@ export const projectCopy: Record<string, ProjectCopy> = {
       height: 811,
       background: "#0b1015",
     },
+    heroCaption:
+      "Prototype screen with illustrative values. These figures are not results from the simulation.",
+    demoLabel: "Earlier prototype (Lovable)",
   },
   "kenya-health-dashboard": {
     imageAlt: "Kenya Health Facilities Dashboard Health Need Index",

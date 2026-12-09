@@ -42,7 +42,7 @@ ogImage: "/images/og/clinical-workflow-signal-audit.jpg"
 <CaseSummary
   problem="Vitals, labs, notes and pages live in separate systems, so a warning signal can sit unseen or unacknowledged. Teams have to rebuild the timeline by hand to find where it stalled."
   built="A synthetic ICU workflow dataset, a Python metrics pipeline, a PostgreSQL schema, four action tiers with response targets, an SLA breach model, a FHIR R4 layer with a small API, and a clickable dashboard prototype."
-  result="Across 500 simulated events: 36.0-minute median signal-to-action time, 63.8% SLA compliance, 181 breaches and 74 records with data quality issues. Every number is regenerated from the repository."
+  result="Across 500 simulated events: 36.0-minute median signal-to-action time. Of the 282 events with a response target, 101 met it (35.8%) and 181 breached it. 74 records had data quality issues. Every number is regenerated from the repository."
   limits="All data is synthetic and the system has not been used in a hospital. The results show that the measurement works. They say nothing about how a real ICU performs."
 />
 
@@ -62,8 +62,8 @@ ogImage: "/images/og/clinical-workflow-signal-audit.jpg"
 
 <MetricCard
   label="SLA compliance"
-  value="63.8%"
-  description="181 events breached their tier target"
+  value="35.8%"
+  description="101 of the 282 events with a target met it. 181 breached."
 />
 
 <MetricCard
@@ -114,17 +114,17 @@ With Signal Audit, the same four hours become one timeline. The lactate result i
 
 ## What I built
 
-Each part below is in the [source repository](https://github.com/arapkirui513-hub/clinical-workflow-signal-audit). Some parts run as code and some exist as a schema, a written rule or a prototype screen. The list says which.
+Each part below is in the [source repository](https://github.com/arapkirui513-hub/clinical-workflow-signal-audit). Items 1, 2, 6 and 7 run as code. Item 3 is a schema file that has not been loaded with data. Item 5 is partly built. Items 4, 8 and 9 are designed or specified, not built: they exist as a written rule, a schema or a prototype screen.
 
 1. **Synthetic dataset.** A Python generator writes 500 ICU workflow events. Each has a unit, a signal type, five timestamps (generated, detected, acknowledged, action started, action completed), a tier, an escalation state, an SLA target, a breach flag, routing attempts and a data quality label.
-2. **Python metrics pipeline.** `calculate_metrics.py` reads the dataset, checks that the required columns exist, and writes `metrics.json` and a Markdown evidence report. Every result on this page comes from that file.
+2. **Python metrics pipeline.** `calculate_metrics.py` reads the dataset, checks that the required columns exist, and writes `metrics.json` and a Markdown evidence report. Every result on this page comes from that file or is computed from its figures, such as 35.8% = 101 / 282.
 3. **PostgreSQL schema.** A schema with a signal audit fact table, dimension tables for patients, signal sources, clinical actors and bottlenecks, a clinician override table, and indexes for patient trajectory, tier and SLA breach queries.
-4. **Data quality gate.** Five defect types (missing lab, clock drift, backdated vital, duplicate record, missing documentation) are labelled in the dataset and counted by the pipeline. The suppression rule is written down: if a vital is backdated, a clock has drifted or more than two inputs are missing, the risk score is withheld and the event goes to a data review queue. The metrics pipeline does not run that rule yet.
-5. **Risk tiering.** Four tiers, Monitor, Review, Escalate and Activate, each with a response target and a route. The interface shows the action ("Resident review needed within 15 minutes") instead of a raw score.
+4. **Data quality gate (designed and specified, not built).** Five defect types (missing lab, clock drift, backdated vital, duplicate record, missing documentation) are labelled in the dataset and counted by the pipeline. The suppression rule is written down: if a vital is backdated, a clock has drifted or more than two inputs are missing, the risk score is withheld and the event goes to a data review queue. The metrics pipeline does not run that rule yet.
+5. **Risk tiering (partly built).** Four tiers, Monitor, Review, Escalate and Activate, each with a response target and a route. The interface shows the action ("Resident review needed within 15 minutes") instead of a raw score. In the simulation, the generator assigns each event's tier using fixed proportions. No scoring rule computes tiers from the signals yet.
 6. **SLA escalation model.** Each event with a target is checked against it. If signal-to-action time exceeds the target, the event is marked as breached. Routing attempts are recorded per event.
 7. **FHIR R4 layer.** Workflow events are mapped to FHIR Patient, Observation and Task resources and packaged as a Bundle, with custom CodeSystems for tiers and escalation states. A small FastAPI service exposes `/fhir` endpoints. Samples pass the HAPI FHIR validator against FHIR 4.0.1 with no errors. It is not a full FHIR server.
-8. **Dashboard prototype.** A clickable prototype built in Lovable, with an operations overview, a high-risk patient queue, an escalation SLA tracker and a data quality panel. It uses illustrative values and is not connected to the pipeline.
-9. **Human override loop.** Accept, Review and Override controls on each recommendation in the prototype, and an override table in the schema that records the reason.
+8. **Dashboard prototype (design prototype, not connected to the pipeline).** A clickable prototype made in Lovable, with an operations overview, a high-risk patient queue, an escalation SLA tracker and a data quality panel. It uses illustrative values.
+9. **Human override loop (designed and specified, not built).** Accept, Review and Override controls on each recommendation in the prototype, and an override table in the schema that records the reason. No code writes to that table yet.
 
 ## System architecture
 
@@ -169,7 +169,7 @@ Tiers are written in action language. "Tier: Escalate. Resident review needed wi
 
 ## Results
 
-These results come from one run of the simulation: 500 synthetic events and 497 synthetic patients. I recomputed every value from the generated CSV, and each one matches `output/metrics.json`.
+These results come from one run of the simulation: 500 synthetic events and 497 synthetic patients. I recomputed every value from the generated CSV. Each one matches `output/metrics.json` or, for the 35.8% compliance figure, is computed from its per-tier counts.
 
 <MetricGrid columns={3}>
 
@@ -181,8 +181,8 @@ These results come from one run of the simulation: 500 synthetic events and 497 
 
 <MetricCard
   label="SLA compliance"
-  value="63.8%"
-  description="181 breaches across 500 events"
+  value="35.8%"
+  description="101 of 282 events with a target met it, 181 breached"
 />
 
 <MetricCard
@@ -209,7 +209,7 @@ These results come from one run of the simulation: 500 synthetic events and 497 
 
 Two things matter when reading this table.
 
-First, the overall 63.8% includes the 218 Monitor events, which have no target and always count as compliant. Of the 282 events that do have a target, 181 breached it.
+First, compliance is measured on the 282 events that have a target: 101 met it and 181 breached it, which is 35.8%. The pipeline's `metrics.json` reports 63.8% because it divides by all 500 events, including the 218 Monitor events that have no target and always count as compliant. I use 35.8% because 63.8% overstates performance.
 
 Second, the breach rates come from the timing ranges I set in the generator. Activate events were given a signal-to-action time of up to 16 minutes against a 5-minute target, so most of them breach. The table shows that the pipeline catches breaches and reports them by tier. It does not show how fast any real team responds.
 
@@ -268,7 +268,7 @@ The prototype shows how the outputs would look to the people who use them. All f
   caption="Lab delay and data quality panel. It shows defects before they distort a score, including scores withheld because inputs were missing. Mockup values."
 />
 
-You can click through the prototype in the [live demo](https://workflow-signal-audit.lovable.app).
+You can click through an earlier version of the prototype [on Lovable](https://workflow-signal-audit.lovable.app).
 
 ## Before vs after
 
@@ -298,7 +298,7 @@ The "after" column describes what the design is meant to do. It has not been mea
 
 ## Lessons learned
 
-- **Check what a metric includes.** The 63.8% compliance figure counts 218 Monitor events that have no target and cannot breach. A headline number needs its denominator next to it.
+- **Check what a metric includes.** The pipeline's 63.8% compliance figure counts 218 Monitor events that have no target and cannot breach. Among events that have a target, compliance is 35.8%. A headline number needs its denominator next to it.
 - **Synthetic results reflect the generator.** The breach rates are set by the timing ranges I chose. That makes the simulation good for testing the measurement and no use as evidence about real performance, so this page says so next to the numbers.
 - **Generate the evidence, don't type it.** Because `metrics.json` is produced by a script, I could check every number on this page against it. Hand-copied figures drift out of date.
 - **Keep the spec separate from the code.** The data quality gate and the override loop exist as a written rule, a schema and a prototype. Saying which parts run and which are designed keeps the case study honest.
@@ -306,8 +306,9 @@ The "after" column describes what the design is meant to do. It has not been mea
 ## What I'd do next
 
 1. **Run the data quality gate in the pipeline**, so flagged events are withheld from scoring and counted in a data review queue.
-2. **Connect the dashboard to `metrics.json`** so the prototype shows pipeline output instead of mockup values.
-3. **Load the dataset into the PostgreSQL schema** and build the shift and bottleneck views from real queries.
-4. **Base the timing ranges on published ICU escalation studies** so the simulated breach rates are closer to realistic.
-5. **Measure acknowledgement time separately from total time.** The routing rule is written for acknowledgement, but breaches are currently judged on total signal-to-action time.
-6. **Test with clinicians.** Show the queue and SLA tracker to ICU nurses and residents, and find out whether the tiers and wording match how they work.
+2. **Compute tiers from the signals** with written, testable rules, instead of assigning them in the generator.
+3. **Connect the dashboard to `metrics.json`** so the prototype shows pipeline output instead of mockup values.
+4. **Load the dataset into the PostgreSQL schema** and build the shift and bottleneck views from real queries.
+5. **Base the timing ranges on published ICU escalation studies** so the simulated breach rates are closer to realistic.
+6. **Measure acknowledgement time separately from total time.** The routing rule is written for acknowledgement, but breaches are currently judged on total signal-to-action time.
+7. **Test with clinicians.** Show the queue and SLA tracker to ICU nurses and residents, and find out whether the tiers and wording match how they work.
