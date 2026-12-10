@@ -3,7 +3,7 @@
 > Records tagged software releases within the portfolio repository.
 
 **Handbook Version:** 1.0.0
-**Document Version:** 1.1.0
+**Document Version:** 1.1.1
 **Project Version:** 1.7.0
 **Status:** Reviewed
 **Last Updated:** 2026-12-10
@@ -295,6 +295,8 @@ Portfolio Engineering Handbook
 
 The Release History records governed release information without duplicating repository history.
 
+The steps for preparing, verifying, and tagging a release are in the Release Checklist in **09-Developer-Guide.md**.
+
 ---
 
 ## Governed Release Records
@@ -396,6 +398,7 @@ The Release History records tagged software releases without reproducing reposit
 
 | Version | Date | Changes |
 |---------|------|---------|
+| 1.1.1 | 2026-12-10 | Linked the Release Checklist in 09-Developer-Guide.md from Governance Overview. |
 | 1.1.0 | 2026-12-10 | Added the missing v1.6.0 entry and the v1.7.0 release with its scope and verification; updated the release count. |
 | 1.0.0 | 2026-07-24 | Initial implementation of the Release History documenting the tagged release repository, release lifecycle, release index, release governance, and handbook relationships. |
 

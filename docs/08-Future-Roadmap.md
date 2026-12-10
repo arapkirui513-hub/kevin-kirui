@@ -3,7 +3,7 @@
 > Records identified engineering work that has not yet been completed within the portfolio repository or the Portfolio Engineering Handbook.
 
 **Handbook Version:** 1.0.0
-**Document Version:** 1.1.4
+**Document Version:** 1.1.5
 **Project Version:** 1.7.0
 **Status:** Reviewed
 **Last Updated:** 2026-12-10
@@ -92,7 +92,7 @@ These remain documented within the Engineering Journal, Architecture Decision Re
 
 ## Current Planning State
 
-At the time of writing, the observable roadmap consists of quality assurance work identified after the v1.7.0 release.
+At the time of writing, the roadmap has no active items. RW-008, the last item identified after the v1.7.0 release, is complete.
 
 The Architecture Decision Records (ADR-001 to ADR-005) are recorded with Accepted status and contain every ADR template section.
 
@@ -145,11 +145,7 @@ The Future Roadmap records identified engineering work without recording complet
 
 ## Current Lifecycle State
 
-At the time of writing, the observable roadmap consists of quality assurance work that has been identified but not yet completed.
-
-Current planning evidence includes:
-
-- A release-specific quality assurance checklist that is not yet written down.
+At the time of writing, no identified engineering work is waiting to be completed.
 
 The v1.6.1 maintenance work previously recorded as in progress was committed in `74570dc` and released as part of v1.7.0; no v1.6.1 tag was created.
 
@@ -194,7 +190,7 @@ Each roadmap item is supported by observable repository evidence, including inco
 
 The Future Roadmap does not introduce speculative engineering work or undocumented feature requests.
 
-Architecture Decision Records ADR-001 to ADR-005 are recorded with Accepted status. Remaining ADR template work is recorded as RW-009.
+Architecture Decision Records ADR-001 to ADR-005 are recorded with Accepted status and contain every ADR template section.
 
 ---
 
@@ -202,15 +198,14 @@ Architecture Decision Records ADR-001 to ADR-005 are recorded with Accepted stat
 
 | ID | Planned Work | Repository Evidence | Planning Status | Related Records |
 |----|--------------|---------------------|-----------------|-----------------|
-| RW-008 | Maintain a manual QA checklist before release | `09-Developer-Guide.md` documents quality assurance procedures, but the release-specific checklist remains manual. `.github/workflows/preview-smoke.yml` automates only the Preview contact form smoke test. | Planned | 09-Developer-Guide.md |
+
+No planned engineering activities are recorded at the time of writing. New items are added when repository evidence supports them, starting at RW-013.
 
 ---
 
 ## Current Planning Characteristics
 
-The current roadmap consists primarily of:
-
-- Manual quality assurance before release.
+The current roadmap has no active items.
 
 RW-007 (Prepare v1.6.1 maintenance release) has been removed from the active roadmap. Its changes were committed in `74570dc` and released in v1.7.0, and Engineering Journal entry 28 records the work.
 
@@ -221,6 +216,8 @@ RW-012 (Bring the Engineering Journal up to date) has been removed from the acti
 RW-009 (Complete the ADR template sections) has been removed from the active roadmap. ADR-001 to ADR-005 now contain the Problem, Alternatives Considered, Outcome, Related Engineering Principles and Related Documents sections; ADR-004 and ADR-005 lacked them too and were completed in the same change.
 
 RW-010 (Re-review subsystem chapters against v1.7.0) has been removed from the active roadmap. `02-Architecture.md` 1.2, `04-Case-Study-System.md` 1.2, `05-SEO-System.md` 1.1.0 and `06-Reading-Experience.md` 1.1.0 now cover the blog, TIL, `/api/contact`, ADR-004 and ADR-005.
+
+RW-008 (Maintain a manual QA checklist before release) has been removed from the active roadmap. `09-Developer-Guide.md` 1.2.0 adds a Release Checklist covering the release pull request, verification, tagging, and follow-up records.
 
 Handbook completion items have also been removed from the active roadmap because the Future Roadmap, Developer Guide, Engineering Journal, Engineering Principles, glossary, and handbook README are present and marked as reviewed.
 
@@ -373,6 +370,7 @@ The Future Roadmap records identified engineering work without reproducing imple
 
 | Version | Date | Changes |
 |---------|------|---------|
+| 1.1.5 | 2026-12-10 | Removed RW-008 (Release Checklist added to `09-Developer-Guide.md` 1.2.0). The roadmap has no active items. Corrected a Current Lifecycle State sentence that still referred to RW-009 as open. |
 | 1.1.4 | 2026-12-10 | Removed RW-010 (subsystem chapters reviewed against v1.7.0). Updated the planning state; RW-008 is the only active item. |
 | 1.1.3 | 2026-12-10 | Removed RW-009 (ADR template sections completed for ADR-001 to ADR-005). Updated RW-010 evidence and the planning state. |
 | 1.1.2 | 2026-12-10 | Removed RW-012 (completed in `10-Engineering-Journal.md` 1.1.0). Updated the Current Lifecycle State evidence, which still listed the Developer Guide gap closed by RW-011. |

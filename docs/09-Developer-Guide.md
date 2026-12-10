@@ -3,7 +3,7 @@
 > Documents the operational procedures required to maintain, extend, and publish the portfolio application.
 
 **Handbook Version:** 1.0.0
-**Document Version:** 1.1.1
+**Document Version:** 1.2.0
 **Project Version:** 1.7.0
 **Status:** Reviewed
 **Last Updated:** 2026-12-10
@@ -667,7 +667,7 @@ The `smoke` job needs three repository secrets: `UPSTASH_PREVIEW_REST_URL`, `UPS
 
 Running `smoke-preview.sh` twice within an hour against the same deployment fails at the first submission, because the limit is still in force. Run `reset-preview-limiter.sh` first when repeating it by hand.
 
-The smoke test covers Preview deployments only. A release-specific QA checklist is tracked as RW-008 in **08-Future-Roadmap.md**.
+The smoke test covers Preview deployments only. The checks for a tagged release are in **Release Checklist**.
 
 ---
 
@@ -841,6 +841,88 @@ The current build and deployment process exhibits the following characteristics.
 - Metadata generation during build.
 - Repository-derived deployment.
 
+# Release Checklist
+
+This checklist covers one tagged release, from the release pull request to the follow-up records. It is based on the v1.6.0 and v1.7.0 releases recorded in **07-Release-History.md**.
+
+A release is one pull request that bumps the Project Version and records the release. After it merges, its merge commit is tagged. A commit cannot contain its own hash, so the Engineering Journal entry for the tag is added in a later pull request.
+
+Copy the checklist into the release pull request description and tick each item as it is done. Replace `X.Y.Z` with the new Project Version and `A.B.C` with the previous one.
+
+---
+
+## 1. Prepare
+
+- [ ] Update `main` with `git checkout main` and `git pull --ff-only`, then create the release branch.
+- [ ] List the changes since the previous tag with `git log --first-parent --oneline vA.B.C..main`.
+- [ ] Count them for the Release History entry: `git rev-list --count vA.B.C..main` for commits, and the merged pull requests in the same range from `gh pr list --state merged`.
+- [ ] Check **03-Decision-Log.md**. A new architectural decision in the release needs an ADR before the release is recorded.
+
+---
+
+## 2. Update the Release Records
+
+- [ ] Run `npm version X.Y.Z --no-git-tag-version`. It updates `package.json` and `package-lock.json` without creating a tag.
+- [ ] In `docs/README.md`, update **Version** and **Last Updated** and add a revision row.
+- [ ] In **07-Release-History.md**, add the release to Current Lifecycle State and to the Release Index, and add a Release Scope section with the commit and pull request counts, an area table with evidence, and a verification line. Bump the Document Version and add a revision row.
+- [ ] Bump the Project Version only in handbook chapters that were reviewed against this release. Chapters that were not reviewed keep their previous Project Version.
+
+---
+
+## 3. Verify
+
+Run these from the repository root on the release branch. Record the results and the date in the Release History verification line.
+
+- [ ] `npm test` passes.
+- [ ] `npm run lint` passes.
+- [ ] `npx tsc --noEmit` passes.
+- [ ] `npm audit --omit=dev` reports no vulnerabilities, or each reported one is noted in the pull request.
+- [ ] `npm run build` succeeds. In the route table, every page is Static (○) or SSG (●), and `/api/contact` is the only Dynamic (ƒ) route.
+- [ ] The **Preview smoke test** workflow passed on the release branch's Preview deployment. Check it with `gh run list --workflow preview-smoke.yml`.
+
+The following checks are not automated. Do them on the Preview deployment:
+
+- [ ] The homepage, `/work`, one case study, `/blog`, one blog article, `/til`, `/about`, `/experience` and `/contact` render at desktop and phone widths.
+- [ ] The CV downloads on `/about` open.
+- [ ] A page with a generated Open Graph image, such as a blog article, shows a preview image when its URL is pasted into a link preview tool.
+
+---
+
+## 4. Merge and Tag
+
+- [ ] Merge the release pull request.
+- [ ] Tag its merge commit with an annotated tag and push the tag:
+
+```text
+git checkout main
+git pull --ff-only
+git tag -a vX.Y.Z <merge-commit> -m "Release vX.Y.Z - <summary>"
+git push origin vX.Y.Z
+```
+
+- [ ] Confirm that the Vercel Production deployment of the merge commit succeeded.
+- [ ] Confirm that Production has `UPSTASH_REDIS_REST_URL`, `UPSTASH_REDIS_REST_TOKEN`, `RESEND_API_KEY` and `CONTACT_TO_EMAIL` set. Without the Resend variables the contact route returns `500` (ADR-004).
+- [ ] Open the Production homepage and `/contact`.
+
+---
+
+## 5. Follow-up Records
+
+- [ ] In a follow-up pull request, add an Engineering Journal entry with the Release category, citing the tagged commit.
+- [ ] Review **08-Future-Roadmap.md** against the release. Remove completed items and add any new work the release revealed.
+
+---
+
+## Observable Characteristics
+
+The release checklist exhibits the following characteristics.
+
+- One release pull request per tagged release.
+- Annotated tags on the release pull request's merge commit.
+- Automated checks run locally and on the Preview deployment.
+- Manual checks limited to what the automated checks do not cover.
+- Release records completed in a follow-up pull request where they need the tag.
+
 # Maintenance Responsibilities
 
 The portfolio repository is maintained through ongoing operational activities that preserve application quality, published content, engineering documentation, and repository consistency.
@@ -998,6 +1080,7 @@ The Developer Guide documents operational development procedures without reprodu
 
 | Version | Date | Changes |
 |---------|------|---------|
+| 1.2.0 | 2026-12-10 | Added the Release Checklist, covering the release pull request, verification, tagging, and follow-up records. Completes RW-008. |
 | 1.1.1 | 2026-12-10 | Added `page-metadata.test.ts` to the test file table and updated the suite size to 8 files and 99 tests. |
 | 1.1.0 | 2026-12-10 | Documented the Vitest suite (`npm test`), the Preview smoke test workflow, and the `smoke-preview.sh` and `reset-preview-limiter.sh` scripts. Added automated tests to the validation and build verification steps. Completes RW-011. |
 | 1.0.0 | 2026-07-24 | Initial implementation of the Developer Guide documenting the development environment, repository structure, development workflow, content publishing workflow, quality assurance, build and deployment procedures, maintenance responsibilities, and handbook relationships. |
