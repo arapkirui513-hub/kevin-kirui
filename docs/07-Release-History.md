@@ -3,8 +3,8 @@
 > Records tagged software releases within the portfolio repository.
 
 **Handbook Version:** 1.0.0
-**Document Version:** 1.3.0
-**Project Version:** 1.7.2
+**Document Version:** 1.4.0
+**Project Version:** 1.7.3
 **Status:** Reviewed
 **Last Updated:** 2026-12-10
 
@@ -143,7 +143,7 @@ The Release History records tagged repository states without reproducing the und
 
 ## Current Lifecycle State
 
-At the time of writing, the repository contains six tagged software releases.
+At the time of writing, the repository contains seven tagged software releases.
 
 | Version | Repository State |
 |---------|------------------|
@@ -153,12 +153,15 @@ At the time of writing, the repository contains six tagged software releases.
 | v1.7.0 | Tagged release (tag created on the merge commit of the handbook PR that records it) |
 | v1.7.1 | Tagged release (tag created on the merge commit of the release PR that records it) |
 | v1.7.2 | Tagged release (tag created on the merge commit of the release PR that records it) |
+| v1.7.3 | Tagged release (tag created on the merge commit of the release PR that records it) |
 
 v1.7.0 records the 131 commits and 25 merged pull requests made between v1.6.0 (2026-07-24) and 2026-12-09, which had not previously been recorded as a tagged release.
 
 v1.7.1 records the 16 commits and 8 merged pull requests made after v1.7.0, on 2026-12-10.
 
 v1.7.2 records the 6 commits and 3 merged pull requests made after v1.7.1, on 2026-12-10.
+
+v1.7.3 records the 4 commits and 2 merged pull requests made after v1.7.2, on 2026-12-10.
 
 ---
 
@@ -211,11 +214,12 @@ The Release Index does not reproduce commit history or implementation details. T
 | v1.6.0 | `980fd23` | Tagged Release | Completed Portfolio Engineering Handbook, with document status blocks across chapters |
 | v1.7.0 | `125df13` | Tagged Release | Redesign, contact form with rate limiting, blog and TIL, further case studies, CV downloads, experience page and Open Graph images |
 | v1.7.1 | `25697af` | Tagged Release | Open Graph images and titles on static pages; handbook reviewed against v1.7.0 |
-| v1.7.2 | Merge commit of the v1.7.2 release PR | Tagged Release | Site moved to the kevinkirui.engineer domain |
+| v1.7.2 | `e43a8f5` | Tagged Release | Site moved to the kevinkirui.engineer domain |
+| v1.7.3 | Merge commit of the v1.7.3 release PR | Tagged Release | HealthTech CV PDF and Word files rebuilt with the new domain |
 
-The current repository contains six tagged software releases.
+The current repository contains seven tagged software releases.
 
-Each release is represented by a release commit associated with a Git tag. The v1.7.2 release commit is the merge commit of the pull request that adds this entry, because a commit cannot contain its own hash. The v1.7.0 and v1.7.1 release commits, `125df13` and `25697af`, were recorded the same way.
+Each release is represented by a release commit associated with a Git tag. The v1.7.3 release commit is the merge commit of the pull request that adds this entry, because a commit cannot contain its own hash. The v1.7.0, v1.7.1 and v1.7.2 release commits, `125df13`, `25697af` and `e43a8f5`, were recorded the same way.
 
 ## v1.7.0 Release Scope
 
@@ -253,6 +257,17 @@ v1.7.2 covers 6 commits and 3 merged pull requests (#36 to #38, all merged throu
 |------|---------|----------|
 | Domain | `site.url` in `data/site.ts` is `https://kevinkirui.engineer`. It sets `metadataBase`, so canonical tags, Open Graph URLs and images, the sitemap and robots.txt all use the new domain. The README and the HealthTech CV text files link to it. | PR #37 |
 | Handbook | Engineering Journal entries 57 to 59, covering the v1.7.1 tag, PR #36 and the domain move. | PR #36, PR #38 |
+
+Verification on 2026-12-10, following the Release Checklist in 09-Developer-Guide.md: `npm test` passed 99 of 99 tests; `npm run lint`, `npx tsc --noEmit` and `npm audit --omit=dev` (0 vulnerabilities) passed; `npm run build` succeeded with every page Static or SSG and `/api/contact` the only Dynamic route.
+
+## v1.7.3 Release Scope
+
+v1.7.3 covers 4 commits and 2 merged pull requests (#40 and #41, both merged through merge commits) made after v1.7.2 on 2026-12-10. One pull request changes the published CV files and their build script; the other changes the handbook.
+
+| Area | Changes | Evidence |
+|------|---------|----------|
+| CV | `Kevin-Kirui-HealthTech-CV.docx`, `Kevin-Kirui-HealthTech-CV.pdf` and `kevin-kirui-cv.pdf` rebuilt with kevinkirui.engineer. `scripts/cv/build_cvs.py` breaks a contact line over 110 characters at a ` \| ` separator, so Word no longer splits the GitHub address at its hyphen. Completes RW-013. | PR #41 |
+| Handbook | Engineering Journal entries 60 and 61, covering PR #38 and the v1.7.2 tag. Future Roadmap reviewed against v1.7.2, adding RW-013. | PR #40 |
 
 Verification on 2026-12-10, following the Release Checklist in 09-Developer-Guide.md: `npm test` passed 99 of 99 tests; `npm run lint`, `npx tsc --noEmit` and `npm audit --omit=dev` (0 vulnerabilities) passed; `npm run build` succeeded with every page Static or SSG and `/api/contact` the only Dynamic route.
 
@@ -429,6 +444,7 @@ The Release History records tagged software releases without reproducing reposit
 
 | Version | Date | Changes |
 |---------|------|---------|
+| 1.4.0 | 2026-12-10 | Added the v1.7.3 release with its scope and verification. Recorded `e43a8f5` as the v1.7.2 release commit now that the tag exists. Updated the release count. |
 | 1.3.0 | 2026-12-10 | Added the v1.7.2 release with its scope and verification. Recorded `25697af` as the v1.7.1 release commit now that the tag exists. Updated the release count. |
 | 1.2.0 | 2026-12-10 | Added the v1.7.1 release with its scope and verification. Recorded `125df13` as the v1.7.0 release commit now that the tag exists. Updated the release count. |
 | 1.1.1 | 2026-12-10 | Linked the Release Checklist in 09-Developer-Guide.md from Governance Overview. |
