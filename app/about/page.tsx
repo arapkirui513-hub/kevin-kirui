@@ -57,7 +57,7 @@ export default function AboutPage() {
           </p>
 
           <p>
-            The Clinical Workflow Signal Audit is the clearest example: an ICU signal-to-action latency model with an escalation state machine and risk-tiered routing logic, built to show where alerts break down before they reach a clinician. The Kenya Health Facilities Dashboard applies the same approach at a system level, a public API covering 10,483 facilities across all 47 counties, structured to surface gaps like the facility density difference between counties such as Mandera and Nyeri.
+            The Clinical Workflow Signal Audit is the clearest example. It measures how long an ICU warning takes to reach someone who can act on it, sorts warnings by how quickly they need a response, and shows where they get stuck. It runs on simulated data, not a real hospital. The Kenya Health Facilities Dashboard does the same at county level. It brings together public records for 10,483 health facilities across all 47 counties, so gaps between counties show up, such as the difference in facility density between Mandera and Nyeri. Other software can look up the same data through its public API.
           </p>
 
           <p>

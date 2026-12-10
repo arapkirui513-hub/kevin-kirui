@@ -6,16 +6,16 @@ export const home = {
       "Biomedical Engineering graduate (KMTC, 2026). Former Backend AI Engineering intern at FlyRank AI.",
 
     title:
-      "I design systems around workflows, not just software.",
+      "I build software for problems I saw in hospitals: equipment that takes too long to fix, and warnings that take too long to reach someone.",
 
     description:
       "I design workflow-first healthcare AI products that transform fragmented clinical information into structured, actionable systems clinicians can actually use.",
 
     proof:
-      "500 synthetic ICU workflow events modeled, revealing a 36-minute median signal-to-action latency. Only 35.8% of events with a response target met it.",
+      "In a simulation of 500 ICU events, using made-up data rather than a real hospital, a warning typically took 36 minutes to lead to action. Just over a third met their target time.",
 
     credibility:
-      "My biomedical engineering training and hospital experience inform how I translate clinical workflow problems into buildable systems.",
+      "I trained as a biomedical engineer at three Kenyan referral hospitals.",
 
     primaryCta: {
       label: "View My Work",
