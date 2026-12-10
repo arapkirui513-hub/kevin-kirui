@@ -5,7 +5,7 @@
 > Index of all Architecture Decision Records.
 
 **Handbook Version:** 1.0.0
-**Document Version:** 1.2.0
+**Document Version:** 1.3.0
 **Project Version:** 1.7.0
 **Status:** Reviewed
 **Last Updated:** 2026-12-10
@@ -80,16 +80,23 @@ These remain within the corresponding Architecture Decision Record.
 
 At the time of writing, the Architecture Decision Record repository consists of Accepted ADRs documenting architectural decisions that are verifiable within the repository.
 
-Each ADR records the context, decision, rationale, trade-offs, and implementation notes for a significant architectural decision.
+Each ADR records the context, problem, alternatives considered, decision, evidence, rationale, trade-offs, outcome, and implementation notes for a significant architectural decision.
 
 The current ADR template includes the following sections.
 
 - Context.
+- Problem.
+- Alternatives Considered.
 - Decision.
+- Evidence.
 - Rationale.
 - Trade-offs.
+- Outcome.
 - Implementation Notes.
 - Related ADRs.
+- Related Engineering Principles.
+- Related Documents.
+- Revision History.
 
 The current ADRs are implemented and verifiable against the repository codebase.
 
@@ -255,13 +262,13 @@ The ADR Index does not summarize or reproduce architectural decisions. Individua
 
 | ADR | Title | Status | Date | Related Documents |
 |-----|-------|--------|------|-------------------|
-| ADR-001 | Content Pipeline | Accepted | 2026-07-24 | 02-Architecture.md |
+| ADR-001 | Content Pipeline | Accepted | 2026-07-24 | 02-Architecture.md, 04-Case-Study-System.md, 05-SEO-System.md, 06-Reading-Experience.md |
 | ADR-002 | Routing Strategy | Accepted | 2026-07-24 | 02-Architecture.md |
-| ADR-003 | Rendering Strategy | Accepted | 2026-07-24 | 02-Architecture.md |
-| ADR-004 | Contact Form Server Route | Accepted | 2026-12-10 | None yet |
-| ADR-005 | Additional Content Collections and Pages | Accepted | 2026-12-10 | None yet |
+| ADR-003 | Rendering Strategy | Accepted | 2026-07-24 | 02-Architecture.md, 04-Case-Study-System.md, 05-SEO-System.md, 06-Reading-Experience.md |
+| ADR-004 | Contact Form Server Route | Accepted | 2026-12-10 | 07-Release-History.md, 09-Developer-Guide.md |
+| ADR-005 | Additional Content Collections and Pages | Accepted | 2026-12-10 | 07-Release-History.md |
 
-All Architecture Decision Records are recorded with Accepted status, and each includes the Evidence section that 00-Handbook-Standards.md requires for Accepted ADRs. ADR-001 to ADR-003 predate the full ADR template and do not yet contain every template section.
+All Architecture Decision Records are recorded with Accepted status, and each includes the Evidence section that 00-Handbook-Standards.md requires for Accepted ADRs. Each ADR also contains every section of the ADR template. ADR-001 to ADR-005 keep an Implementation Notes section and a short Decision summary at the top, which the template does not list.
 
 Each ADR documents an architectural decision that is implemented and verifiable within the repository.
 
@@ -334,15 +341,15 @@ These relationships reflect the architectural dependencies recorded within each 
 
 ## Handbook Relationships
 
-ADR-001 to ADR-003 each record one related handbook document. ADR-004 and ADR-005 are not yet referenced by a handbook chapter; 02-Architecture.md predates them.
+Each ADR lists its related handbook documents in its Related Documents section. No subsystem chapter references ADR-004 or ADR-005 yet; re-reviewing the chapters against v1.7.0 is RW-010.
 
-| ADR | Related Document |
-|-----|------------------|
-| ADR-001 | 02-Architecture.md |
+| ADR | Related Documents |
+|-----|-------------------|
+| ADR-001 | 02-Architecture.md, 04-Case-Study-System.md, 05-SEO-System.md, 06-Reading-Experience.md |
 | ADR-002 | 02-Architecture.md |
-| ADR-003 | 02-Architecture.md |
-| ADR-004 | None yet |
-| ADR-005 | None yet |
+| ADR-003 | 02-Architecture.md, 04-Case-Study-System.md, 05-SEO-System.md, 06-Reading-Experience.md |
+| ADR-004 | 07-Release-History.md, 09-Developer-Guide.md |
+| ADR-005 | 07-Release-History.md |
 
 These relationships are maintained within the corresponding ADRs and reproduced by the Decision Log for governance purposes.
 
@@ -407,11 +414,18 @@ Each Architecture Decision Record is maintained as an independent handbook recor
 The current ADR template includes the following governed sections.
 
 - Context.
+- Problem.
+- Alternatives Considered.
 - Decision.
+- Evidence.
 - Rationale.
 - Trade-offs.
+- Outcome.
 - Implementation Notes.
 - Related ADRs.
+- Related Engineering Principles.
+- Related Documents.
+- Revision History.
 
 The Decision Log records the existence and lifecycle status of these governed records.
 
@@ -497,6 +511,7 @@ The Decision Log records the existence and lifecycle status of these Architectur
 
 | Version | Date | Changes |
 |---------|------|---------|
+| 1.3.0 | 2026-12-10 | ADR-001 to ADR-005 now contain every ADR template section. Updated the template section lists, the Related Documents columns to match each ADR's Related Documents section, and the governance notes. Completes RW-009. |
 | 1.2.0 | 2026-12-10 | ADR status recorded as Accepted instead of Implemented, matching the ADR Status values in 00-Handbook-Standards.md; status model and index tables updated. |
 | 1.1.0 | 2026-12-10 | Indexed ADR-004 (Contact Form Server Route) and ADR-005 (Additional Content Collections and Pages); updated ADR count, relationships and handbook relationships. |
 | 1.0.0 | 2026-07-24 | Initial implementation of the Decision Log documenting the Architecture Decision Record repository, decision lifecycle, status model, ADR index, decision relationships, governance model, and handbook cross-references. |

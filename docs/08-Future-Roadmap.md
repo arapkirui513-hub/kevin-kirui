@@ -3,7 +3,7 @@
 > Records identified engineering work that has not yet been completed within the portfolio repository or the Portfolio Engineering Handbook.
 
 **Handbook Version:** 1.0.0
-**Document Version:** 1.1.2
+**Document Version:** 1.1.3
 **Project Version:** 1.7.0
 **Status:** Reviewed
 **Last Updated:** 2026-12-10
@@ -94,7 +94,7 @@ These remain documented within the Engineering Journal, Architecture Decision Re
 
 At the time of writing, the observable roadmap consists of quality assurance and documentation alignment work identified after the v1.7.0 release.
 
-The Architecture Decision Records (ADR-001 to ADR-005) are recorded with Accepted status. ADR-001 to ADR-003 still lack some ADR template sections, which is recorded as RW-009.
+The Architecture Decision Records (ADR-001 to ADR-005) are recorded with Accepted status and contain every ADR template section.
 
 The handbook documentation completion items previously recorded in this roadmap have been completed. The referenced handbook records now exist and are marked as reviewed.
 
@@ -151,7 +151,6 @@ Current planning evidence includes:
 
 - A release-specific quality assurance checklist that is not yet written down.
 - Handbook chapters last reviewed at Project Version 1.6.0 that do not cover features released in v1.7.0.
-- ADR template sections missing from ADR-001 to ADR-003.
 
 The v1.6.1 maintenance work previously recorded as in progress was committed in `74570dc` and released as part of v1.7.0; no v1.6.1 tag was created.
 
@@ -205,8 +204,7 @@ Architecture Decision Records ADR-001 to ADR-005 are recorded with Accepted stat
 | ID | Planned Work | Repository Evidence | Planning Status | Related Records |
 |----|--------------|---------------------|-----------------|-----------------|
 | RW-008 | Maintain a manual QA checklist before release | `09-Developer-Guide.md` documents quality assurance procedures, but the release-specific checklist remains manual. `.github/workflows/preview-smoke.yml` automates only the Preview contact form smoke test. | Planned | 09-Developer-Guide.md |
-| RW-009 | Complete the ADR template sections for ADR-001 to ADR-003 | `00-Handbook-Standards.md` defines Problem, Alternatives Considered, Outcome, Related Engineering Principles and Related Documents; ADR-001 to ADR-003 do not contain them (`03-Decision-Log.md` 1.2.0). | Planned | adr/ADR-001.md, adr/ADR-002.md, adr/ADR-003.md, 03-Decision-Log.md |
-| RW-010 | Re-review subsystem chapters against v1.7.0 | `02-Architecture.md`, `04-Case-Study-System.md`, `05-SEO-System.md` and `06-Reading-Experience.md` keep Project Version 1.6.0 and do not mention the blog, TIL, `/api/contact`, ADR-004 or ADR-005; the Decision Log lists "None yet" as related documents for ADR-004 and ADR-005. | Planned | 02-Architecture.md, 04-Case-Study-System.md, 05-SEO-System.md, 06-Reading-Experience.md, 03-Decision-Log.md |
+| RW-010 | Re-review subsystem chapters against v1.7.0 | `02-Architecture.md`, `04-Case-Study-System.md`, `05-SEO-System.md` and `06-Reading-Experience.md` keep Project Version 1.6.0 and do not mention the blog, TIL, `/api/contact`, ADR-004 or ADR-005; no subsystem chapter references ADR-004 or ADR-005. | Planned | 02-Architecture.md, 04-Case-Study-System.md, 05-SEO-System.md, 06-Reading-Experience.md, 03-Decision-Log.md |
 
 ---
 
@@ -216,13 +214,14 @@ The current roadmap consists primarily of:
 
 - Manual quality assurance before release.
 - Documentation alignment following the v1.7.0 release.
-- Completion of ADR template sections.
 
 RW-007 (Prepare v1.6.1 maintenance release) has been removed from the active roadmap. Its changes were committed in `74570dc` and released in v1.7.0, and Engineering Journal entry 28 records the work.
 
 RW-011 (Document automated tests and Preview smoke test in the Developer Guide) has been removed from the active roadmap. `09-Developer-Guide.md` 1.1.0 now documents `npm test` and the Preview smoke test workflow. Engineering Journal entry 51 records the work.
 
 RW-012 (Bring the Engineering Journal up to date) has been removed from the active roadmap. `10-Engineering-Journal.md` 1.1.0 adds entries 29 to 51, covering the v1.6.0 and v1.7.0 releases and ADR-004 and ADR-005.
+
+RW-009 (Complete the ADR template sections) has been removed from the active roadmap. ADR-001 to ADR-005 now contain the Problem, Alternatives Considered, Outcome, Related Engineering Principles and Related Documents sections; ADR-004 and ADR-005 lacked them too and were completed in the same change.
 
 Handbook completion items have also been removed from the active roadmap because the Future Roadmap, Developer Guide, Engineering Journal, Engineering Principles, glossary, and handbook README are present and marked as reviewed.
 
@@ -375,6 +374,7 @@ The Future Roadmap records identified engineering work without reproducing imple
 
 | Version | Date | Changes |
 |---------|------|---------|
+| 1.1.3 | 2026-12-10 | Removed RW-009 (ADR template sections completed for ADR-001 to ADR-005). Updated RW-010 evidence and the planning state. |
 | 1.1.2 | 2026-12-10 | Removed RW-012 (completed in `10-Engineering-Journal.md` 1.1.0). Updated the Current Lifecycle State evidence, which still listed the Developer Guide gap closed by RW-011. |
 | 1.1.1 | 2026-12-10 | Removed RW-011 (completed in `09-Developer-Guide.md` 1.1.0). |
 | 1.1.0 | 2026-12-10 | Reviewed against v1.7.0. Removed RW-007 (v1.6.1 work released in v1.7.0, `74570dc`). Updated RW-008 evidence. Added RW-009 (ADR template sections), RW-010 (re-review subsystem chapters), RW-011 (document tests and smoke test) and RW-012 (Engineering Journal catch-up). Updated planning state and ADR references to ADR-001 to ADR-005. |
