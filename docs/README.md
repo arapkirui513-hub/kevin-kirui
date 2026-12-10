@@ -2,9 +2,9 @@
 
 > Engineering documentation for the Kevin Kirui portfolio application.
 
-**Version:** 1.6.0  
+**Version:** 1.7.0  
 **Status:** Active Handbook  
-**Last Updated:** July 2026
+**Last Updated:** December 2026
 
 ---
 
@@ -123,6 +123,7 @@ The handbook operates alongside the following repository records.
 
 | Version | Date | Changes |
 |---------|------|---------|
+| 1.7.0 | 2026-12-10 | Recorded ADR-004 (Contact Form Server Route) and ADR-005 (Additional Content Collections and Pages), and the v1.6.0 and v1.7.0 releases. Other chapters were not re-reviewed and keep Project Version 1.6.0. |
 | 1.6.0 | 2026-07-24 | Updated README to reflect the completed Portfolio Engineering Handbook, finalized document structure, evidence-first governance model, and handbook organization. |
 
 ---
