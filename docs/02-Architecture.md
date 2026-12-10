@@ -1,10 +1,10 @@
 # Architecture
 
 **Handbook Version:** 1.0.0  
-**Document Version:** 1.0  
+**Document Version:** 1.1  
 **Project Version:** 1.6.0  
 **Status:** Reviewed  
-**Last Updated:** 2026-07-24
+**Last Updated:** 2026-12-10
 
 ---
 
@@ -65,9 +65,9 @@ The current implementation exhibits the following observable architectural chara
 
 # Related ADRs
 
-- 🔗 ADR-001 — Content Pipeline *(Implemented)*
-- 🔗 ADR-002 — Routing Strategy *(Implemented)*
-- 🔗 ADR-003 — Rendering Strategy *(Implemented)*
+- 🔗 ADR-001 — Content Pipeline *(Accepted)*
+- 🔗 ADR-002 — Routing Strategy *(Accepted)*
+- 🔗 ADR-003 — Rendering Strategy *(Accepted)*
 
 ---
 
@@ -82,6 +82,7 @@ The current implementation exhibits the following observable architectural chara
 
 | Version | Date | Changes |
 |----------|------------|------------------------------------------------|
+| 1.1 | 2026-12-10 | ADR status labels changed from Implemented to Accepted to match the ADR Status values in 00-Handbook-Standards.md. No decision content changed. |
 | 1.0 | 2026-07-24 | Initial architecture document created. |
 
 # Technology Stack
@@ -118,13 +119,13 @@ The current implementation also exhibits the following characteristics:
 - Tailwind CSS follows the CSS-first configuration introduced in Tailwind CSS v4.
 
 > 🔗 **Related ADR**  
-> ADR-001 – Content Pipeline *(Implemented)*
+> ADR-001 – Content Pipeline *(Accepted)*
 
 > 🔗 **Related ADR**  
-> ADR-002 – Routing Strategy *(Implemented)*
+> ADR-002 – Routing Strategy *(Accepted)*
 
 > 🔗 **Related ADR**  
-> ADR-003 – Rendering Strategy *(Implemented)*
+> ADR-003 – Rendering Strategy *(Accepted)*
 
 # Repository Structure
 
@@ -203,7 +204,7 @@ Observable responsibilities include:
 The current implementation includes a temporary compatibility function (`getCaseStudyBySlug`) retained to support existing consumers during an incremental migration.
 
 > 🔗 **Related ADR**  
-> ADR-001 – Content Pipeline *(Implemented)*
+> ADR-001 – Content Pipeline *(Accepted)*
 
 ## Static Assets
 
@@ -234,10 +235,10 @@ Engineering documentation follows the governance model defined by PEH Standard v
 ---
 
 > 🔗 **Related ADR**  
-> ADR-001 – Content Pipeline *(Implemented)*
+> ADR-001 – Content Pipeline *(Accepted)*
 
 > 🔗 **Related ADR**  
-> ADR-002 – Routing Strategy *(Implemented)*
+> ADR-002 – Routing Strategy *(Accepted)*
 
 # Application Architecture
 
@@ -367,13 +368,13 @@ The current application architecture exhibits the following characteristics.
 - Structured data generated alongside rendered pages.
 
 > 🔗 **Related ADR**  
-> ADR-001 – Content Pipeline *(Implemented)*
+> ADR-001 – Content Pipeline *(Accepted)*
 
 > 🔗 **Related ADR**  
-> ADR-002 – Routing Strategy *(Implemented)*
+> ADR-002 – Routing Strategy *(Accepted)*
 
 > 🔗 **Related ADR**  
-> ADR-003 – Rendering Strategy *(Implemented)*
+> ADR-003 – Rendering Strategy *(Accepted)*
 
 # Content Architecture
 
@@ -442,7 +443,7 @@ The content layer currently includes a temporary compatibility function (`getCas
 This compatibility layer remains part of the observable implementation.
 
 > 🔗 **Related ADR**
-> ADR-001 – Content Pipeline *(Implemented)*
+> ADR-001 – Content Pipeline *(Accepted)*
 
 ## MDX Rendering
 
@@ -480,7 +481,7 @@ The table of contents and rendered heading anchors are generated through separat
 This behavior is an observable characteristic of the current implementation.
 
 > 🔗 **Related ADR**
-> ADR-003 – Rendering Strategy *(Implemented)*
+> ADR-003 – Rendering Strategy *(Accepted)*
 
 ## Metadata Integration
 
@@ -513,10 +514,10 @@ The content architecture currently exhibits the following characteristics.
 - Shared metadata reused across presentation and SEO layers.
 
 > 🔗 **Related ADR**
-> ADR-001 – Content Pipeline *(Implemented)*
+> ADR-001 – Content Pipeline *(Accepted)*
 
 > 🔗 **Related ADR**
-> ADR-003 – Rendering Strategy *(Implemented)*
+> ADR-003 – Rendering Strategy *(Accepted)*
 
 # Component Architecture
 
@@ -616,10 +617,10 @@ The current component architecture exhibits the following characteristics.
 - Composition-based page construction.
 
 > 🔗 **Related ADR**  
-> ADR-001 – Content Pipeline *(Implemented)*
+> ADR-001 – Content Pipeline *(Accepted)*
 
 > 🔗 **Related ADR**  
-> ADR-003 – Rendering Strategy *(Implemented)*
+> ADR-003 – Rendering Strategy *(Accepted)*
 
 # Data Flow
 
@@ -680,7 +681,7 @@ The observable workflow is:
 Application routes consume these shared models rather than reading MDX files directly.
 
 > 🔗 **Related ADR**  
-> ADR-001 – Content Pipeline *(Implemented)*
+> ADR-001 – Content Pipeline *(Accepted)*
 
 ## Page Generation Flow
 
@@ -779,10 +780,10 @@ The current data flow exhibits the following characteristics.
 - Static page generation through shared application models.
 
 > 🔗 **Related ADR**  
-> ADR-001 – Content Pipeline *(Implemented)*
+> ADR-001 – Content Pipeline *(Accepted)*
 
 > 🔗 **Related ADR**  
-> ADR-003 – Rendering Strategy *(Implemented)*
+> ADR-003 – Rendering Strategy *(Accepted)*
 
 # Rendering Strategy
 
@@ -818,7 +819,7 @@ Each published case study is rendered as an individual static page.
 Routes not returned by `generateStaticParams()` are not generated as part of the static build.
 
 > 🔗 **Related ADR**
-> ADR-003 – Rendering Strategy *(Implemented)*
+> ADR-003 – Rendering Strategy *(Accepted)*
 
 ## Dynamic Metadata Generation
 
@@ -893,7 +894,7 @@ The current rendering strategy exhibits the following characteristics.
 - Component-based page assembly.
 
 > 🔗 **Related ADR**
-> ADR-003 – Rendering Strategy *(Implemented)*
+> ADR-003 – Rendering Strategy *(Accepted)*
 
 # Styling System
 
@@ -989,10 +990,10 @@ The styling system currently exhibits the following characteristics.
 ---
 
 > 🔗 **Related ADR**  
-> ADR-002 – Routing Strategy *(Implemented)*
+> ADR-002 – Routing Strategy *(Accepted)*
 
 > 🔗 **Related ADR**  
-> ADR-003 – Rendering Strategy *(Implemented)*
+> ADR-003 – Rendering Strategy *(Accepted)*
 
 
 # SEO Architecture
@@ -1115,10 +1116,10 @@ The current SEO architecture exhibits the following characteristics.
 - Unused `breadcrumbSchema` helper present in the repository.
 
 > 🔗 **Related ADR**  
-> ADR-001 – Content Pipeline *(Implemented)*
+> ADR-001 – Content Pipeline *(Accepted)*
 
 > 🔗 **Related ADR**  
-> ADR-003 – Rendering Strategy *(Implemented)*
+> ADR-003 – Rendering Strategy *(Accepted)*
 
 # Reading Experience
 
@@ -1212,10 +1213,10 @@ The current reading subsystem exhibits the following characteristics.
 - MDX-integrated reading enhancements.
 
 > 🔗 **Related ADR**  
-> ADR-001 – Content Pipeline *(Implemented)*
+> ADR-001 – Content Pipeline *(Accepted)*
 
 > 🔗 **Related ADR**  
-> ADR-003 – Rendering Strategy *(Implemented)*
+> ADR-003 – Rendering Strategy *(Accepted)*
 
 # Extension Strategy
 
@@ -1239,7 +1240,7 @@ Observable extension points include:
 Content discovery continues to be managed through the shared content loading libraries.
 
 > 🔗 **Related ADR**
-> ADR-001 – Content Pipeline *(Implemented)*
+> ADR-001 – Content Pipeline *(Accepted)*
 
 ---
 
@@ -1276,7 +1277,7 @@ Observable extension points include:
 Route discovery continues to follow the App Router conventions implemented throughout the repository.
 
 > 🔗 **Related ADR**
-> ADR-002 – Routing Strategy *(Implemented)*
+> ADR-002 – Routing Strategy *(Accepted)*
 
 ---
 
@@ -1295,7 +1296,7 @@ Observable extension points include:
 The rendering pipeline remains centralized within the shared MDX renderer.
 
 > 🔗 **Related ADR**
-> ADR-003 – Rendering Strategy *(Implemented)*
+> ADR-003 – Rendering Strategy *(Accepted)*
 
 ---
 
@@ -1346,9 +1347,9 @@ These extension points are implemented within the current repository and do not 
 
 # Related ADRs
 
-- 🔗 ADR-001 – Content Pipeline *(Implemented)*
-- 🔗 ADR-002 – Routing Strategy *(Implemented)*
-- 🔗 ADR-003 – Rendering Strategy *(Implemented)*
+- 🔗 ADR-001 – Content Pipeline *(Accepted)*
+- 🔗 ADR-002 – Routing Strategy *(Accepted)*
+- 🔗 ADR-003 – Rendering Strategy *(Accepted)*
 
 ---
 

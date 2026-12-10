@@ -3,10 +3,10 @@
 > Describes the implemented content subsystem responsible for authoring, discovering, publishing, and rendering case studies.
 
 **Handbook Version:** 1.0.0  
-**Document Version:** 1.0  
+**Document Version:** 1.1  
 **Project Version:** 1.6.0  
 **Status:** Reviewed  
-**Last Updated:** 2026-07-24
+**Last Updated:** 2026-12-10
 
 ---
 
@@ -99,10 +99,10 @@ The observable implementation currently exhibits the following characteristics.
 - Reusable content consumed by multiple application subsystems.
 
 > 🔗 **Related ADR**  
-> ADR-001 – Content Pipeline *(Implemented)*
+> ADR-001 – Content Pipeline *(Accepted)*
 
 > 🔗 **Related ADR**  
-> ADR-003 – Rendering Strategy *(Implemented)*
+> ADR-003 – Rendering Strategy *(Accepted)*
 
 # Case Study Lifecycle
 
@@ -183,7 +183,7 @@ The implementation reads MDX files from disk before parsing document metadata an
 Only published case studies continue through the remainder of the processing pipeline.
 
 > 🔗 **Related ADR**  
-> ADR-001 – Content Pipeline *(Implemented)*
+> ADR-001 – Content Pipeline *(Accepted)*
 
 ---
 
@@ -222,7 +222,7 @@ Static routes are generated for each published case study during the build proce
 Each generated route represents an individual case study page.
 
 > 🔗 **Related ADR**  
-> ADR-003 – Rendering Strategy *(Implemented)*
+> ADR-003 – Rendering Strategy *(Accepted)*
 
 ---
 
@@ -285,10 +285,10 @@ The current lifecycle exhibits the following characteristics.
 - Deterministic processing from authored document to published page.
 
 > 🔗 **Related ADR**  
-> ADR-001 – Content Pipeline *(Implemented)*
+> ADR-001 – Content Pipeline *(Accepted)*
 
 > 🔗 **Related ADR**  
-> ADR-003 – Rendering Strategy *(Implemented)*
+> ADR-003 – Rendering Strategy *(Accepted)*
 
 # Content Organization
 
@@ -393,7 +393,7 @@ The current content organization exhibits the following characteristics.
 - Self-contained publication units.
 
 > 🔗 **Related ADR**  
-> ADR-001 – Content Pipeline *(Implemented)*
+> ADR-001 – Content Pipeline *(Accepted)*
 
 > 🔗 **Related Documents**
 > case-study-publishing-specification.md
@@ -427,7 +427,7 @@ Application Consumers
 Rather than exposing raw MDX files to the application, the content pipeline transforms authored documents into structured objects shared across multiple subsystems.
 
 > 🔗 **Related ADR**  
-> ADR-001 – Content Pipeline *(Implemented)*
+> ADR-001 – Content Pipeline *(Accepted)*
 
 ## Model Components
 
@@ -509,7 +509,7 @@ The current case study model exhibits the following characteristics.
 - Single authoritative representation after parsing.
 
 > 🔗 **Related ADR**  
-> ADR-001 – Content Pipeline *(Implemented)*
+> ADR-001 – Content Pipeline *(Accepted)*
 
 # Content Discovery
 
@@ -545,7 +545,7 @@ Case Study Model
 Each stage transforms repository content into structured application data while maintaining the authored MDX document as the system's source of truth.
 
 > 🔗 **Related ADR**  
-> ADR-001 – Content Pipeline *(Implemented)*
+> ADR-001 – Content Pipeline *(Accepted)*
 
 ---
 
@@ -639,7 +639,7 @@ The current content discovery implementation exhibits the following characterist
 - Single discovery interface shared across multiple application layers.
 
 > 🔗 **Related ADR**  
-> ADR-001 – Content Pipeline *(Implemented)*
+> ADR-001 – Content Pipeline *(Accepted)*
 
 # Publishing Pipeline
 
@@ -678,7 +678,7 @@ Application Consumers
 Each stage contributes to preparing authored content for use throughout the application.
 
 > 🔗 **Related ADR**  
-> ADR-001 – Content Pipeline *(Implemented)*
+> ADR-001 – Content Pipeline *(Accepted)*
 
 ---
 
@@ -769,7 +769,7 @@ The publishing pipeline concludes once a published case study model has been pro
 Subsequent rendering and presentation responsibilities are documented separately within the Rendering Integration section.
 
 > 🔗 **Related ADR**  
-> ADR-001 – Content Pipeline *(Implemented)*
+> ADR-001 – Content Pipeline *(Accepted)*
 
 > 🔗 **Related Documents**  
 > case-study-publishing-specification.md
@@ -811,7 +811,7 @@ Published Page
 Each stage consumes the structured case study model produced by the publishing pipeline.
 
 > 🔗 **Related ADR**  
-> ADR-003 – Rendering Strategy *(Implemented)*
+> ADR-003 – Rendering Strategy *(Accepted)*
 
 ---
 
@@ -907,7 +907,7 @@ The current rendering integration exhibits the following characteristics.
 - Reusable rendering pipeline.
 
 > 🔗 **Related ADR**  
-> ADR-003 – Rendering Strategy *(Implemented)*
+> ADR-003 – Rendering Strategy *(Accepted)*
 
 > 🔗 **Related Documents**  
 > 02-Architecture.md  
@@ -942,7 +942,7 @@ Metadata API      Open Graph     JSON-LD      XML Sitemap
 Each consumer derives metadata from the same structured case study model.
 
 > 🔗 **Related ADR**  
-> ADR-001 – Content Pipeline *(Implemented)*
+> ADR-001 – Content Pipeline *(Accepted)*
 
 ---
 
@@ -1040,7 +1040,7 @@ The current metadata integration exhibits the following characteristics.
 - Shared Open Graph and featured image assets.
 
 > 🔗 **Related ADR**  
-> ADR-001 – Content Pipeline *(Implemented)*
+> ADR-001 – Content Pipeline *(Accepted)*
 
 > 🔗 **Related Documents**  
 > 02-Architecture.md  
@@ -1139,7 +1139,7 @@ The relationship between the publishing specification and the Case Study System 
 - Single publishing specification referenced by the subsystem.
 
 > 🔗 **Related ADR**
-> ADR-001 – Content Pipeline *(Implemented)*
+> ADR-001 – Content Pipeline *(Accepted)*
 
 > 🔗 **Related Documents**
 > case-study-publishing-specification.md
@@ -1248,7 +1248,7 @@ The current validation implementation exhibits the following characteristics.
 No additional runtime validation mechanisms have been observed within the current implementation.
 
 > 🔗 **Related ADR**
-> ADR-001 – Content Pipeline *(Implemented)*
+> ADR-001 – Content Pipeline *(Accepted)*
 
 > 🔗 **Related Documents**
 > case-study-publishing-specification.md
@@ -1307,7 +1307,7 @@ Observable extension points include:
 These extensions do not require changes to authored Markdown syntax beyond the use of supported MDX components.
 
 > 🔗 **Related ADR**  
-> ADR-003 – Rendering Strategy *(Implemented)*
+> ADR-003 – Rendering Strategy *(Accepted)*
 
 ---
 
@@ -1367,10 +1367,10 @@ The current extension model exhibits the following characteristics.
 - Extension through existing subsystem interfaces rather than architectural restructuring.
 
 > 🔗 **Related ADR**  
-> ADR-001 – Content Pipeline *(Implemented)*
+> ADR-001 – Content Pipeline *(Accepted)*
 
 > 🔗 **Related ADR**  
-> ADR-003 – Rendering Strategy *(Implemented)*
+> ADR-003 – Rendering Strategy *(Accepted)*
 
 > 🔗 **Related Documents**  
 > case-study-publishing-specification.md
@@ -1381,8 +1381,8 @@ The following Architecture Decision Records provide implementation rationale for
 
 | ADR | Relationship |
 |-----|--------------|
-| ADR-001 – Content Pipeline *(Implemented)* | Documents the engineering rationale behind the repository-managed content pipeline, content discovery, and shared content loading architecture described throughout this chapter. |
-| ADR-003 – Rendering Strategy *(Implemented)* | Documents the engineering rationale for the rendering pipeline, MDX integration, and static page generation consumed by the Case Study System. |
+| ADR-001 – Content Pipeline *(Accepted)* | Documents the engineering rationale behind the repository-managed content pipeline, content discovery, and shared content loading architecture described throughout this chapter. |
+| ADR-003 – Rendering Strategy *(Accepted)* | Documents the engineering rationale for the rendering pipeline, MDX integration, and static page generation consumed by the Case Study System. |
 
 This chapter intentionally references these ADRs rather than duplicating architectural rationale, in accordance with the Cross-Reference Policy defined in **00-Handbook-Standards.md**.
 
@@ -1405,6 +1405,7 @@ These documents collectively describe the architectural context, supporting subs
 
 | Version | Date | Changes |
 |---------|------|---------|
+| 1.1 | 2026-12-10 | ADR status labels changed from Implemented to Accepted to match the ADR Status values in 00-Handbook-Standards.md. No decision content changed. |
 | 1.0 | 2026-07-24 | Initial creation of the Case Study System chapter describing the portfolio's repository-managed content subsystem, publishing pipeline, rendering integration, metadata integration, and extension model. |
 | 1.0 (reviewed) | 2026-07-24 | Added standard document header block. Added `Featured Status` to the Case Study Model's Frontmatter Representation list. Corrected the Document Structure section to reflect the actual observed heading sequence across the three published case studies, and noted the one document's additional `Scope & Limitations` section. |
 

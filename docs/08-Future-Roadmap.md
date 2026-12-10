@@ -3,10 +3,10 @@
 > Records identified engineering work that has not yet been completed within the portfolio repository or the Portfolio Engineering Handbook.
 
 **Handbook Version:** 1.0.0
-**Document Version:** 1.0.1
+**Document Version:** 1.0.2
 **Project Version:** 1.6.0
 **Status:** Reviewed
-**Last Updated:** 2026-07-29
+**Last Updated:** 2026-12-10
 
 ---
 
@@ -94,7 +94,7 @@ These remain documented within the Engineering Journal, Architecture Decision Re
 
 At the time of writing, the observable roadmap consists of maintenance and quality assurance activities identified within the repository.
 
-The Architecture Decision Records (ADR-001, ADR-002, ADR-003) have been completed and are recorded in the Implemented lifecycle state. They no longer appear as active roadmap items.
+The Architecture Decision Records (ADR-001, ADR-002, ADR-003) have been completed and are recorded with Accepted status. They no longer appear as active roadmap items.
 
 The handbook documentation completion items previously recorded in this roadmap have been completed. The referenced handbook records now exist and are marked as reviewed.
 
@@ -196,7 +196,7 @@ Each roadmap item is supported by observable repository evidence, including inco
 
 The Future Roadmap does not introduce speculative engineering work or undocumented feature requests.
 
-Architecture Decision Records (ADR-001, ADR-002, ADR-003) have been completed with Implemented status and are no longer recorded as active roadmap items.
+Architecture Decision Records (ADR-001, ADR-002, ADR-003) have been completed with Accepted status and are no longer recorded as active roadmap items.
 
 ---
 
@@ -370,6 +370,7 @@ The Future Roadmap records identified engineering work without reproducing imple
 
 | Version | Date | Changes |
 |---------|------|---------|
+| 1.0.2 | 2026-12-10 | ADR status labels changed from Implemented to Accepted to match the ADR Status values in 00-Handbook-Standards.md. No decision content changed. |
 | 1.0.1 | 2026-07-29 | Updated active roadmap items after auditing handbook completion status, removed completed documentation catch-up items from active planning, and recorded v1.6.1 maintenance release preparation as the current active roadmap work. |
 | 1.0.0 | 2026-07-24 | Initial implementation of the Future Roadmap documenting identified engineering work, roadmap lifecycle, planning governance, roadmap relationships, and handbook cross-references. |
 
