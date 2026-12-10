@@ -3,8 +3,8 @@
 > Records identified engineering work that has not yet been completed within the portfolio repository or the Portfolio Engineering Handbook.
 
 **Handbook Version:** 1.0.0
-**Document Version:** 1.1.5
-**Project Version:** 1.7.0
+**Document Version:** 1.1.6
+**Project Version:** 1.7.1
 **Status:** Reviewed
 **Last Updated:** 2026-12-10
 
@@ -370,6 +370,7 @@ The Future Roadmap records identified engineering work without reproducing imple
 
 | Version | Date | Changes |
 |---------|------|---------|
+| 1.1.6 | 2026-12-10 | Reviewed against the v1.7.1 release. No new items; the roadmap has no active items. |
 | 1.1.5 | 2026-12-10 | Removed RW-008 (Release Checklist added to `09-Developer-Guide.md` 1.2.0). The roadmap has no active items. Corrected a Current Lifecycle State sentence that still referred to RW-009 as open. |
 | 1.1.4 | 2026-12-10 | Removed RW-010 (subsystem chapters reviewed against v1.7.0). Updated the planning state; RW-008 is the only active item. |
 | 1.1.3 | 2026-12-10 | Removed RW-009 (ADR template sections completed for ADR-001 to ADR-005). Updated RW-010 evidence and the planning state. |
