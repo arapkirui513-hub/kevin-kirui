@@ -3,7 +3,7 @@
 > Records identified engineering work that has not yet been completed within the portfolio repository or the Portfolio Engineering Handbook.
 
 **Handbook Version:** 1.0.0
-**Document Version:** 1.1.0
+**Document Version:** 1.1.1
 **Project Version:** 1.7.0
 **Status:** Reviewed
 **Last Updated:** 2026-12-10
@@ -208,7 +208,6 @@ Architecture Decision Records ADR-001 to ADR-005 are recorded with Accepted stat
 | RW-008 | Maintain a manual QA checklist before release | `09-Developer-Guide.md` documents quality assurance procedures, but the release-specific checklist remains manual. `.github/workflows/preview-smoke.yml` automates only the Preview contact form smoke test. | Planned | 09-Developer-Guide.md |
 | RW-009 | Complete the ADR template sections for ADR-001 to ADR-003 | `00-Handbook-Standards.md` defines Problem, Alternatives Considered, Outcome, Related Engineering Principles and Related Documents; ADR-001 to ADR-003 do not contain them (`03-Decision-Log.md` 1.2.0). | Planned | adr/ADR-001.md, adr/ADR-002.md, adr/ADR-003.md, 03-Decision-Log.md |
 | RW-010 | Re-review subsystem chapters against v1.7.0 | `02-Architecture.md`, `04-Case-Study-System.md`, `05-SEO-System.md` and `06-Reading-Experience.md` keep Project Version 1.6.0 and do not mention the blog, TIL, `/api/contact`, ADR-004 or ADR-005; the Decision Log lists "None yet" as related documents for ADR-004 and ADR-005. | Planned | 02-Architecture.md, 04-Case-Study-System.md, 05-SEO-System.md, 06-Reading-Experience.md, 03-Decision-Log.md |
-| RW-011 | Document automated tests and Preview smoke test in the Developer Guide | `package.json` defines `npm test` (Vitest, 86 tests passing on 2026-12-10) and `.github/workflows/preview-smoke.yml` exists; the Quality Assurance section of `09-Developer-Guide.md` lists neither. | Planned | 09-Developer-Guide.md |
 | RW-012 | Bring the Engineering Journal up to date | The Chronological Engineering Record ends at entry 28 (v1.6.1 maintenance); it has no entries for the v1.6.0 or v1.7.0 tagged releases recorded in `07-Release-History.md`, or for ADR-004 and ADR-005. | Planned | 10-Engineering-Journal.md, 07-Release-History.md |
 
 ---
@@ -222,6 +221,8 @@ The current roadmap consists primarily of:
 - Completion of ADR template sections.
 
 RW-007 (Prepare v1.6.1 maintenance release) has been removed from the active roadmap. Its changes were committed in `74570dc` and released in v1.7.0, and Engineering Journal entry 28 records the work.
+
+RW-011 (Document automated tests and Preview smoke test in the Developer Guide) has been removed from the active roadmap. `09-Developer-Guide.md` 1.1.0 now documents `npm test` and the Preview smoke test workflow. Its Engineering Journal entry is part of RW-012.
 
 Handbook completion items have also been removed from the active roadmap because the Future Roadmap, Developer Guide, Engineering Journal, Engineering Principles, glossary, and handbook README are present and marked as reviewed.
 
@@ -374,6 +375,7 @@ The Future Roadmap records identified engineering work without reproducing imple
 
 | Version | Date | Changes |
 |---------|------|---------|
+| 1.1.1 | 2026-12-10 | Removed RW-011 (completed in `09-Developer-Guide.md` 1.1.0). |
 | 1.1.0 | 2026-12-10 | Reviewed against v1.7.0. Removed RW-007 (v1.6.1 work released in v1.7.0, `74570dc`). Updated RW-008 evidence. Added RW-009 (ADR template sections), RW-010 (re-review subsystem chapters), RW-011 (document tests and smoke test) and RW-012 (Engineering Journal catch-up). Updated planning state and ADR references to ADR-001 to ADR-005. |
 | 1.0.2 | 2026-12-10 | ADR status labels changed from Implemented to Accepted to match the ADR Status values in 00-Handbook-Standards.md. No decision content changed. |
 | 1.0.1 | 2026-07-29 | Updated active roadmap items after auditing handbook completion status, removed completed documentation catch-up items from active planning, and recorded v1.6.1 maintenance release preparation as the current active roadmap work. |

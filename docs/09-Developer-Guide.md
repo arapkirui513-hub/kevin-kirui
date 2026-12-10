@@ -3,10 +3,10 @@
 > Documents the operational procedures required to maintain, extend, and publish the portfolio application.
 
 **Handbook Version:** 1.0.0
-**Document Version:** 1.0.0
-**Project Version:** 1.6.0
+**Document Version:** 1.1.0
+**Project Version:** 1.7.0
 **Status:** Reviewed
-**Last Updated:** 2026-07-24
+**Last Updated:** 2026-12-10
 
 ---
 
@@ -166,6 +166,8 @@ The current development environment includes the following technologies.
 | Node.js | JavaScript runtime for development and build processes. |
 | npm | Dependency management and project scripts. |
 | Git | Source control and repository history. |
+| Vitest | Automated unit tests, run with `npm test`. |
+| GitHub Actions | Runs the Preview smoke test after each successful Preview deployment. |
 
 These technologies form the observable development environment documented throughout the Portfolio Engineering Handbook.
 
@@ -377,8 +379,9 @@ Changes are validated before they are considered complete.
 
 The current repository validation process includes:
 
-- Type checking through the TypeScript compiler.
-- Static analysis using project linting.
+- Type checking through the TypeScript compiler (`npx tsc --noEmit`).
+- Static analysis using project linting (`npm run lint`).
+- Automated unit tests (`npm test`).
 - Local application verification.
 - MDX rendering verification where applicable.
 - Review of affected documentation.
@@ -394,6 +397,7 @@ Repository changes are verified using the project's standard build process.
 Observable quality assurance activities include:
 
 - Running project linting.
+- Running the automated tests.
 - Executing the production build.
 - Confirming successful compilation.
 - Resolving reported errors before committing changes.
@@ -578,6 +582,9 @@ Implementation Review
 Static Analysis
          │
          ▼
+Automated Tests
+         │
+         ▼
 Production Build
          │
          ▼
@@ -596,12 +603,70 @@ The current quality assurance process includes the following validation activiti
 |---------------------|---------|
 | Type Checking | Verifies consistency across TypeScript source files. |
 | Project Linting | Performs static analysis of repository code. |
+| Automated Tests | Runs the Vitest suite in `tests/` with `npm test`. |
+| Preview Smoke Test | Checks routes and the contact rate limit on each Preview deployment. |
 | Production Build | Confirms the application builds successfully. |
 | Content Validation | Verifies published MDX content renders correctly. |
 | Metadata Validation | Confirms structured metadata is generated correctly. |
 | Documentation Review | Verifies handbook records remain accurate and internally consistent. |
 
 These activities provide observable validation before repository updates are completed.
+
+---
+
+## Automated Tests
+
+The repository has a Vitest suite. Run it with:
+
+```text
+npm test
+```
+
+The script runs `vitest run`. The configuration in `vitest.config.ts` collects `tests/**/*.test.ts`, runs in the Node environment, and maps the `@` import alias to the repository root, as the application does.
+
+At version 1.7.0 the suite has 7 test files and 86 tests.
+
+| Test File | Coverage |
+|-----------|----------|
+| `certificates.test.ts` | Certificate data. |
+| `contact-rate-limit.test.ts` | The Preview key prefix for the contact rate limiter and the safety checks in `scripts/reset-preview-limiter.sh`. |
+| `contact-route.test.ts` | The `/api/contact` route handler. |
+| `content.test.ts` | The content loaders. |
+| `mdx-components.test.ts` | The `Callout`, `Figure` and `FlowDiagram` MDX components. |
+| `og-images.test.ts` | Open Graph image generation. |
+| `til.test.ts` | TIL frontmatter validation and draft handling. |
+
+Test fixtures live in `tests/fixtures/`. New tests follow the same `*.test.ts` naming so the configuration picks them up.
+
+---
+
+## Preview Smoke Test
+
+The workflow `.github/workflows/preview-smoke.yml` runs when Vercel reports a successful deployment to a Preview environment. It has four jobs.
+
+| Job | Purpose |
+|-----|---------|
+| `gate` | Continues only when the deployed commit is the head of a branch in this repository. A commit from a fork is never the head of one of its branches, so fork deployments stop here. |
+| `verify` | Runs `npm ci`, `npm run lint`, `npx tsc --noEmit`, `npm test` and `npm audit --omit=dev` on Node 24.x. This job has no access to secrets. |
+| `smoke-preflight` | Confirms that `scripts/reset-preview-limiter.sh` and `scripts/smoke-preview.sh` exist on the default branch. |
+| `smoke` | Runs after the other three pass. It resets the Preview rate limiter, then smoke tests the deployment URL. It runs the scripts from the default branch, so a branch cannot change the code that runs with secrets. |
+
+`scripts/smoke-preview.sh <base-url>` performs the checks:
+
+- `GET` requests to `/`, `/about`, `/work`, `/blog`, `/contact`, `/robots.txt` and `/sitemap.xml` return 200.
+- A request to a missing route returns 404.
+- The first contact submission returns 200 and reports `dryRun`. The script stops if it does not, so the target deployment must run with `CONTACT_DRY_RUN=1`.
+- Submissions 2 to 6 each send a different `x-forwarded-for` value. Submissions 2 to 5 must return 200 and submission 6 must return 429, which confirms that a spoofed header does not reset the limit of 5 submissions per hour.
+
+The optional `BYPASS` variable is sent as the `x-vercel-protection-bypass` header for protected deployments.
+
+`scripts/reset-preview-limiter.sh` clears the Preview rate-limit keys before the smoke test. It needs `UPSTASH_PREVIEW_REST_URL` and `UPSTASH_PREVIEW_REST_TOKEN`. It deletes only keys matching `preview-portfolio-contact*`, refuses any pattern that does not start with `preview-`, never runs `FLUSHDB`, and stops if more than 1,000 keys match.
+
+The `smoke` job needs three repository secrets: `UPSTASH_PREVIEW_REST_URL`, `UPSTASH_PREVIEW_REST_TOKEN` and `VERCEL_AUTOMATION_BYPASS_SECRET`.
+
+Running `smoke-preview.sh` twice within an hour against the same deployment fails at the first submission, because the limit is still in force. Run `reset-preview-limiter.sh` first when repeating it by hand.
+
+The smoke test covers Preview deployments only. A release-specific QA checklist is tracked as RW-008 in **08-Future-Roadmap.md**.
 
 ---
 
@@ -645,6 +710,7 @@ Production verification is performed before repository updates are finalized.
 Observable build verification includes:
 
 - Executing project linting.
+- Executing the automated tests.
 - Executing the production build.
 - Resolving reported issues.
 - Confirming successful application compilation.
@@ -659,6 +725,8 @@ The current quality assurance process exhibits the following characteristics.
 
 - Repository-based validation.
 - Static analysis before commit.
+- Automated unit tests before commit.
+- Automated smoke testing of Preview deployments.
 - Production build verification.
 - Content publishing verification.
 - Documentation governance reviews.
@@ -929,6 +997,7 @@ The Developer Guide documents operational development procedures without reprodu
 
 | Version | Date | Changes |
 |---------|------|---------|
+| 1.1.0 | 2026-12-10 | Documented the Vitest suite (`npm test`), the Preview smoke test workflow, and the `smoke-preview.sh` and `reset-preview-limiter.sh` scripts. Added automated tests to the validation and build verification steps. Completes RW-011. |
 | 1.0.0 | 2026-07-24 | Initial implementation of the Developer Guide documenting the development environment, repository structure, development workflow, content publishing workflow, quality assurance, build and deployment procedures, maintenance responsibilities, and handbook relationships. |
 
 ---
