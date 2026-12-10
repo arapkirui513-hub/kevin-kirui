@@ -3,8 +3,8 @@
 > Records tagged software releases within the portfolio repository.
 
 **Handbook Version:** 1.0.0
-**Document Version:** 1.1.1
-**Project Version:** 1.7.0
+**Document Version:** 1.2.0
+**Project Version:** 1.7.1
 **Status:** Reviewed
 **Last Updated:** 2026-12-10
 
@@ -143,7 +143,7 @@ The Release History records tagged repository states without reproducing the und
 
 ## Current Lifecycle State
 
-At the time of writing, the repository contains four tagged software releases.
+At the time of writing, the repository contains five tagged software releases.
 
 | Version | Repository State |
 |---------|------------------|
@@ -151,8 +151,11 @@ At the time of writing, the repository contains four tagged software releases.
 | v1.5.0 | Tagged release |
 | v1.6.0 | Tagged release |
 | v1.7.0 | Tagged release (tag created on the merge commit of the handbook PR that records it) |
+| v1.7.1 | Tagged release (tag created on the merge commit of the release PR that records it) |
 
 v1.7.0 records the 131 commits and 25 merged pull requests made between v1.6.0 (2026-07-24) and 2026-12-09, which had not previously been recorded as a tagged release.
+
+v1.7.1 records the 16 commits and 8 merged pull requests made after v1.7.0, on 2026-12-10.
 
 ---
 
@@ -203,11 +206,12 @@ The Release Index does not reproduce commit history or implementation details. T
 | v1.4.0 | `04d9b10` | Tagged Release | Structured data and SEO enhancements |
 | v1.5.0 | `ea9a3de` | Tagged Release | Reading experience and case study enhancements |
 | v1.6.0 | `980fd23` | Tagged Release | Completed Portfolio Engineering Handbook, with document status blocks across chapters |
-| v1.7.0 | Merge commit of the v1.7.0 handbook PR | Tagged Release | Redesign, contact form with rate limiting, blog and TIL, further case studies, CV downloads, experience page and Open Graph images |
+| v1.7.0 | `125df13` | Tagged Release | Redesign, contact form with rate limiting, blog and TIL, further case studies, CV downloads, experience page and Open Graph images |
+| v1.7.1 | Merge commit of the v1.7.1 release PR | Tagged Release | Open Graph images and titles on static pages; handbook reviewed against v1.7.0 |
 
-The current repository contains four tagged software releases.
+The current repository contains five tagged software releases.
 
-Each release is represented by a release commit associated with a Git tag. The v1.7.0 release commit is the merge commit of the pull request that adds this entry, because a commit cannot contain its own hash.
+Each release is represented by a release commit associated with a Git tag. The v1.7.1 release commit is the merge commit of the pull request that adds this entry, because a commit cannot contain its own hash. The v1.7.0 release commit, `125df13`, was recorded the same way.
 
 ## v1.7.0 Release Scope
 
@@ -224,6 +228,18 @@ v1.7.0 covers 131 commits and 25 merged pull requests (#1 to #25; #3 was merged 
 | Maintenance | npm audit fixes | PR #8 |
 
 Verification on 2026-12-10: `npm test` passed 86 of 86 tests; `npm run build` succeeded with every page Static or SSG and `/api/contact` the only Dynamic route.
+
+## v1.7.1 Release Scope
+
+v1.7.1 covers 16 commits and 8 merged pull requests (#27 to #34, all merged through merge commits) made after v1.7.0 on 2026-12-10. One pull request changes the application; the other seven change the handbook.
+
+| Area | Changes | Evidence |
+|------|---------|----------|
+| SEO | `/about`, `/experience`, `/contact` and `/work` publish an Open Graph image. Those pages and `/blog` publish their own Twitter title, and `/blog` its own `og:url`. All six static pages build this metadata with `socialMetadata()` in `lib/page-metadata.ts`. | PR #33 |
+| Tests | `tests/page-metadata.test.ts` checks the image, URL and Twitter title on each page. The suite has 8 files and 99 tests. | PR #33 |
+| Handbook | ADR status recorded as Accepted with Evidence sections; ADR template sections completed for ADR-001 to ADR-005; Engineering Journal entries 29 to 51; tests, Preview smoke test and release checklist documented in the Developer Guide; subsystem chapters reviewed against v1.7.0. Completes roadmap items RW-008 to RW-012. | PR #27 to PR #32, PR #34 |
+
+Verification on 2026-12-10, following the Release Checklist in 09-Developer-Guide.md: `npm test` passed 99 of 99 tests; `npm run lint`, `npx tsc --noEmit` and `npm audit --omit=dev` (0 vulnerabilities) passed; `npm run build` succeeded with every page Static or SSG and `/api/contact` the only Dynamic route.
 
 ---
 
@@ -398,6 +414,7 @@ The Release History records tagged software releases without reproducing reposit
 
 | Version | Date | Changes |
 |---------|------|---------|
+| 1.2.0 | 2026-12-10 | Added the v1.7.1 release with its scope and verification. Recorded `125df13` as the v1.7.0 release commit now that the tag exists. Updated the release count. |
 | 1.1.1 | 2026-12-10 | Linked the Release Checklist in 09-Developer-Guide.md from Governance Overview. |
 | 1.1.0 | 2026-12-10 | Added the missing v1.6.0 entry and the v1.7.0 release with its scope and verification; updated the release count. |
 | 1.0.0 | 2026-07-24 | Initial implementation of the Release History documenting the tagged release repository, release lifecycle, release index, release governance, and handbook relationships. |
