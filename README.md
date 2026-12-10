@@ -37,7 +37,7 @@ Models how clinical signals move through ICU workflows using synthetic data, fro
 **Links**
 
 Case Study:
-https://kevin-kirui.vercel.app/work/clinical-workflow-signal-audit
+https://kevinkirui.engineer/work/clinical-workflow-signal-audit
 
 Earlier prototype (Lovable), with illustrative values:
 https://icu-signal-to-action.lovable.app
@@ -58,7 +58,7 @@ A county-level planning tool built on 10,483 health facility records from Kenya'
 **Links**
 
 Case Study:
-https://kevin-kirui.vercel.app/work/kenya-health-dashboard
+https://kevinkirui.engineer/work/kenya-health-dashboard
 
 Live Dashboard:
 https://kenya-health-dashboard.vercel.app/
@@ -81,7 +81,7 @@ A bounded LLM workflow that classifies biomedical equipment maintenance reports 
 
 **Case Study**
 
-https://kevin-kirui.vercel.app/work/maintenance-triage
+https://kevinkirui.engineer/work/maintenance-triage
 
 ---
 
@@ -98,7 +98,7 @@ Recommends images for healthcare equipment content using vision metadata, embedd
 
 **Case Study**
 
-https://kevin-kirui.vercel.app/work/ai-image-content-matching
+https://kevinkirui.engineer/work/ai-image-content-matching
 
 ---
 
@@ -108,20 +108,20 @@ https://kevin-kirui.vercel.app/work/ai-image-content-matching
 
 Turns 200 synthetic maintenance records into an A4 PDF report, then runs the pipeline as Inngest background jobs with 202 Accepted, retries, idempotency and a concurrency limit of 2.
 
-https://kevin-kirui.vercel.app/work/maintenance-reporting-pipeline
+https://kevinkirui.engineer/work/maintenance-reporting-pipeline
 
 ### Remote HealthAI Role Matcher
 
 Collects remote healthcare AI roles from six job sources, classifies and scores them with deterministic rules, and delivers prioritised outputs to Google Sheets and Telegram.
 
-https://kevin-kirui.vercel.app/work/remote-healthai-role-matcher
+https://kevinkirui.engineer/work/remote-healthai-role-matcher
 
 ---
 
 ## Writing
 
-- Technical blog: https://kevin-kirui.vercel.app/blog
-- Today I Learned notes: https://kevin-kirui.vercel.app/til
+- Technical blog: https://kevinkirui.engineer/blog
+- Today I Learned notes: https://kevinkirui.engineer/til
 
 ---
 
@@ -233,7 +233,7 @@ Each project is supported by technical documentation that records architectural 
 
 **Portfolio**
 
-https://kevin-kirui.vercel.app
+https://kevinkirui.engineer
 
 **LinkedIn**
 
