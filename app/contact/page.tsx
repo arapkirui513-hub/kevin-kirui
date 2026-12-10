@@ -1,6 +1,7 @@
 ﻿import type { Metadata } from "next";
 
 import { site } from "@/data/site";
+import { socialMetadata } from "@/lib/page-metadata";
 import { CvDownloads } from "@/components/cv/CvDownloads";
 
 import { Container } from "@/components/ui/Container";
@@ -9,16 +10,20 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 import { TextLink } from "@/components/ui/TextLink";
 import { ContactForm } from "@/components/ContactForm";
 
+const description =
+  "Contact Kevin Kirui about healthcare workflows, AI systems, product thinking, and healthcare technology projects.";
+
 export const metadata: Metadata = {
   title: "Contact",
-  description:
-    "Contact Kevin Kirui about healthcare workflows, AI systems, product thinking, and healthcare technology projects.",
+  description,
   alternates: {
     canonical: `${site.url}/contact`,
   },
-  openGraph: {
-    url: `${site.url}/contact`,
-  },
+  ...socialMetadata({
+    title: `Contact | ${site.name}`,
+    description,
+    path: "/contact",
+  }),
 };
 
 export default function ContactPage() {

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 
 import { site } from "@/data/site";
+import { socialMetadata } from "@/lib/page-metadata";
 import { experience } from "@/data/experience";
 
 import { Container } from "@/components/ui/Container";
@@ -8,16 +9,20 @@ import Section from "@/components/ui/Section";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { TextLink } from "@/components/ui/TextLink";
 
+const description =
+  "Kevin Kirui's experience: a backend AI engineering internship at FlyRank AI and supervised biomedical engineering placements at three Kenyan referral hospitals.";
+
 export const metadata: Metadata = {
   title: "Experience",
-  description:
-    "Kevin Kirui's experience: a backend AI engineering internship at FlyRank AI and supervised biomedical engineering placements at three Kenyan referral hospitals.",
+  description,
   alternates: {
     canonical: `${site.url}/experience`,
   },
-  openGraph: {
-    url: `${site.url}/experience`,
-  },
+  ...socialMetadata({
+    title: `Experience | ${site.name}`,
+    description,
+    path: "/experience",
+  }),
 };
 
 export default function ExperiencePage() {

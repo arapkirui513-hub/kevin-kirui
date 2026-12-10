@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 
 import { site } from "@/data/site";
+import { socialMetadata } from "@/lib/page-metadata";
 
 import { Container } from "@/components/ui/Container";
 import Section from "@/components/ui/Section";
@@ -11,16 +12,20 @@ import { Button } from "@/components/ui/Button";
 import { CvDownloads } from "@/components/cv/CvDownloads";
 import { Certificates } from "@/components/certificates/Certificates";
 
+const description =
+  "About Kevin Kirui, a Healthcare AI Product Systems Specialist working across clinical workflows, healthcare operations, and AI systems.";
+
 export const metadata: Metadata = {
   title: "About",
-  description:
-    "About Kevin Kirui, a Healthcare AI Product Systems Specialist working across clinical workflows, healthcare operations, and AI systems.",
+  description,
   alternates: {
     canonical: `${site.url}/about`,
   },
-  openGraph: {
-    url: `${site.url}/about`,
-  },
+  ...socialMetadata({
+    title: `About | ${site.name}`,
+    description,
+    path: "/about",
+  }),
 };
 
 export default function AboutPage() {

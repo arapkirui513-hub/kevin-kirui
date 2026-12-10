@@ -9,23 +9,21 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 
 import { getPublishedCaseStudies } from "@/lib/case-studies";
 import { site } from "@/data/site";
+import { socialMetadata } from "@/lib/page-metadata";
+
+const title = "Work | Kevin Kirui – Healthcare AI Systems";
+const description =
+  "Selected healthcare AI, clinical workflow, and data systems projects by Kevin Kirui.";
 
 export const metadata: Metadata = {
   title: {
-    absolute: "Work | Kevin Kirui – Healthcare AI Systems",
+    absolute: title,
   },
-  description:
-    "Selected healthcare AI, clinical workflow, and data systems projects by Kevin Kirui.",
+  description,
   alternates: {
     canonical: `${site.url}/work`,
   },
-  openGraph: {
-    title: "Work | Kevin Kirui – Healthcare AI Systems",
-    description:
-      "Selected healthcare AI, clinical workflow, and data systems projects by Kevin Kirui.",
-    url: `${site.url}/work`,
-    type: "website",
-  },
+  ...socialMetadata({ title, description, path: "/work" }),
 };
 
 export default function WorkPage() {

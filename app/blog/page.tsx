@@ -1,19 +1,29 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 
 import { Container } from "@/components/ui/Container";
 import Section from "@/components/ui/Section";
+import { site } from "@/data/site";
 import { getPublishedBlogArticles } from "@/lib/blog";
 import { generatedOgImagePath } from "@/lib/og-card";
+import { socialMetadata } from "@/lib/page-metadata";
 import { hasPublishedTils } from "@/lib/til";
 
-export const metadata = {
+const description =
+  "Technical articles on backend engineering, AI systems, reliability, and healthcare technology.";
+
+export const metadata: Metadata = {
   title: "Technical Blog",
-  description:
-    "Technical articles on backend engineering, AI systems, reliability, and healthcare technology.",
+  description,
   alternates: {
     canonical: "/blog",
   },
+  ...socialMetadata({
+    title: `Technical Blog | ${site.name}`,
+    description,
+    path: "/blog",
+  }),
 };
 
 type Article = ReturnType<typeof getPublishedBlogArticles>[number];

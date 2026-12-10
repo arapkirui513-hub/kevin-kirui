@@ -4,6 +4,7 @@ import Link from "next/link";
 import { Container } from "@/components/ui/Container";
 import Section from "@/components/ui/Section";
 import { site } from "@/data/site";
+import { socialMetadata } from "@/lib/page-metadata";
 import { getVisibleTils } from "@/lib/til";
 
 const title = "Today I Learned";
@@ -16,26 +17,11 @@ export const metadata: Metadata = {
   alternates: {
     canonical: "/til",
   },
-  openGraph: {
-    title,
+  ...socialMetadata({
+    title: `${title} | ${site.name}`,
     description,
-    url: "/til",
-    type: "website",
-    images: [
-      {
-        url: site.seo.defaultImage,
-        width: 1200,
-        height: 630,
-        alt: `${title} | ${site.name}`,
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title,
-    description,
-    images: [site.seo.defaultImage],
-  },
+    path: "/til",
+  }),
 };
 
 export default function TilIndexPage() {
