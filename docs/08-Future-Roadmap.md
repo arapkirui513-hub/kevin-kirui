@@ -3,8 +3,8 @@
 > Records identified engineering work that has not yet been completed within the portfolio repository or the Portfolio Engineering Handbook.
 
 **Handbook Version:** 1.0.0
-**Document Version:** 1.2.3
-**Project Version:** 1.7.4
+**Document Version:** 1.2.4
+**Project Version:** 1.7.6
 **Status:** Reviewed
 **Last Updated:** 2026-12-10
 
@@ -372,6 +372,7 @@ The Future Roadmap records identified engineering work without reproducing imple
 
 | Version | Date | Changes |
 |---------|------|---------|
+| 1.2.4 | 2026-12-10 | Reviewed against the v1.7.5 and v1.7.6 releases. No new items; the roadmap has no active items. |
 | 1.2.3 | 2026-12-10 | Reviewed against the v1.7.4 release. No new items; the roadmap has no active items. |
 | 1.2.2 | 2026-12-10 | Reviewed against the v1.7.3 release. No new items; the roadmap has no active items. |
 | 1.2.1 | 2026-12-10 | Removed RW-013 (HealthTech CV PDF and Word files rebuilt with the new domain). The roadmap has no active items. |

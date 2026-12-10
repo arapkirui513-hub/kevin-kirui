@@ -3,8 +3,8 @@
 > Records the chronological history of engineering activities performed during the development of the portfolio application.
 
 **Handbook Version:** 1.0.0
-**Document Version:** 1.6.0
-**Project Version:** 1.7.4
+**Document Version:** 1.7.0
+**Project Version:** 1.7.6
 **Status:** Reviewed
 **Last Updated:** 2026-12-10
 
@@ -91,7 +91,7 @@ These subjects remain documented within the Architecture, Architecture Decision 
 
 ## Current Journal State
 
-At the time of writing, the Engineering Journal records the observable engineering evolution of the portfolio application from repository initialization through subsystem implementation, governance documentation, handbook development, the move to the kevinkirui.engineer domain, and the v1.6.0, v1.7.0, v1.7.1, v1.7.2, v1.7.3 and v1.7.4 releases.
+At the time of writing, the Engineering Journal records the observable engineering evolution of the portfolio application from repository initialization through subsystem implementation, governance documentation, handbook development, the move to the kevinkirui.engineer domain, and the v1.6.0, v1.7.0, v1.7.1, v1.7.2, v1.7.3, v1.7.4, v1.7.5 and v1.7.6 releases.
 
 Only completed engineering work supported by repository evidence is recorded within the journal.
 
@@ -380,6 +380,11 @@ The Engineering Timeline records repository evolution without reproducing implem
 | 65 | Recorded the v1.7.3 release in the Engineering Journal and reviewed the Future Roadmap against it (PR #43). | `2185452` | Documentation Development |
 | 66 | Published six TIL notes on medical engineering, healthcare AI and backend work (PR #44). | `c3d37d8` | Feature Development |
 | 67 | Tagged software release **v1.7.4** (PR #45). | `bbdf556` | Release |
+| 68 | Recorded the v1.7.4 release in the Engineering Journal and reviewed the Future Roadmap against it (PR #46). | `5f5be61` | Documentation Development |
+| 69 | Rewrote the homepage hero and one About page paragraph in plain language for readers without a technical background (PR #47). | `3a7de11` | Maintenance |
+| 70 | Tagged software release **v1.7.5** (PR #48). | `93fd93c` | Release |
+| 71 | Rewrote the About page in plain language and moved the biomedical engineering training paragraph to second place (PR #49). | `666a7f2` | Maintenance |
+| 72 | Tagged software release **v1.7.6** (PR #50). | `2a483c3` | Release |
 
 Entries 29 to 51 were added on 2026-12-10. Entry 29 records the v1.6.0 tag of 2026-07-24, which precedes entry 28 (`74570dc`, 2026-08-11). It follows entry 28 because entry numbers are not reassigned once recorded. Entries 30 onward are in chronological order.
 
@@ -527,6 +532,7 @@ The Engineering Journal records completed engineering history without reproducin
 
 | Version | Date | Changes |
 |---------|------|---------|
+| 1.7.0 | 2026-12-10 | Added entries 68 to 72, covering PRs #46, #47 and #49 and the v1.7.5 and v1.7.6 releases. Updated the current journal state. |
 | 1.6.0 | 2026-12-10 | Added entries 65 to 67, covering PRs #43 and #44 and the v1.7.4 release. Updated the current journal state. |
 | 1.5.0 | 2026-12-10 | Added entries 62 to 64, covering PRs #40 and #41 and the v1.7.3 release. Updated the current journal state. |
 | 1.4.0 | 2026-12-10 | Added entries 60 and 61, covering PR #38 and the v1.7.2 release. Updated the current journal state. |
