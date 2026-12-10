@@ -46,18 +46,22 @@ export default function AboutPage() {
             as="h1"
             eyebrow="About"
             title="Healthcare AI Product Systems Specialist"
-            description="I translate breakdowns in clinical workflows into specs engineering teams can build from."
+            description="I find where hospital work slows down, such as a fault report missing details or a warning that waits too long, and turn it into software a team can build."
             divider="heartbeat"
           />
         </div>
 
         <div className="mt-12 max-w-3xl space-y-6 body">
           <p>
-            That means mapping how information actually moves through a clinical or operational process, finding where it stalls or gets lost, and turning that into a model a backend team can implement directly.
+            I look at how information moves between people in a hospital: who reports a problem, who receives it and what they need to act. Then I write that down clearly enough for software engineers to build from it.
           </p>
 
           <p>
-            The Clinical Workflow Signal Audit is the clearest example. It measures how long an ICU warning takes to reach someone who can act on it, sorts warnings by how quickly they need a response, and shows where they get stuck. It runs on simulated data, not a real hospital. The Kenya Health Facilities Dashboard does the same at county level. It brings together public records for 10,483 health facilities across all 47 counties, so gaps between counties show up, such as the difference in facility density between Mandera and Nyeri. Other software can look up the same data through its public API.
+            My foundation is biomedical engineering. I trained at Kenya Medical Training College (KMTC), with supervised placements at Tenwek Hospital, Kenyatta National Hospital and Kisii Teaching and Referral Hospital, where I carried out preventive maintenance, fault-finding and maintenance record checks on equipment from patient monitors and ventilators to mobile X-ray units. That work taught me to look for the exact step where a process breaks down.
+          </p>
+
+          <p>
+            My clearest example is the Clinical Workflow Signal Audit. It measures how long an ICU warning takes to reach someone who can act on it, sorts warnings by how quickly they need a response, and shows where they get stuck. It runs on simulated data, not a real hospital. The Kenya Health Facilities Dashboard does the same at county level. It brings together public records for 10,483 health facilities across all 47 counties, so gaps between counties show up, such as the difference in facility density between Mandera and Nyeri. Other software can look up the same data through its public API.
           </p>
 
           <p>
@@ -65,18 +69,14 @@ export default function AboutPage() {
             <Link href="/work/maintenance-triage" className="underline underline-offset-4">
               Maintenance Triage
             </Link>{" "}
-            is a prototype that adds structure at the reporting stage; it has not been used in a hospital. I wrote about this workflow in{" "}
+            is a prototype that turns a free-text fault report into the details a technician needs before starting. It has not been used in a hospital. I wrote about this workflow in{" "}
             <Link href="/blog/keeping-hospital-equipment-in-service" className="underline underline-offset-4">
               When a Medical Device Breaks, Where Does the Workflow Break?
             </Link>
           </p>
 
           <p>
-            My foundation is biomedical engineering. I trained at Kenya Medical Training College (KMTC), with supervised placements at Tenwek Hospital, Kenyatta National Hospital and Kisii Teaching and Referral Hospital, where I carried out preventive maintenance, fault-finding and maintenance record checks on equipment from patient monitors and ventilators to mobile X-ray units. That work is where I learned to read clinical workflows the way an engineer reads a system: as a set of states, transitions, and failure points, not as a general process to describe in the abstract.
-          </p>
-
-          <p>
-            I want to work with founders and Heads of Product at early-stage health-tech companies who need someone who can sit between clinical reality and software architecture, and hand back something the engineering team can actually build.
+            I want to work with health-tech startups, and with hospitals in Kenya that want their equipment and information to flow better. I can work between the clinical team and the engineers, and hand the engineers something they can build.
           </p>
 
           <p>
