@@ -3,8 +3,8 @@
 > Records the chronological history of engineering activities performed during the development of the portfolio application.
 
 **Handbook Version:** 1.0.0
-**Document Version:** 1.1.0
-**Project Version:** 1.7.0
+**Document Version:** 1.2.0
+**Project Version:** 1.7.1
 **Status:** Reviewed
 **Last Updated:** 2026-12-10
 
@@ -91,7 +91,7 @@ These subjects remain documented within the Architecture, Architecture Decision 
 
 ## Current Journal State
 
-At the time of writing, the Engineering Journal records the observable engineering evolution of the portfolio application from repository initialization through subsystem implementation, governance documentation, handbook development, and the v1.6.0 and v1.7.0 releases.
+At the time of writing, the Engineering Journal records the observable engineering evolution of the portfolio application from repository initialization through subsystem implementation, governance documentation, handbook development, and the v1.6.0, v1.7.0 and v1.7.1 releases.
 
 Only completed engineering work supported by repository evidence is recorded within the journal.
 
@@ -364,6 +364,12 @@ The Engineering Timeline records repository evolution without reproducing implem
 | 49 | Changed ADR status labels to Accepted and added Evidence sections, to match the handbook standard (PR #27). | `1d0d811` | Governance Development |
 | 50 | Reviewed the Future Roadmap against v1.7.0 (PR #28). | `0e66d49` | Documentation Development |
 | 51 | Documented the test suite and the Preview smoke test in the Developer Guide, completing RW-011 (PR #29). | `394d030` | Documentation Development |
+| 52 | Brought the Engineering Journal up to date with entries 29 to 51, completing RW-012 (PR #30). | `112ccab` | Documentation Development |
+| 53 | Completed the ADR template sections for ADR-001 to ADR-005, completing RW-009 (PR #31). | `348cd93` | Governance Development |
+| 54 | Reviewed the Architecture, Case Study System, SEO System and Reading Experience chapters against v1.7.0, completing RW-010 (PR #32). | `d88b8bb` | Documentation Development |
+| 55 | Published Open Graph images and per-page Twitter titles on the static pages through `socialMetadata()` (PR #33). | `8902d3c` | Maintenance |
+| 56 | Added the Release Checklist to the Developer Guide, completing RW-008 (PR #34). | `ecd1c03` | Documentation Development |
+| 57 | Tagged software release **v1.7.1** (PR #35). | `25697af` | Release |
 
 Entries 29 to 51 were added on 2026-12-10. Entry 29 records the v1.6.0 tag of 2026-07-24, which precedes entry 28 (`74570dc`, 2026-08-11). It follows entry 28 because entry numbers are not reassigned once recorded. Entries 30 onward are in chronological order.
 
@@ -511,6 +517,7 @@ The Engineering Journal records completed engineering history without reproducin
 
 | Version | Date | Changes |
 |---------|------|---------|
+| 1.2.0 | 2026-12-10 | Added entries 52 to 57, covering PRs #30 to #34 and the v1.7.1 release. Updated the current journal state. |
 | 1.1.0 | 2026-12-10 | Added entries 29 to 51, covering the v1.6.0 and v1.7.0 releases, ADR-004 and ADR-005, and the handbook work after v1.7.0. Added a note on entry order and evidence. Updated the current journal state. Completes RW-012. |
 | 1.0.2 | 2026-12-10 | Entry 28 evidence changed from "Current working tree" to `74570dc`, the commit that recorded the v1.6.1 maintenance work. |
 | 1.0.1 | 2026-07-29 | Added v1.6.1 maintenance verification evidence, including the exact validation commands, scopes, and observed results used during CSS token consistency and roadmap status reconciliation. |
