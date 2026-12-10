@@ -1,7 +1,7 @@
 # Architecture
 
 **Handbook Version:** 1.0.0  
-**Document Version:** 1.2  
+**Document Version:** 1.3  
 **Project Version:** 1.7.0  
 **Status:** Reviewed  
 **Last Updated:** 2026-12-10
@@ -89,6 +89,7 @@ The current implementation exhibits the following observable architectural chara
 
 | Version | Date | Changes |
 |----------|------------|------------------------------------------------|
+| 1.3 | 2026-12-10 | Added `lib/page-metadata.ts` to the supporting libraries. |
 | 1.2 | 2026-12-10 | Reviewed against v1.7.0 (RW-010). Added the blog, TIL, Experience page and `/api/contact` route; Zod frontmatter validation; generated Open Graph images; the `certificates/` and `cv/` component domains; new library modules; and references to ADR-004 and ADR-005. Corrected the Next.js version (16.4.6), the fonts (DM Serif Display is no longer loaded), the MDX component list, and the statement that every case study reuses one image for featured and Open Graph use. Added `tests/` and `scripts/` to the repository structure. |
 | 1.1 | 2026-12-10 | ADR status labels changed from Implemented to Accepted to match the ADR Status values in 00-Handbook-Standards.md. No decision content changed. |
 | 1.0 | 2026-07-24 | Initial architecture document created. |
@@ -231,6 +232,7 @@ Observable responsibilities include:
 - Open Graph card generation (`lib/og-card.tsx`).
 - Contact form rate limiting (`lib/contact-rate-limit.ts`).
 - Checking MDX component attributes at build time (`lib/mdx-literal-props.ts`).
+- Open Graph and Twitter metadata for pages without their own image (`lib/page-metadata.ts`).
 - Supporting utility functions.
 
 The current implementation includes a temporary compatibility function (`getCaseStudyBySlug`) retained to support existing consumers during an incremental migration.

@@ -3,7 +3,7 @@
 > Documents the operational procedures required to maintain, extend, and publish the portfolio application.
 
 **Handbook Version:** 1.0.0
-**Document Version:** 1.1.0
+**Document Version:** 1.1.1
 **Project Version:** 1.7.0
 **Status:** Reviewed
 **Last Updated:** 2026-12-10
@@ -624,7 +624,7 @@ npm test
 
 The script runs `vitest run`. The configuration in `vitest.config.ts` collects `tests/**/*.test.ts`, runs in the Node environment, and maps the `@` import alias to the repository root, as the application does.
 
-At version 1.7.0 the suite has 7 test files and 86 tests.
+The suite has 8 test files and 99 tests.
 
 | Test File | Coverage |
 |-----------|----------|
@@ -634,6 +634,7 @@ At version 1.7.0 the suite has 7 test files and 86 tests.
 | `content.test.ts` | The content loaders. |
 | `mdx-components.test.ts` | The `Callout`, `Figure` and `FlowDiagram` MDX components. |
 | `og-images.test.ts` | Open Graph image generation. |
+| `page-metadata.test.ts` | Open Graph and Twitter metadata on pages without their own image. |
 | `til.test.ts` | TIL frontmatter validation and draft handling. |
 
 Test fixtures live in `tests/fixtures/`. New tests follow the same `*.test.ts` naming so the configuration picks them up.
@@ -997,6 +998,7 @@ The Developer Guide documents operational development procedures without reprodu
 
 | Version | Date | Changes |
 |---------|------|---------|
+| 1.1.1 | 2026-12-10 | Added `page-metadata.test.ts` to the test file table and updated the suite size to 8 files and 99 tests. |
 | 1.1.0 | 2026-12-10 | Documented the Vitest suite (`npm test`), the Preview smoke test workflow, and the `smoke-preview.sh` and `reset-preview-limiter.sh` scripts. Added automated tests to the validation and build verification steps. Completes RW-011. |
 | 1.0.0 | 2026-07-24 | Initial implementation of the Developer Guide documenting the development environment, repository structure, development workflow, content publishing workflow, quality assurance, build and deployment procedures, maintenance responsibilities, and handbook relationships. |
 
