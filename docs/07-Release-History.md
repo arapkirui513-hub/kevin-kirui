@@ -3,10 +3,10 @@
 > Records tagged software releases within the portfolio repository.
 
 **Handbook Version:** 1.0.0
-**Document Version:** 1.0.0
-**Project Version:** 1.6.0
+**Document Version:** 1.1.0
+**Project Version:** 1.7.0
 **Status:** Reviewed
-**Last Updated:** 2026-07-24
+**Last Updated:** 2026-12-10
 
 ---
 
@@ -143,16 +143,16 @@ The Release History records tagged repository states without reproducing the und
 
 ## Current Lifecycle State
 
-At the time of writing, the repository contains two tagged software releases.
+At the time of writing, the repository contains four tagged software releases.
 
 | Version | Repository State |
 |---------|------------------|
 | v1.4.0 | Tagged release |
 | v1.5.0 | Tagged release |
+| v1.6.0 | Tagged release |
+| v1.7.0 | Tagged release (tag created on the merge commit of the handbook PR that records it) |
 
-Subsequent repository development has occurred after the latest tagged release.
-
-These commits are part of the observable repository history but are not currently recorded as tagged software releases.
+v1.7.0 records the 131 commits and 25 merged pull requests made between v1.6.0 (2026-07-24) and 2026-12-09, which had not previously been recorded as a tagged release.
 
 ---
 
@@ -202,10 +202,28 @@ The Release Index does not reproduce commit history or implementation details. T
 |---------|----------------|------------------|-----------------|
 | v1.4.0 | `04d9b10` | Tagged Release | Structured data and SEO enhancements |
 | v1.5.0 | `ea9a3de` | Tagged Release | Reading experience and case study enhancements |
+| v1.6.0 | `980fd23` | Tagged Release | Completed Portfolio Engineering Handbook, with document status blocks across chapters |
+| v1.7.0 | Merge commit of the v1.7.0 handbook PR | Tagged Release | Redesign, contact form with rate limiting, blog and TIL, further case studies, CV downloads, experience page and Open Graph images |
 
-The current repository contains two tagged software releases.
+The current repository contains four tagged software releases.
 
-Both releases are represented by dedicated release commits associated with Git tags.
+Each release is represented by a release commit associated with a Git tag. The v1.7.0 release commit is the merge commit of the pull request that adds this entry, because a commit cannot contain its own hash.
+
+## v1.7.0 Release Scope
+
+v1.7.0 covers 131 commits and 25 merged pull requests (#1 to #25; #3 was merged by rebase, the rest through merge commits) from 2026-07-24 to 2026-12-09.
+
+| Area | Changes | Evidence |
+|------|---------|----------|
+| Design | Pastel redesign: design tokens, pill navigation, centred hero, headshot; restyled case study, /work and /contact pages | PR #2, PR #3, PR #17, PR #18 |
+| Contact | Working contact form through Resend; IP rate limiting with Upstash; Preview dry-run and smoke tests | `d52feb7`, `940865f`, PR #6; ADR-004 |
+| Content | Technical blog; TIL section with flow diagrams and figures | `c9dbe87`, PR #9 to PR #13; ADR-005 |
+| Case studies | Further case studies, case summaries and live badges; Clinical Workflow Signal Audit rebuild; Kenya dashboard speed fix | PR #5, PR #15, PR #19, PR #25 |
+| Pages | About certificates, CV downloads in four formats, Experience page | PR #4, PR #7, PR #22, PR #23 |
+| SEO | Generated Open Graph images for case study and blog pages | PR #15 |
+| Maintenance | npm audit fixes | PR #8 |
+
+Verification on 2026-12-10: `npm test` passed 86 of 86 tests; `npm run build` succeeded with every page Static or SSG and `/api/contact` the only Dynamic route.
 
 ---
 
@@ -378,6 +396,7 @@ The Release History records tagged software releases without reproducing reposit
 
 | Version | Date | Changes |
 |---------|------|---------|
+| 1.1.0 | 2026-12-10 | Added the missing v1.6.0 entry and the v1.7.0 release with its scope and verification; updated the release count. |
 | 1.0.0 | 2026-07-24 | Initial implementation of the Release History documenting the tagged release repository, release lifecycle, release index, release governance, and handbook relationships. |
 
 ---

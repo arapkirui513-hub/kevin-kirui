@@ -5,10 +5,10 @@
 > Index of all Architecture Decision Records.
 
 **Handbook Version:** 1.0.0
-**Document Version:** 1.0.0
-**Project Version:** 1.6.0
+**Document Version:** 1.1.0
+**Project Version:** 1.7.0
 **Status:** Reviewed
-**Last Updated:** 2026-07-24
+**Last Updated:** 2026-12-10
 
 ---
 
@@ -144,7 +144,7 @@ At the time of writing, every Architecture Decision Record within the repository
 Implemented
 ```
 
-The current repository contains three Architecture Decision Records, all of which have been implemented and are verifiable within the repository.
+The current repository contains five Architecture Decision Records, all of which have been implemented and are verifiable within the repository.
 
 This is an observable characteristic of the current ADR repository.
 
@@ -215,6 +215,8 @@ The current repository contains the following Architecture Decision Records.
 | ADR-001 | Content Pipeline | Implemented |
 | ADR-002 | Routing Strategy | Implemented |
 | ADR-003 | Rendering Strategy | Implemented |
+| ADR-004 | Contact Form Server Route | Implemented |
+| ADR-005 | Additional Content Collections and Pages | Implemented |
 
 The Decision Log records these lifecycle states without duplicating the architectural content maintained within the individual ADRs.
 
@@ -256,6 +258,8 @@ The ADR Index does not summarize or reproduce architectural decisions. Individua
 | ADR-001 | Content Pipeline | Implemented | 2026-07-24 | 02-Architecture.md |
 | ADR-002 | Routing Strategy | Implemented | 2026-07-24 | 02-Architecture.md |
 | ADR-003 | Rendering Strategy | Implemented | 2026-07-24 | 02-Architecture.md |
+| ADR-004 | Contact Form Server Route | Implemented | 2026-12-10 | None yet |
+| ADR-005 | Additional Content Collections and Pages | Implemented | 2026-12-10 | None yet |
 
 All Architecture Decision Records currently follow the approved ADR template and are recorded in the Implemented lifecycle state.
 
@@ -318,23 +322,27 @@ The current Architecture Decision Record repository records the following relati
 
 | ADR | Related ADRs |
 |-----|--------------|
-| ADR-001 | ADR-002, ADR-003 |
-| ADR-002 | ADR-001, ADR-003 |
-| ADR-003 | ADR-001, ADR-002 |
+| ADR-001 | ADR-002, ADR-003, ADR-005 |
+| ADR-002 | ADR-001, ADR-003, ADR-005 |
+| ADR-003 | ADR-001, ADR-002, ADR-004, ADR-005 |
+| ADR-004 | ADR-003 |
+| ADR-005 | ADR-001, ADR-002, ADR-003 |
 
-These relationships reflect the architectural dependencies recorded within each ADR. The content pipeline (ADR-001) is consumed by the routing strategy (ADR-002) and rendering strategy (ADR-003). The routing strategy (ADR-002) and rendering strategy (ADR-003) are interdependent through the page generation model.
+These relationships reflect the architectural dependencies recorded within each ADR. The content pipeline (ADR-001) is consumed by the routing strategy (ADR-002) and rendering strategy (ADR-003). The routing strategy (ADR-002) and rendering strategy (ADR-003) are interdependent through the page generation model. ADR-004 records the one dynamic route as an exception to ADR-003. ADR-005 extends ADR-001 and ADR-002 to the blog and TIL collections and keeps them within ADR-003.
 
 ---
 
 ## Handbook Relationships
 
-Each Architecture Decision Record currently records one related handbook document.
+ADR-001 to ADR-003 each record one related handbook document. ADR-004 and ADR-005 are not yet referenced by a handbook chapter; 02-Architecture.md predates them.
 
 | ADR | Related Document |
 |-----|------------------|
 | ADR-001 | 02-Architecture.md |
 | ADR-002 | 02-Architecture.md |
 | ADR-003 | 02-Architecture.md |
+| ADR-004 | None yet |
+| ADR-005 | None yet |
 
 These relationships are maintained within the corresponding ADRs and reproduced by the Decision Log for governance purposes.
 
@@ -480,6 +488,8 @@ The following governed records are maintained independently from the Decision Lo
 | ADR-001 – Content Pipeline | Records the architectural decision governing the portfolio content pipeline. |
 | ADR-002 – Routing Strategy | Records the architectural decision governing application routing. |
 | ADR-003 – Rendering Strategy | Records the architectural decision governing rendering behavior. |
+| ADR-004 – Contact Form Server Route | Records the one dynamic route and its rate limiting and email delivery. |
+| ADR-005 – Additional Content Collections and Pages | Records the blog and TIL collections and the About, Contact and Experience pages. |
 
 The Decision Log records the existence and lifecycle status of these Architecture Decision Records without reproducing their contents.
 
@@ -487,6 +497,7 @@ The Decision Log records the existence and lifecycle status of these Architectur
 
 | Version | Date | Changes |
 |---------|------|---------|
+| 1.1.0 | 2026-12-10 | Indexed ADR-004 (Contact Form Server Route) and ADR-005 (Additional Content Collections and Pages); updated ADR count, relationships and handbook relationships. |
 | 1.0.0 | 2026-07-24 | Initial implementation of the Decision Log documenting the Architecture Decision Record repository, decision lifecycle, status model, ADR index, decision relationships, governance model, and handbook cross-references. |
 
 ---
