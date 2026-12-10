@@ -3,8 +3,8 @@
 > Records identified engineering work that has not yet been completed within the portfolio repository or the Portfolio Engineering Handbook.
 
 **Handbook Version:** 1.0.0
-**Document Version:** 1.1.6
-**Project Version:** 1.7.1
+**Document Version:** 1.2.0
+**Project Version:** 1.7.2
 **Status:** Reviewed
 **Last Updated:** 2026-12-10
 
@@ -92,7 +92,7 @@ These remain documented within the Engineering Journal, Architecture Decision Re
 
 ## Current Planning State
 
-At the time of writing, the roadmap has no active items. RW-008, the last item identified after the v1.7.0 release, is complete.
+At the time of writing, the roadmap has one active item, RW-013, identified in the review against v1.7.2. RW-008, the last item identified after the v1.7.0 release, is complete.
 
 The Architecture Decision Records (ADR-001 to ADR-005) are recorded with Accepted status and contain every ADR template section.
 
@@ -145,7 +145,7 @@ The Future Roadmap records identified engineering work without recording complet
 
 ## Current Lifecycle State
 
-At the time of writing, no identified engineering work is waiting to be completed.
+At the time of writing, RW-013 is the only identified engineering work waiting to be completed.
 
 The v1.6.1 maintenance work previously recorded as in progress was committed in `74570dc` and released as part of v1.7.0; no v1.6.1 tag was created.
 
@@ -198,14 +198,15 @@ Architecture Decision Records ADR-001 to ADR-005 are recorded with Accepted stat
 
 | ID | Planned Work | Repository Evidence | Planning Status | Related Records |
 |----|--------------|---------------------|-----------------|-----------------|
+| RW-013 | Regenerate the HealthTech CV PDF and Word files with the kevinkirui.engineer domain | v1.7.2 moved the site to kevinkirui.engineer and updated the HealthTech CV `.md` and `.txt` files (PR #37). `public/cv/Kevin-Kirui-HealthTech-CV.pdf`, `public/cv/Kevin-Kirui-HealthTech-CV.docx` and `public/cv/kevin-kirui-cv.pdf` still print kevin-kirui.vercel.app. | Planned | 07-Release-History.md |
 
-No planned engineering activities are recorded at the time of writing. New items are added when repository evidence supports them, starting at RW-013.
+New items are numbered from RW-014.
 
 ---
 
 ## Current Planning Characteristics
 
-The current roadmap has no active items.
+The current roadmap has one active item, RW-013.
 
 RW-007 (Prepare v1.6.1 maintenance release) has been removed from the active roadmap. Its changes were committed in `74570dc` and released in v1.7.0, and Engineering Journal entry 28 records the work.
 
@@ -370,6 +371,7 @@ The Future Roadmap records identified engineering work without reproducing imple
 
 | Version | Date | Changes |
 |---------|------|---------|
+| 1.2.0 | 2026-12-10 | Reviewed against the v1.7.2 release. Added RW-013 (CV PDF and Word files still show the old domain). Corrected the Document Status block, which still described ADR template work as RW-009. |
 | 1.1.6 | 2026-12-10 | Reviewed against the v1.7.1 release. No new items; the roadmap has no active items. |
 | 1.1.5 | 2026-12-10 | Removed RW-008 (Release Checklist added to `09-Developer-Guide.md` 1.2.0). The roadmap has no active items. Corrected a Current Lifecycle State sentence that still referred to RW-009 as open. |
 | 1.1.4 | 2026-12-10 | Removed RW-010 (subsystem chapters reviewed against v1.7.0). Updated the planning state; RW-008 is the only active item. |
@@ -389,7 +391,7 @@ This chapter has been reviewed against the current Git repository, Architecture 
 
 The Future Roadmap accurately reflects the observable planning state at the time of writing, including identified engineering work, planning status, roadmap relationships, and planning governance.
 
-Architecture Decision Records ADR-001 to ADR-005 are recorded with Accepted status; remaining ADR template work is recorded as RW-009.
+Architecture Decision Records ADR-001 to ADR-005 are recorded with Accepted status and contain every ADR template section.
 
 The Git repository and governed handbook records remain the authoritative sources for completed engineering work, repository history, architectural decisions, and implementation documentation.
 
