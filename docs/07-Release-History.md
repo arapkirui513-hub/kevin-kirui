@@ -3,8 +3,8 @@
 > Records tagged software releases within the portfolio repository.
 
 **Handbook Version:** 1.0.0
-**Document Version:** 1.5.0
-**Project Version:** 1.7.4
+**Document Version:** 1.6.0
+**Project Version:** 1.7.5
 **Status:** Reviewed
 **Last Updated:** 2026-12-10
 
@@ -143,7 +143,7 @@ The Release History records tagged repository states without reproducing the und
 
 ## Current Lifecycle State
 
-At the time of writing, the repository contains eight tagged software releases.
+At the time of writing, the repository contains nine tagged software releases.
 
 | Version | Repository State |
 |---------|------------------|
@@ -155,6 +155,7 @@ At the time of writing, the repository contains eight tagged software releases.
 | v1.7.2 | Tagged release (tag created on the merge commit of the release PR that records it) |
 | v1.7.3 | Tagged release (tag created on the merge commit of the release PR that records it) |
 | v1.7.4 | Tagged release (tag created on the merge commit of the release PR that records it) |
+| v1.7.5 | Tagged release (tag created on the merge commit of the release PR that records it) |
 
 v1.7.0 records the 131 commits and 25 merged pull requests made between v1.6.0 (2026-07-24) and 2026-12-09, which had not previously been recorded as a tagged release.
 
@@ -165,6 +166,8 @@ v1.7.2 records the 6 commits and 3 merged pull requests made after v1.7.1, on 20
 v1.7.3 records the 4 commits and 2 merged pull requests made after v1.7.2, on 2026-12-10.
 
 v1.7.4 records the 4 commits and 2 merged pull requests made after v1.7.3, on 2026-12-10.
+
+v1.7.5 records the 4 commits and 2 merged pull requests made after v1.7.4, on 2026-12-10.
 
 ---
 
@@ -219,11 +222,12 @@ The Release Index does not reproduce commit history or implementation details. T
 | v1.7.1 | `25697af` | Tagged Release | Open Graph images and titles on static pages; handbook reviewed against v1.7.0 |
 | v1.7.2 | `e43a8f5` | Tagged Release | Site moved to the kevinkirui.engineer domain |
 | v1.7.3 | `a9466ba` | Tagged Release | HealthTech CV PDF and Word files rebuilt with the new domain |
-| v1.7.4 | Merge commit of the v1.7.4 release PR | Tagged Release | Six TIL notes on medical engineering, healthcare AI and backend work |
+| v1.7.4 | `bbdf556` | Tagged Release | Six TIL notes on medical engineering, healthcare AI and backend work |
+| v1.7.5 | Merge commit of the v1.7.5 release PR | Tagged Release | Homepage hero and About paragraph rewritten in plain language |
 
-The current repository contains eight tagged software releases.
+The current repository contains nine tagged software releases.
 
-Each release is represented by a release commit associated with a Git tag. The v1.7.4 release commit is the merge commit of the pull request that adds this entry, because a commit cannot contain its own hash. The v1.7.0 to v1.7.3 release commits, `125df13`, `25697af`, `e43a8f5` and `a9466ba`, were recorded the same way.
+Each release is represented by a release commit associated with a Git tag. The v1.7.5 release commit is the merge commit of the pull request that adds this entry, because a commit cannot contain its own hash. The v1.7.0 to v1.7.4 release commits, `125df13`, `25697af`, `e43a8f5`, `a9466ba` and `bbdf556`, were recorded the same way.
 
 ## v1.7.0 Release Scope
 
@@ -283,6 +287,17 @@ v1.7.4 covers 4 commits and 2 merged pull requests (#43 and #44, both merged thr
 |------|---------|----------|
 | Content | Six TIL notes in `content/til/`: equipment faults as an information problem, alarms versus clinical action, maintenance history as operational data, dashboards and missing information, cancellation propagation, and synthetic data versus clinical readiness. `/til` lists seven notes. | PR #44 |
 | Handbook | Engineering Journal entries 62 to 64, covering PRs #40 and #41 and the v1.7.3 tag. Future Roadmap reviewed against v1.7.3, with no new items. | PR #43 |
+
+Verification on 2026-12-10, following the Release Checklist in 09-Developer-Guide.md: `npm test` passed 99 of 99 tests; `npm run lint`, `npx tsc --noEmit` and `npm audit --omit=dev` (0 vulnerabilities) passed; `npm run build` succeeded with every page Static or SSG and `/api/contact` the only Dynamic route.
+
+## v1.7.5 Release Scope
+
+v1.7.5 covers 4 commits and 2 merged pull requests (#46 and #47, both merged through merge commits) made after v1.7.4 on 2026-12-10. One pull request changes site copy; the other changes the handbook.
+
+| Area | Changes | Evidence |
+|------|---------|----------|
+| Content | The homepage hero tagline, result line and background line in `data/home.ts`, and the Signal Audit and Kenya dashboard paragraph in `app/about/page.tsx`, rewritten for readers without a technical background. The result line now says the 500 ICU events are simulated. | PR #47 |
+| Handbook | Engineering Journal entries 65 to 67, covering PRs #43 and #44 and the v1.7.4 tag. Future Roadmap reviewed against v1.7.4, with no new items. | PR #46 |
 
 Verification on 2026-12-10, following the Release Checklist in 09-Developer-Guide.md: `npm test` passed 99 of 99 tests; `npm run lint`, `npx tsc --noEmit` and `npm audit --omit=dev` (0 vulnerabilities) passed; `npm run build` succeeded with every page Static or SSG and `/api/contact` the only Dynamic route.
 
@@ -459,6 +474,7 @@ The Release History records tagged software releases without reproducing reposit
 
 | Version | Date | Changes |
 |---------|------|---------|
+| 1.6.0 | 2026-12-10 | Added the v1.7.5 release with its scope and verification. Recorded `bbdf556` as the v1.7.4 release commit now that the tag exists. Updated the release count. |
 | 1.5.0 | 2026-12-10 | Added the v1.7.4 release with its scope and verification. Recorded `a9466ba` as the v1.7.3 release commit now that the tag exists. Updated the release count. |
 | 1.4.0 | 2026-12-10 | Added the v1.7.3 release with its scope and verification. Recorded `e43a8f5` as the v1.7.2 release commit now that the tag exists. Updated the release count. |
 | 1.3.0 | 2026-12-10 | Added the v1.7.2 release with its scope and verification. Recorded `25697af` as the v1.7.1 release commit now that the tag exists. Updated the release count. |
