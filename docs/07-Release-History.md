@@ -3,8 +3,8 @@
 > Records tagged software releases within the portfolio repository.
 
 **Handbook Version:** 1.0.0
-**Document Version:** 1.6.0
-**Project Version:** 1.7.5
+**Document Version:** 1.7.0
+**Project Version:** 1.7.6
 **Status:** Reviewed
 **Last Updated:** 2026-12-10
 
@@ -143,7 +143,7 @@ The Release History records tagged repository states without reproducing the und
 
 ## Current Lifecycle State
 
-At the time of writing, the repository contains nine tagged software releases.
+At the time of writing, the repository contains ten tagged software releases.
 
 | Version | Repository State |
 |---------|------------------|
@@ -156,6 +156,7 @@ At the time of writing, the repository contains nine tagged software releases.
 | v1.7.3 | Tagged release (tag created on the merge commit of the release PR that records it) |
 | v1.7.4 | Tagged release (tag created on the merge commit of the release PR that records it) |
 | v1.7.5 | Tagged release (tag created on the merge commit of the release PR that records it) |
+| v1.7.6 | Tagged release (tag created on the merge commit of the release PR that records it) |
 
 v1.7.0 records the 131 commits and 25 merged pull requests made between v1.6.0 (2026-07-24) and 2026-12-09, which had not previously been recorded as a tagged release.
 
@@ -168,6 +169,8 @@ v1.7.3 records the 4 commits and 2 merged pull requests made after v1.7.2, on 20
 v1.7.4 records the 4 commits and 2 merged pull requests made after v1.7.3, on 2026-12-10.
 
 v1.7.5 records the 4 commits and 2 merged pull requests made after v1.7.4, on 2026-12-10.
+
+v1.7.6 records the 2 commits and 1 merged pull request made after v1.7.5, on 2026-12-10.
 
 ---
 
@@ -223,11 +226,12 @@ The Release Index does not reproduce commit history or implementation details. T
 | v1.7.2 | `e43a8f5` | Tagged Release | Site moved to the kevinkirui.engineer domain |
 | v1.7.3 | `a9466ba` | Tagged Release | HealthTech CV PDF and Word files rebuilt with the new domain |
 | v1.7.4 | `bbdf556` | Tagged Release | Six TIL notes on medical engineering, healthcare AI and backend work |
-| v1.7.5 | Merge commit of the v1.7.5 release PR | Tagged Release | Homepage hero and About paragraph rewritten in plain language |
+| v1.7.5 | `93fd93c` | Tagged Release | Homepage hero and About paragraph rewritten in plain language |
+| v1.7.6 | Merge commit of the v1.7.6 release PR | Tagged Release | About page rewritten in plain language, with hospital training placed second |
 
-The current repository contains nine tagged software releases.
+The current repository contains ten tagged software releases.
 
-Each release is represented by a release commit associated with a Git tag. The v1.7.5 release commit is the merge commit of the pull request that adds this entry, because a commit cannot contain its own hash. The v1.7.0 to v1.7.4 release commits, `125df13`, `25697af`, `e43a8f5`, `a9466ba` and `bbdf556`, were recorded the same way.
+Each release is represented by a release commit associated with a Git tag. The v1.7.6 release commit is the merge commit of the pull request that adds this entry, because a commit cannot contain its own hash. The v1.7.0 to v1.7.5 release commits, `125df13`, `25697af`, `e43a8f5`, `a9466ba`, `bbdf556` and `93fd93c`, were recorded the same way.
 
 ## v1.7.0 Release Scope
 
@@ -300,6 +304,16 @@ v1.7.5 covers 4 commits and 2 merged pull requests (#46 and #47, both merged thr
 | Handbook | Engineering Journal entries 65 to 67, covering PRs #43 and #44 and the v1.7.4 tag. Future Roadmap reviewed against v1.7.4, with no new items. | PR #46 |
 
 Verification on 2026-12-10, following the Release Checklist in 09-Developer-Guide.md: `npm test` passed 99 of 99 tests; `npm run lint`, `npx tsc --noEmit` and `npm audit --omit=dev` (0 vulnerabilities) passed; `npm run build` succeeded with every page Static or SSG and `/api/contact` the only Dynamic route.
+
+## v1.7.6 Release Scope
+
+v1.7.6 covers 2 commits and 1 merged pull request (#49, merged through a merge commit) made after v1.7.5 on 2026-12-10. It changes site copy only.
+
+| Area | Changes | Evidence |
+|------|---------|----------|
+| Content | The About page subtitle, opening paragraph, Maintenance Triage sentence, training paragraph and hiring paragraph in `app/about/page.tsx` rewritten for readers without a technical background. The hiring paragraph now names hospitals in Kenya as well as health-tech startups. The biomedical engineering training paragraph moves from fourth to second. | PR #49 |
+
+Verification on 2026-12-10, following the Release Checklist in 09-Developer-Guide.md: `npm test` passed 99 tests in 8 files, `npm run lint` and `npx tsc --noEmit` reported no errors, `npm audit --omit=dev` found 0 vulnerabilities, and `npm run build` generated 28 static pages.
 
 ---
 
@@ -474,6 +488,7 @@ The Release History records tagged software releases without reproducing reposit
 
 | Version | Date | Changes |
 |---------|------|---------|
+| 1.7.0 | 2026-12-10 | Added the v1.7.6 release with its scope and verification. Recorded `93fd93c` as the v1.7.5 release commit now that the tag exists. Updated the release count. |
 | 1.6.0 | 2026-12-10 | Added the v1.7.5 release with its scope and verification. Recorded `bbdf556` as the v1.7.4 release commit now that the tag exists. Updated the release count. |
 | 1.5.0 | 2026-12-10 | Added the v1.7.4 release with its scope and verification. Recorded `a9466ba` as the v1.7.3 release commit now that the tag exists. Updated the release count. |
 | 1.4.0 | 2026-12-10 | Added the v1.7.3 release with its scope and verification. Recorded `e43a8f5` as the v1.7.2 release commit now that the tag exists. Updated the release count. |

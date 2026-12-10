@@ -2,7 +2,7 @@
 
 > Engineering documentation for the Kevin Kirui portfolio application.
 
-**Version:** 1.7.5  
+**Version:** 1.7.6  
 **Status:** Active Handbook  
 **Last Updated:** December 2026
 
@@ -123,6 +123,7 @@ The handbook operates alongside the following repository records.
 
 | Version | Date | Changes |
 |---------|------|---------|
+| 1.7.6 | 2026-12-10 | Recorded the v1.7.6 release. |
 | 1.7.5 | 2026-12-10 | Recorded the v1.7.5 release. |
 | 1.7.4 | 2026-12-10 | Recorded the v1.7.4 release. |
 | 1.7.3 | 2026-12-10 | Recorded the v1.7.3 release. |
