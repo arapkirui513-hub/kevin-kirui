@@ -3,8 +3,8 @@
 > Records the chronological history of engineering activities performed during the development of the portfolio application.
 
 **Handbook Version:** 1.0.0
-**Document Version:** 1.0.2
-**Project Version:** 1.6.0
+**Document Version:** 1.1.0
+**Project Version:** 1.7.0
 **Status:** Reviewed
 **Last Updated:** 2026-12-10
 
@@ -91,7 +91,7 @@ These subjects remain documented within the Architecture, Architecture Decision 
 
 ## Current Journal State
 
-At the time of writing, the Engineering Journal records the observable engineering evolution of the portfolio application from repository initialization through subsystem implementation, governance documentation, and handbook development.
+At the time of writing, the Engineering Journal records the observable engineering evolution of the portfolio application from repository initialization through subsystem implementation, governance documentation, handbook development, and the v1.6.0 and v1.7.0 releases.
 
 Only completed engineering work supported by repository evidence is recorded within the journal.
 
@@ -341,6 +341,33 @@ The Engineering Timeline records repository evolution without reproducing implem
 | 26 | Documented the Developer Guide. | `b85e81e` | Documentation Development |
 | 27 | Documented the Engineering Principles. | `5fe1a78` | Documentation Development |
 | 28 | Verified v1.6.1 maintenance preparation, including CSS token consistency, TypeScript build verification, and roadmap status reconciliation. | `74570dc` | Maintenance |
+| 29 | Tagged software release **v1.6.0**. | `980fd23` | Release |
+| 30 | Added Week 4 portfolio evidence and case study visuals (PR #1). | `22f2e26` | Feature Development |
+| 31 | Published the Biomedical Maintenance Triage case study. | `6a37b05` | Feature Development |
+| 32 | Added a working contact form that sends through Resend. | `d52feb7` | Feature Development |
+| 33 | Fixed accessibility contrast, the skip link, and mobile case study overflow. | `35a3e2d`, `3ce5215` | Maintenance |
+| 34 | Hardened SEO metadata and added Vercel Web Analytics. | `8027f76`, `c170f52`, `9a11ff3` | Feature Development |
+| 35 | Added the technical blog and its first post. | `c9dbe87` | Feature Development |
+| 36 | Redesigned the site with pastel design tokens, pill navigation and a centred hero, and restyled the case study, /work and /contact pages (PR #2, PR #3). | `db51c4d`, `8a8d21d` | Application Development |
+| 37 | Added CV downloads in four formats (PR #4). | `b273ba3` | Feature Development |
+| 38 | Published the AI Image Understanding & Content Matching Engine and Biomedical Maintenance Reporting Pipeline case studies (PR #5). | `5281639` | Feature Development |
+| 39 | Added Upstash rate limiting to the contact form, a Preview dry-run mode, the Vitest test suite, and the Preview smoke test workflow (PR #6). | `f8e4db0` (`940865f`, `979d33f`, `2be765b`) | Feature Development |
+| 40 | Added a certificates section to the About page (PR #7). | `e2507ce` | Feature Development |
+| 41 | Patched the cross-spawn and minimatch dependency advisories (PR #8). | `47c6a40` | Maintenance |
+| 42 | Added the TIL section and the `FlowDiagram` and `Figure` MDX components (PR #9). | `3e6e3d8` | Feature Development |
+| 43 | Added case summaries, flow diagrams and generated Open Graph images after a site review (PR #15). | `c993e2c` | Feature Development |
+| 44 | Rebuilt the Clinical Workflow Signal Audit case study (PR #19). | `65ed50b` | Feature Development |
+| 45 | Added the Experience page and updated the CVs to match it (PR #22, PR #23). | `58d4cdc`, `211b8aa` | Feature Development |
+| 46 | Added the dashboard speed fix to the Kenya Health Facilities Dashboard case study (PR #25). | `47cb0a8` | Feature Development |
+| 47 | Recorded ADR-004 (Contact Form Server Route) and ADR-005 (Additional Content Collections and Pages), and the v1.7.0 release, in the handbook (PR #26). | `6d9d208` | Governance Development |
+| 48 | Tagged software release **v1.7.0**. | `125df13` | Release |
+| 49 | Changed ADR status labels to Accepted and added Evidence sections, to match the handbook standard (PR #27). | `1d0d811` | Governance Development |
+| 50 | Reviewed the Future Roadmap against v1.7.0 (PR #28). | `0e66d49` | Documentation Development |
+| 51 | Documented the test suite and the Preview smoke test in the Developer Guide, completing RW-011 (PR #29). | `394d030` | Documentation Development |
+
+Entries 29 to 51 were added on 2026-12-10. Entry 29 records the v1.6.0 tag of 2026-07-24, which precedes entry 28 (`74570dc`, 2026-08-11). It follows entry 28 because entry numbers are not reassigned once recorded. Entries 30 onward are in chronological order.
+
+Where a pull request was merged with a merge commit, the merge commit is the evidence. PR #3 was merged by rebase, so its last commit is cited. Smaller content and copy edits in the same period are left to the Git history.
 
 ---
 
@@ -484,6 +511,7 @@ The Engineering Journal records completed engineering history without reproducin
 
 | Version | Date | Changes |
 |---------|------|---------|
+| 1.1.0 | 2026-12-10 | Added entries 29 to 51, covering the v1.6.0 and v1.7.0 releases, ADR-004 and ADR-005, and the handbook work after v1.7.0. Added a note on entry order and evidence. Updated the current journal state. Completes RW-012. |
 | 1.0.2 | 2026-12-10 | Entry 28 evidence changed from "Current working tree" to `74570dc`, the commit that recorded the v1.6.1 maintenance work. |
 | 1.0.1 | 2026-07-29 | Added v1.6.1 maintenance verification evidence, including the exact validation commands, scopes, and observed results used during CSS token consistency and roadmap status reconciliation. |
 | 1.0.0 | 2026-07-24 | Initial implementation of the Engineering Journal documenting the engineering activity model, journal lifecycle, engineering activity categories, chronological engineering timeline, journal governance, and supporting handbook relationships. |
