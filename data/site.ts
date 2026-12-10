@@ -4,7 +4,7 @@ export const site = {
   description:
     "Healthcare AI Product Systems Specialist building workflow-first AI systems for clinical environments.",
 
-  url: "https://kevin-kirui.vercel.app",
+  url: "https://kevinkirui.engineer",
 
   author: {
     name: "Kevin Kirui",
