@@ -3,8 +3,8 @@
 > Describes the implemented content subsystem responsible for authoring, discovering, publishing, and rendering case studies.
 
 **Handbook Version:** 1.0.0  
-**Document Version:** 1.1  
-**Project Version:** 1.6.0  
+**Document Version:** 1.2  
+**Project Version:** 1.7.0  
 **Status:** Reviewed  
 **Last Updated:** 2026-12-10
 
@@ -41,6 +41,7 @@ The following topics are documented elsewhere within the Portfolio Engineering H
 - Rendering strategy (ADR-003).
 - SEO subsystem (`05-SEO-System.md`).
 - Reading subsystem (`06-Reading-Experience.md`).
+- The blog and TIL collections, which follow this system's pattern (ADR-005).
 
 # System Overview
 
@@ -301,8 +302,11 @@ The current implementation stores published case studies in the following direct
 ```text
 content/
 └── case-studies/
+    ├── ai-image-content-matching.mdx
     ├── clinical-workflow-signal-audit.mdx
     ├── kenya-health-dashboard.mdx
+    ├── maintenance-reporting-pipeline.mdx
+    ├── maintenance-triage.mdx
     └── remote-healthai-role-matcher.mdx
 ```
 
@@ -310,7 +314,7 @@ Each MDX document represents a complete case study and acts as the authoritative
 
 ## Document Structure
 
-The three published case studies currently share a consistent core section structure.
+The six published case studies share the frontmatter model below, but not one section structure. `kenya-health-dashboard.mdx` and `remote-healthai-role-matcher.mdx` follow the full section sequence shown. The other four use a subset of these sections or their own headings. The application does not enforce a section structure at render time.
 
 ```text
 Frontmatter
@@ -445,18 +449,26 @@ The frontmatter model provides the metadata required for page generation and pre
 Observable frontmatter currently consumed throughout the application includes:
 
 - Title
+- Slug
 - Summary
-- Category
+- Published
+- Featured
+- Featured Order
 - Date
 - Year
+- Client
+- Clinical Setting
+- Role
+- Category
+- Tags
+- Repository
+- Demo
 - Status
 - Reading Time
-- Tags
-- Featured Status
 - Featured Image
 - Open Graph Image
-- Publication Status
-- Slug
+
+These fields are defined by `caseStudyFrontmatterSchema` in `lib/content-schemas.ts`. Featured Order, Clinical Setting, Demo, and Open Graph Image are optional.
 
 This metadata is consumed by multiple application subsystems rather than being duplicated across components.
 
@@ -1006,9 +1018,7 @@ Observable consumers include:
 - Open Graph images.
 - Featured page images.
 
-The current implementation reuses a single image for both featured content and Open Graph previews.
-
-This reuse is an observable characteristic of the current implementation.
+Four of the six case studies set an `ogImage` that is the same file as their featured image. The other two set no `ogImage`, so `app/work/[slug]/opengraph-image.tsx` generates their Open Graph image at build time.
 
 ---
 
@@ -1037,7 +1047,7 @@ The current metadata integration exhibits the following characteristics.
 - Multiple metadata consumers.
 - Single authoritative metadata source.
 - Reuse of metadata across application subsystems.
-- Shared Open Graph and featured image assets.
+- Open Graph images taken from frontmatter where set, and generated otherwise.
 
 > 🔗 **Related ADR**  
 > ADR-001 – Content Pipeline *(Accepted)*
@@ -1205,7 +1215,7 @@ Observable frontmatter is consumed throughout the application for:
 - Structured data.
 - Case study presentation.
 
-The Case Study System assumes that authored documents conform to the publishing specification.
+Frontmatter is validated against `caseStudyFrontmatterSchema` when a file is loaded. A missing or malformed field, or a `slug` that does not match the filename, throws an error that names the file and fails the build.
 
 Frontmatter authoring requirements are documented separately in `case-study-publishing-specification.md`.
 
@@ -1244,8 +1254,12 @@ The current validation implementation exhibits the following characteristics.
 - Shared application models.
 - Centralized validation.
 - Published-content filtering before rendering.
+- Frontmatter schema validation at build time.
+- Build-time checking of MDX component attributes.
 
-No additional runtime validation mechanisms have been observed within the current implementation.
+MDX component attributes are also checked at build time. `DataTable`, `FlowDiagram`, and `MetricGrid` may receive plain-data attribute expressions such as arrays and objects; any other expression fails the build (`lib/mdx-literal-props.ts`).
+
+`tests/content.test.ts` covers the content loaders, and the full test suite runs with `npm test`.
 
 > 🔗 **Related ADR**
 > ADR-001 – Content Pipeline *(Accepted)*
@@ -1339,6 +1353,22 @@ Metadata extensions continue to derive values from the shared case study model.
 
 ---
 
+## Content Collection Extension
+
+The blog and TIL collections reuse this system's pattern: a content directory, a loader in `lib/`, a frontmatter schema in `lib/content-schemas.ts`, and a statically generated detail route.
+
+| Collection | Content Directory | Loader | Detail Route |
+|------------|-------------------|--------|--------------|
+| Blog | `content/blog/` | `lib/blog.ts` | `/blog/[slug]` |
+| TIL | `content/til/` | `lib/til.ts` | `/til/[slug]` |
+
+TIL notes marked `draft: true` are shown outside production builds only.
+
+> 🔗 **Related ADR**  
+> ADR-005 – Additional Content Collections and Pages *(Accepted)*
+
+---
+
 ## Publishing Extension
 
 The publishing workflow may be extended through changes to the publishing specification.
@@ -1383,6 +1413,7 @@ The following Architecture Decision Records provide implementation rationale for
 |-----|--------------|
 | ADR-001 – Content Pipeline *(Accepted)* | Documents the engineering rationale behind the repository-managed content pipeline, content discovery, and shared content loading architecture described throughout this chapter. |
 | ADR-003 – Rendering Strategy *(Accepted)* | Documents the engineering rationale for the rendering pipeline, MDX integration, and static page generation consumed by the Case Study System. |
+| ADR-005 – Additional Content Collections and Pages *(Accepted)* | Records the extension of this system's pattern to the blog and TIL collections. |
 
 This chapter intentionally references these ADRs rather than duplicating architectural rationale, in accordance with the Cross-Reference Policy defined in **00-Handbook-Standards.md**.
 
@@ -1405,6 +1436,7 @@ These documents collectively describe the architectural context, supporting subs
 
 | Version | Date | Changes |
 |---------|------|---------|
+| 1.2 | 2026-12-10 | Reviewed against v1.7.0 (RW-010). Listed all six case studies and corrected the claim that they share one section structure. Replaced the frontmatter list with the fields in `caseStudyFrontmatterSchema`. Recorded Zod schema validation and MDX attribute checking, replacing the statement that no other validation exists. Corrected the statement that every case study reuses one image for featured and Open Graph use. Added the blog and TIL collections as an extension point, with a reference to ADR-005. |
 | 1.1 | 2026-12-10 | ADR status labels changed from Implemented to Accepted to match the ADR Status values in 00-Handbook-Standards.md. No decision content changed. |
 | 1.0 | 2026-07-24 | Initial creation of the Case Study System chapter describing the portfolio's repository-managed content subsystem, publishing pipeline, rendering integration, metadata integration, and extension model. |
 | 1.0 (reviewed) | 2026-07-24 | Added standard document header block. Added `Featured Status` to the Case Study Model's Frontmatter Representation list. Corrected the Document Structure section to reflect the actual observed heading sequence across the three published case studies, and noted the one document's additional `Scope & Limitations` section. |
