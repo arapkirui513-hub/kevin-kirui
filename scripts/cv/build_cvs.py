@@ -111,6 +111,22 @@ def parse(md: str) -> list[tuple[str, ...]]:
     return blocks
 
 
+# A contact line longer than this wraps, and Word would break it at the first
+# hyphen that fits (inside "arapkirui513-hub", for example). Lines this long
+# are broken at the last " | " separator within CONTACT_LINE_CHARS instead.
+CONTACT_WRAP_OVER = 110
+CONTACT_LINE_CHARS = 100
+
+
+def contact_runs(line: str) -> list[str]:
+    if len(line) <= CONTACT_WRAP_OVER:
+        return [run(line, size=20)]
+    cut = line.rfind(" | ", 0, CONTACT_LINE_CHARS)
+    if cut == -1:
+        return [run(line, size=20)]
+    return [run(line[:cut] + " |", size=20), "<w:r><w:br/></w:r>", run(line[cut + 3 :], size=20)]
+
+
 def to_document_xml(blocks, template_xml: str) -> str:
     out = []
     for kind, *parts in blocks:
@@ -119,7 +135,7 @@ def to_document_xml(blocks, template_xml: str) -> str:
         elif kind == "headline":
             out.append(para(P_NAME, run(parts[0], bold=True, color="0F7B6C", size=24)))
         elif kind == "contact":
-            out.append(para(P_CONTACT, run(parts[0], size=20)))
+            out.append(para(P_CONTACT, *contact_runs(parts[0])))
         elif kind == "section":
             out.append(para(P_SECTION, run(parts[0].upper(), bold=True, color="123A5C", size=22)))
         elif kind == "entry":
