@@ -3,8 +3,8 @@
 > Records the chronological history of engineering activities performed during the development of the portfolio application.
 
 **Handbook Version:** 1.0.0
-**Document Version:** 1.5.0
-**Project Version:** 1.7.3
+**Document Version:** 1.6.0
+**Project Version:** 1.7.4
 **Status:** Reviewed
 **Last Updated:** 2026-12-10
 
@@ -91,7 +91,7 @@ These subjects remain documented within the Architecture, Architecture Decision 
 
 ## Current Journal State
 
-At the time of writing, the Engineering Journal records the observable engineering evolution of the portfolio application from repository initialization through subsystem implementation, governance documentation, handbook development, the move to the kevinkirui.engineer domain, and the v1.6.0, v1.7.0, v1.7.1, v1.7.2 and v1.7.3 releases.
+At the time of writing, the Engineering Journal records the observable engineering evolution of the portfolio application from repository initialization through subsystem implementation, governance documentation, handbook development, the move to the kevinkirui.engineer domain, and the v1.6.0, v1.7.0, v1.7.1, v1.7.2, v1.7.3 and v1.7.4 releases.
 
 Only completed engineering work supported by repository evidence is recorded within the journal.
 
@@ -377,6 +377,9 @@ The Engineering Timeline records repository evolution without reproducing implem
 | 62 | Recorded the v1.7.2 release in the Engineering Journal and reviewed the Future Roadmap against it, adding RW-013 (PR #40). | `86fac8b` | Documentation Development |
 | 63 | Rebuilt the HealthTech CV PDF and Word files with the kevinkirui.engineer domain and made the CV build script break long contact lines at a separator, completing RW-013 (PR #41). | `6393ede` | Maintenance |
 | 64 | Tagged software release **v1.7.3** (PR #42). | `a9466ba` | Release |
+| 65 | Recorded the v1.7.3 release in the Engineering Journal and reviewed the Future Roadmap against it (PR #43). | `2185452` | Documentation Development |
+| 66 | Published six TIL notes on medical engineering, healthcare AI and backend work (PR #44). | `c3d37d8` | Feature Development |
+| 67 | Tagged software release **v1.7.4** (PR #45). | `bbdf556` | Release |
 
 Entries 29 to 51 were added on 2026-12-10. Entry 29 records the v1.6.0 tag of 2026-07-24, which precedes entry 28 (`74570dc`, 2026-08-11). It follows entry 28 because entry numbers are not reassigned once recorded. Entries 30 onward are in chronological order.
 
@@ -524,6 +527,7 @@ The Engineering Journal records completed engineering history without reproducin
 
 | Version | Date | Changes |
 |---------|------|---------|
+| 1.6.0 | 2026-12-10 | Added entries 65 to 67, covering PRs #43 and #44 and the v1.7.4 release. Updated the current journal state. |
 | 1.5.0 | 2026-12-10 | Added entries 62 to 64, covering PRs #40 and #41 and the v1.7.3 release. Updated the current journal state. |
 | 1.4.0 | 2026-12-10 | Added entries 60 and 61, covering PR #38 and the v1.7.2 release. Updated the current journal state. |
 | 1.3.0 | 2026-12-10 | Added entries 58 and 59, covering PR #36 and the move to kevinkirui.engineer (PR #37). Updated the current journal state. |
