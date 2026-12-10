@@ -3,8 +3,8 @@
 > Records identified engineering work that has not yet been completed within the portfolio repository or the Portfolio Engineering Handbook.
 
 **Handbook Version:** 1.0.0
-**Document Version:** 1.0.2
-**Project Version:** 1.6.0
+**Document Version:** 1.1.0
+**Project Version:** 1.7.0
 **Status:** Reviewed
 **Last Updated:** 2026-12-10
 
@@ -92,9 +92,9 @@ These remain documented within the Engineering Journal, Architecture Decision Re
 
 ## Current Planning State
 
-At the time of writing, the observable roadmap consists of maintenance and quality assurance activities identified within the repository.
+At the time of writing, the observable roadmap consists of quality assurance and documentation alignment work identified after the v1.7.0 release.
 
-The Architecture Decision Records (ADR-001, ADR-002, ADR-003) have been completed and are recorded with Accepted status. They no longer appear as active roadmap items.
+The Architecture Decision Records (ADR-001 to ADR-005) are recorded with Accepted status. ADR-001 to ADR-003 still lack some ADR template sections, which is recorded as RW-009.
 
 The handbook documentation completion items previously recorded in this roadmap have been completed. The referenced handbook records now exist and are marked as reviewed.
 
@@ -145,15 +145,16 @@ The Future Roadmap records identified engineering work without recording complet
 
 ## Current Lifecycle State
 
-At the time of writing, the observable roadmap consists of maintenance work that has been identified but not yet completed.
+At the time of writing, the observable roadmap consists of quality assurance and documentation work that has been identified but not yet completed.
 
 Current planning evidence includes:
 
-- Current working tree maintenance changes.
-- Quality assurance procedures documented within the Developer Guide.
-- Handbook records that require alignment after maintenance verification.
+- Quality assurance procedures documented within the Developer Guide, which do not yet include the automated test suite or the Preview smoke test workflow.
+- Handbook chapters last reviewed at Project Version 1.6.0 that do not cover features released in v1.7.0.
+- ADR template sections missing from ADR-001 to ADR-003.
+- Engineering Journal entries that stop before the v1.6.0 and v1.7.0 releases.
 
-Architecture Decision Records have been finalized and are no longer part of the active roadmap.
+The v1.6.1 maintenance work previously recorded as in progress was committed in `74570dc` and released as part of v1.7.0; no v1.6.1 tag was created.
 
 Completed engineering work is recorded separately within the Engineering Journal.
 
@@ -196,7 +197,7 @@ Each roadmap item is supported by observable repository evidence, including inco
 
 The Future Roadmap does not introduce speculative engineering work or undocumented feature requests.
 
-Architecture Decision Records (ADR-001, ADR-002, ADR-003) have been completed with Accepted status and are no longer recorded as active roadmap items.
+Architecture Decision Records ADR-001 to ADR-005 are recorded with Accepted status. Remaining ADR template work is recorded as RW-009.
 
 ---
 
@@ -204,8 +205,11 @@ Architecture Decision Records (ADR-001, ADR-002, ADR-003) have been completed wi
 
 | ID | Planned Work | Repository Evidence | Planning Status | Related Records |
 |----|--------------|---------------------|-----------------|-----------------|
-| RW-007 | Prepare v1.6.1 maintenance release | Current working tree contains CSS token cleanup and documentation roadmap reconciliation. | In Progress | 08-Future-Roadmap.md, 10-Engineering-Journal.md, components/mdx/ |
-| RW-008 | Maintain a manual QA checklist before release | `09-Developer-Guide.md` documents quality assurance procedures, but the release-specific checklist remains manual. | Planned | 09-Developer-Guide.md |
+| RW-008 | Maintain a manual QA checklist before release | `09-Developer-Guide.md` documents quality assurance procedures, but the release-specific checklist remains manual. `.github/workflows/preview-smoke.yml` automates only the Preview contact form smoke test. | Planned | 09-Developer-Guide.md |
+| RW-009 | Complete the ADR template sections for ADR-001 to ADR-003 | `00-Handbook-Standards.md` defines Problem, Alternatives Considered, Outcome, Related Engineering Principles and Related Documents; ADR-001 to ADR-003 do not contain them (`03-Decision-Log.md` 1.2.0). | Planned | adr/ADR-001.md, adr/ADR-002.md, adr/ADR-003.md, 03-Decision-Log.md |
+| RW-010 | Re-review subsystem chapters against v1.7.0 | `02-Architecture.md`, `04-Case-Study-System.md`, `05-SEO-System.md` and `06-Reading-Experience.md` keep Project Version 1.6.0 and do not mention the blog, TIL, `/api/contact`, ADR-004 or ADR-005; the Decision Log lists "None yet" as related documents for ADR-004 and ADR-005. | Planned | 02-Architecture.md, 04-Case-Study-System.md, 05-SEO-System.md, 06-Reading-Experience.md, 03-Decision-Log.md |
+| RW-011 | Document automated tests and Preview smoke test in the Developer Guide | `package.json` defines `npm test` (Vitest, 86 tests passing on 2026-12-10) and `.github/workflows/preview-smoke.yml` exists; the Quality Assurance section of `09-Developer-Guide.md` lists neither. | Planned | 09-Developer-Guide.md |
+| RW-012 | Bring the Engineering Journal up to date | The Chronological Engineering Record ends at entry 28 (v1.6.1 maintenance); it has no entries for the v1.6.0 or v1.7.0 tagged releases recorded in `07-Release-History.md`, or for ADR-004 and ADR-005. | Planned | 10-Engineering-Journal.md, 07-Release-History.md |
 
 ---
 
@@ -213,11 +217,11 @@ Architecture Decision Records (ADR-001, ADR-002, ADR-003) have been completed wi
 
 The current roadmap consists primarily of:
 
-- Maintenance release preparation.
 - Manual quality assurance before release.
-- Documentation alignment following completed verification work.
+- Documentation alignment following the v1.7.0 release.
+- Completion of ADR template sections.
 
-Architecture Decision Record completion has been removed from the active roadmap following the finalization of ADR-001, ADR-002, and ADR-003.
+RW-007 (Prepare v1.6.1 maintenance release) has been removed from the active roadmap. Its changes were committed in `74570dc` and released in v1.7.0, and Engineering Journal entry 28 records the work.
 
 Handbook completion items have also been removed from the active roadmap because the Future Roadmap, Developer Guide, Engineering Journal, Engineering Principles, glossary, and handbook README are present and marked as reviewed.
 
@@ -370,6 +374,7 @@ The Future Roadmap records identified engineering work without reproducing imple
 
 | Version | Date | Changes |
 |---------|------|---------|
+| 1.1.0 | 2026-12-10 | Reviewed against v1.7.0. Removed RW-007 (v1.6.1 work released in v1.7.0, `74570dc`). Updated RW-008 evidence. Added RW-009 (ADR template sections), RW-010 (re-review subsystem chapters), RW-011 (document tests and smoke test) and RW-012 (Engineering Journal catch-up). Updated planning state and ADR references to ADR-001 to ADR-005. |
 | 1.0.2 | 2026-12-10 | ADR status labels changed from Implemented to Accepted to match the ADR Status values in 00-Handbook-Standards.md. No decision content changed. |
 | 1.0.1 | 2026-07-29 | Updated active roadmap items after auditing handbook completion status, removed completed documentation catch-up items from active planning, and recorded v1.6.1 maintenance release preparation as the current active roadmap work. |
 | 1.0.0 | 2026-07-24 | Initial implementation of the Future Roadmap documenting identified engineering work, roadmap lifecycle, planning governance, roadmap relationships, and handbook cross-references. |
@@ -382,7 +387,7 @@ This chapter has been reviewed against the current Git repository, Architecture 
 
 The Future Roadmap accurately reflects the observable planning state at the time of writing, including identified engineering work, planning status, roadmap relationships, and planning governance.
 
-Architecture Decision Records (ADR-001, ADR-002, ADR-003) have been completed and are no longer recorded as active roadmap items.
+Architecture Decision Records ADR-001 to ADR-005 are recorded with Accepted status; remaining ADR template work is recorded as RW-009.
 
 The Git repository and governed handbook records remain the authoritative sources for completed engineering work, repository history, architectural decisions, and implementation documentation.
 
