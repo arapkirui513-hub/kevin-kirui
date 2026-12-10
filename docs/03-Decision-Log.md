@@ -5,7 +5,7 @@
 > Index of all Architecture Decision Records.
 
 **Handbook Version:** 1.0.0
-**Document Version:** 1.1.0
+**Document Version:** 1.2.0
 **Project Version:** 1.7.0
 **Status:** Reviewed
 **Last Updated:** 2026-12-10
@@ -78,7 +78,7 @@ These remain within the corresponding Architecture Decision Record.
 
 ## Current Repository State
 
-At the time of writing, the Architecture Decision Record repository consists of Implemented ADRs documenting architectural decisions that are verifiable within the repository.
+At the time of writing, the Architecture Decision Record repository consists of Accepted ADRs documenting architectural decisions that are verifiable within the repository.
 
 Each ADR records the context, decision, rationale, trade-offs, and implementation notes for a significant architectural decision.
 
@@ -141,7 +141,7 @@ The Decision Log records lifecycle status for each Architecture Decision Record 
 At the time of writing, every Architecture Decision Record within the repository is recorded with the following lifecycle status.
 
 ```text
-Implemented
+Accepted
 ```
 
 The current repository contains five Architecture Decision Records, all of which have been implemented and are verifiable within the repository.
@@ -194,12 +194,12 @@ The observable status model is shown below.
 
 | Status | Description |
 |--------|-------------|
-| Implemented | Architecture Decision Record whose decision is implemented and verifiable within the repository. |
+| Accepted | Current architectural decision, as defined in 00-Handbook-Standards.md. Every Accepted ADR in this repository is also implemented, and its Evidence or Implementation Notes section shows where. |
 
 At the time of writing, every Architecture Decision Record within the repository is recorded with the status:
 
 ```text
-Implemented
+Accepted
 ```
 
 No additional status values are currently observed within the Architecture Decision Record repository.
@@ -212,11 +212,11 @@ The current repository contains the following Architecture Decision Records.
 
 | ADR | Title | Status |
 |-----|-------|--------|
-| ADR-001 | Content Pipeline | Implemented |
-| ADR-002 | Routing Strategy | Implemented |
-| ADR-003 | Rendering Strategy | Implemented |
-| ADR-004 | Contact Form Server Route | Implemented |
-| ADR-005 | Additional Content Collections and Pages | Implemented |
+| ADR-001 | Content Pipeline | Accepted |
+| ADR-002 | Routing Strategy | Accepted |
+| ADR-003 | Rendering Strategy | Accepted |
+| ADR-004 | Contact Form Server Route | Accepted |
+| ADR-005 | Additional Content Collections and Pages | Accepted |
 
 The Decision Log records these lifecycle states without duplicating the architectural content maintained within the individual ADRs.
 
@@ -238,7 +238,7 @@ The current status model exhibits the following characteristics.
 
 - Explicit lifecycle status.
 - One recorded status per ADR.
-- Repository-wide use of the Implemented lifecycle state.
+- Repository-wide use of the Accepted status.
 - Status maintained independently from decision content.
 
 # ADR Index
@@ -255,13 +255,13 @@ The ADR Index does not summarize or reproduce architectural decisions. Individua
 
 | ADR | Title | Status | Date | Related Documents |
 |-----|-------|--------|------|-------------------|
-| ADR-001 | Content Pipeline | Implemented | 2026-07-24 | 02-Architecture.md |
-| ADR-002 | Routing Strategy | Implemented | 2026-07-24 | 02-Architecture.md |
-| ADR-003 | Rendering Strategy | Implemented | 2026-07-24 | 02-Architecture.md |
-| ADR-004 | Contact Form Server Route | Implemented | 2026-12-10 | None yet |
-| ADR-005 | Additional Content Collections and Pages | Implemented | 2026-12-10 | None yet |
+| ADR-001 | Content Pipeline | Accepted | 2026-07-24 | 02-Architecture.md |
+| ADR-002 | Routing Strategy | Accepted | 2026-07-24 | 02-Architecture.md |
+| ADR-003 | Rendering Strategy | Accepted | 2026-07-24 | 02-Architecture.md |
+| ADR-004 | Contact Form Server Route | Accepted | 2026-12-10 | None yet |
+| ADR-005 | Additional Content Collections and Pages | Accepted | 2026-12-10 | None yet |
 
-All Architecture Decision Records currently follow the approved ADR template and are recorded in the Implemented lifecycle state.
+All Architecture Decision Records are recorded with Accepted status, and each includes the Evidence section that 00-Handbook-Standards.md requires for Accepted ADRs. ADR-001 to ADR-003 predate the full ADR template and do not yet contain every template section.
 
 Each ADR documents an architectural decision that is implemented and verifiable within the repository.
 
@@ -497,6 +497,7 @@ The Decision Log records the existence and lifecycle status of these Architectur
 
 | Version | Date | Changes |
 |---------|------|---------|
+| 1.2.0 | 2026-12-10 | ADR status recorded as Accepted instead of Implemented, matching the ADR Status values in 00-Handbook-Standards.md; status model and index tables updated. |
 | 1.1.0 | 2026-12-10 | Indexed ADR-004 (Contact Form Server Route) and ADR-005 (Additional Content Collections and Pages); updated ADR count, relationships and handbook relationships. |
 | 1.0.0 | 2026-07-24 | Initial implementation of the Decision Log documenting the Architecture Decision Record repository, decision lifecycle, status model, ADR index, decision relationships, governance model, and handbook cross-references. |
 
