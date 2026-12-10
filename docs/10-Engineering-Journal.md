@@ -3,10 +3,10 @@
 > Records the chronological history of engineering activities performed during the development of the portfolio application.
 
 **Handbook Version:** 1.0.0
-**Document Version:** 1.0.1
+**Document Version:** 1.0.2
 **Project Version:** 1.6.0
 **Status:** Reviewed
-**Last Updated:** 2026-07-29
+**Last Updated:** 2026-12-10
 
 ---
 
@@ -340,7 +340,7 @@ The Engineering Timeline records repository evolution without reproducing implem
 | 25 | Documented the Future Roadmap. | `3794073` | Documentation Development |
 | 26 | Documented the Developer Guide. | `b85e81e` | Documentation Development |
 | 27 | Documented the Engineering Principles. | `5fe1a78` | Documentation Development |
-| 28 | Verified v1.6.1 maintenance preparation, including CSS token consistency, TypeScript build verification, and roadmap status reconciliation. | Current working tree | Maintenance |
+| 28 | Verified v1.6.1 maintenance preparation, including CSS token consistency, TypeScript build verification, and roadmap status reconciliation. | `74570dc` | Maintenance |
 
 ---
 
@@ -484,6 +484,7 @@ The Engineering Journal records completed engineering history without reproducin
 
 | Version | Date | Changes |
 |---------|------|---------|
+| 1.0.2 | 2026-12-10 | Entry 28 evidence changed from "Current working tree" to `74570dc`, the commit that recorded the v1.6.1 maintenance work. |
 | 1.0.1 | 2026-07-29 | Added v1.6.1 maintenance verification evidence, including the exact validation commands, scopes, and observed results used during CSS token consistency and roadmap status reconciliation. |
 | 1.0.0 | 2026-07-24 | Initial implementation of the Engineering Journal documenting the engineering activity model, journal lifecycle, engineering activity categories, chronological engineering timeline, journal governance, and supporting handbook relationships. |
 
