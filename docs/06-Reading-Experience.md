@@ -3,8 +3,8 @@
 > Describes the implemented Reading Experience subsystem responsible for rendering, navigating, and presenting published case study content.
 
 **Handbook Version:** 1.0.0
-**Document Version:** 1.0.1
-**Project Version:** 1.6.0
+**Document Version:** 1.1.0
+**Project Version:** 1.7.0
 **Status:** Reviewed
 **Last Updated:** 2026-12-10
 
@@ -482,13 +482,18 @@ The current implementation maps the following elements.
 | MDX Element | Rendered Component |
 |-------------|--------------------|
 | `Callout` | `Callout` |
+| `CaseSummary` | `CaseSummary` |
+| `DataTable` | `DataTable` |
 | `Figure` | `Figure` |
+| `FlowDiagram` | `FlowDiagram` |
 | `MetricCard` | `MetricCard` |
 | `MetricGrid` | `MetricGrid` |
 | `h2` | `H2` |
 | `h3` | `H3` |
 
-These mappings are supplied during MDX compilation and determine how supported MDX elements are rendered within published case studies.
+These mappings are supplied during MDX compilation and determine how supported MDX elements are rendered within published case studies, blog articles, and TIL notes.
+
+`DataTable`, `FlowDiagram`, and `MetricGrid` may receive attribute expressions that are plain data, such as arrays and objects. The remark plugin in `lib/mdx-literal-props.ts` fails the build if any other expression is passed to them. Other components keep `next-mdx-remote`'s default of stripping attribute expressions.
 
 ---
 
@@ -509,7 +514,7 @@ This shared identifier model aligns rendered heading identifiers with the identi
 
 ## Rendered Content Container
 
-Rendered MDX output is presented within a dedicated article container.
+Rendered MDX output is presented within a dedicated article container with the `case-study-content` class. TIL notes add a `til-content` class, which applies a smaller, more compact variant of the same styles.
 
 The container establishes the presentation boundary for rendered case study content and provides the styling scope used by the Reading Experience subsystem.
 
@@ -900,6 +905,9 @@ Observable styled elements include:
 | Tables | Borders, spacing, and header styling |
 | Blockquotes | Accent border and typography |
 | Horizontal rules | Visual section separation |
+| Code blocks | Horizontal scrolling inside the block, so long lines do not widen the page |
+| Inline code | Wrapping of long tokens |
+| Nested lists | Markers that hang inside the parent item's text |
 
 The Presentation Layer styles rendered content without participating in content generation.
 
@@ -1284,6 +1292,21 @@ Future evolution of the Reading Experience subsystem can occur within these obse
 > 🔗 **Related Record**
 > ADR-003 – Rendering Strategy *(Accepted)*
 
+# Blog and TIL Pages
+
+Blog articles (`/blog/[slug]`) and TIL notes (`/til/[slug]`) render MDX through the same `MDXContent` component, component mapping, and heading identifiers as case studies.
+
+They do not include the table of contents or the reading progress indicator. Those components are rendered by `app/work/[slug]/page.tsx` only.
+
+| Page | MDX Rendering | Table of Contents | Reading Progress | Content Styles |
+|------|---------------|-------------------|------------------|----------------|
+| Case study | `MDXContent` | Yes | Yes | `case-study-content` |
+| Blog article | `MDXContent` | No | No | `case-study-content` |
+| TIL note | `MDXContent` | No | No | `case-study-content til-content` |
+
+> 🔗 **Related ADR**
+> ADR-005 – Additional Content Collections and Pages *(Accepted)*
+
 # Related ADRs
 
 The following Architecture Decision Records provide engineering rationale for implementation decisions referenced throughout this document.
@@ -1294,6 +1317,7 @@ This chapter documents the observable implementation of the Reading Experience s
 |-----|--------------|
 | ADR-001 – Content Pipeline *(Accepted)* | Documents the architectural decisions governing MDX content processing, heading extraction, and the content pipeline consumed by the Reading Experience subsystem. |
 | ADR-003 – Rendering Strategy *(Accepted)* | Documents the rendering strategy governing MDX compilation, component rendering, client-side reading components, and page composition. |
+| ADR-005 – Additional Content Collections and Pages *(Accepted)* | Records the blog and TIL collections that reuse the MDX rendering described in this chapter. |
 
 This chapter intentionally references ADRs rather than repeating engineering rationale.
 
@@ -1325,6 +1349,7 @@ This chapter intentionally references related documents rather than duplicating 
 
 | Version | Date | Changes |
 |---------|------|---------|
+| 1.1.0 | 2026-12-10 | Reviewed against v1.7.0 (RW-010). Added `CaseSummary`, `DataTable`, and `FlowDiagram` to the component mapping, and recorded build-time checking of their attributes. Added the TIL content styles and the code block, inline code, and nested list rules. Added Blog and TIL Pages, recording that they share MDX rendering but not the table of contents or reading progress. Added ADR-005. |
 | 1.0.1 | 2026-12-10 | ADR status labels changed from Implemented to Accepted to match the ADR Status values in 00-Handbook-Standards.md. No decision content changed. |
 | 1.0.0 | 2026-07-24 | Initial implementation of the Reading Experience chapter documenting reading sources, heading processing, content rendering, navigation, reading progress, presentation styling, validation rules, observable characteristics, and extension points. |
 

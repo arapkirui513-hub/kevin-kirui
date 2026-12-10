@@ -1,8 +1,8 @@
 # Architecture
 
 **Handbook Version:** 1.0.0  
-**Document Version:** 1.1  
-**Project Version:** 1.6.0  
+**Document Version:** 1.2  
+**Project Version:** 1.7.0  
 **Status:** Reviewed  
 **Last Updated:** 2026-12-10
 
@@ -24,11 +24,13 @@ Where architectural decisions require explanation, this document references the 
 
 The portfolio is implemented as a statically generated web application built with the Next.js App Router.
 
-The application presents professional case studies, supporting pages, and reusable interface components while using MDX as the primary content format for long-form technical writing.
+The application presents professional case studies, technical blog articles, short "Today I Learned" (TIL) notes, supporting pages, and reusable interface components, using MDX as the content format for all three content collections.
 
 Content is authored as files within the repository rather than being retrieved from a database or external content management system.
 
-During the build process, published case studies are discovered from the local content directory, transformed into application data structures, and rendered as static pages.
+During the build process, published case studies, blog articles, and TIL notes are discovered from the local content directory, validated, transformed into application data structures, and rendered as static pages.
+
+One route handler, `POST /api/contact`, runs on the server to accept contact form submissions. It is the only dynamic route in the application.
 
 Each case study includes generated metadata, structured data, reading enhancements, and reusable MDX components to provide a consistent reading experience.
 
@@ -50,7 +52,10 @@ Each layer has a distinct responsibility and interacts with the others through w
 The current implementation exhibits the following observable architectural characteristics:
 
 - Next.js App Router architecture.
-- Static site generation for case study pages using `generateStaticParams()`.
+- Static site generation for case study, blog, and TIL pages using `generateStaticParams()`.
+- One dynamic route handler, `/api/contact`, for contact form submissions.
+- Frontmatter validated against Zod schemas in `lib/content-schemas.ts`.
+- Generated Open Graph images for case study and blog pages.
 - Per-page metadata generation using `generateMetadata()`.
 - MDX-based content authored directly within the repository.
 - Runtime MDX compilation using `next-mdx-remote/rsc`.
@@ -68,6 +73,8 @@ The current implementation exhibits the following observable architectural chara
 - 🔗 ADR-001 — Content Pipeline *(Accepted)*
 - 🔗 ADR-002 — Routing Strategy *(Accepted)*
 - 🔗 ADR-003 — Rendering Strategy *(Accepted)*
+- 🔗 ADR-004 — Contact Form Server Route *(Accepted)*
+- 🔗 ADR-005 — Additional Content Collections and Pages *(Accepted)*
 
 ---
 
@@ -82,6 +89,7 @@ The current implementation exhibits the following observable architectural chara
 
 | Version | Date | Changes |
 |----------|------------|------------------------------------------------|
+| 1.2 | 2026-12-10 | Reviewed against v1.7.0 (RW-010). Added the blog, TIL, Experience page and `/api/contact` route; Zod frontmatter validation; generated Open Graph images; the `certificates/` and `cv/` component domains; new library modules; and references to ADR-004 and ADR-005. Corrected the Next.js version (16.4.6), the fonts (DM Serif Display is no longer loaded), the MDX component list, and the statement that every case study reuses one image for featured and Open Graph use. Added `tests/` and `scripts/` to the repository structure. |
 | 1.1 | 2026-12-10 | ADR status labels changed from Implemented to Accepted to match the ADR Status values in 00-Handbook-Standards.md. No decision content changed. |
 | 1.0 | 2026-07-24 | Initial architecture document created. |
 
@@ -93,17 +101,22 @@ The technology stack documented below reflects the implementation present in the
 
 | Layer | Technology | Observed Implementation |
 |--------|------------|-------------------------|
-| Framework | Next.js 16.2.10 | App Router application with static generation and Metadata API. |
+| Framework | Next.js 16.4.6 | App Router application with static generation and Metadata API. |
 | UI Library | React 19.2.4 | Component-based interface using React Server Components where supported by the App Router. |
 | Language | TypeScript | Strict mode enabled with repository-wide path aliases (`@/*`). |
 | Styling | Tailwind CSS v4 | CSS-first configuration using `styles/tokens.css`; no `tailwind.config.ts` present. |
-| Content | MDX | Case studies authored as `.mdx` files within the repository. |
+| Content | MDX | Case studies, blog articles, and TIL notes authored as `.mdx` files within the repository. |
 | MDX Runtime | next-mdx-remote/rsc | Runtime compilation of MDX with custom component mapping. |
 | Frontmatter | gray-matter | Parses metadata from MDX files during content loading. |
-| Fonts | next/font/google | DM Sans, DM Serif Display, and IBM Plex Mono loaded through Next.js font optimization. |
+| Validation | Zod | Validates each collection's frontmatter against the schemas in `lib/content-schemas.ts`. |
+| Fonts | next/font/google | DM Sans and IBM Plex Mono loaded through Next.js font optimization. |
 | Metadata | Next.js Metadata API | Per-page metadata generated through `generateMetadata()`. |
 | Structured Data | JSON-LD | Person, Website, and Article schema generation implemented in `lib/structured-data.ts`. |
 | Linting | ESLint | Uses `eslint-config-next` with Core Web Vitals and TypeScript configuration. |
+| Testing | Vitest | Unit tests in `tests/`, run with `npm test`. |
+| Rate Limiting | Upstash Redis (`@upstash/ratelimit`) | Limits contact form submissions per client IP. |
+| Email | Resend REST API | Delivers contact form messages through `fetch` from the contact route. |
+| Analytics | Vercel Web Analytics | `<Analytics />` rendered in `app/layout.tsx`. |
 
 ## Observable Characteristics
 
@@ -114,7 +127,8 @@ The current implementation also exhibits the following characteristics:
 - MDX is compiled at runtime using `next-mdx-remote/rsc`.
 - The repository does not use the `@next/mdx` integration.
 - Content is loaded directly from the local file system.
-- No database or external CMS is used.
+- No database or external CMS is used for content.
+- The contact route calls two external services, Upstash Redis and Resend.
 - `next.config.ts` remains the default configuration with no custom runtime settings.
 - Tailwind CSS follows the CSS-first configuration introduced in Tailwind CSS v4.
 
@@ -137,12 +151,14 @@ At the highest level, the repository is organized as follows:
 |-----------|----------------|
 | `app/` | Next.js App Router pages, layouts, route handlers, and metadata routes. |
 | `components/` | Reusable React components organized by functional domain. |
-| `content/` | MDX case studies and supporting content authored within the repository. |
-| `data/` | Static data used by the application. |
+| `content/` | MDX case studies (`case-studies/`), blog articles (`blog/`), and TIL notes (`til/`). |
+| `data/` | Static data used by the application: site configuration, homepage copy, experience entries, and social links. |
 | `docs/` | Portfolio Engineering Handbook and supporting engineering documentation. |
 | `lib/` | Shared application logic, content loading, utilities, structured data generation, and helper functions. |
-| `public/` | Static assets including Open Graph images and case study images. |
+| `public/` | Static assets including Open Graph images, case study images, CV files, and certificates. |
+| `scripts/` | CV build scripts (`scripts/cv/`) and the Preview smoke test scripts. |
 | `styles/` | Global styles, design tokens, and typography configuration. |
+| `tests/` | Vitest unit tests and their fixtures. |
 
 ## Application Layer
 
@@ -155,10 +171,17 @@ The current route structure includes:
 | `/` | Portfolio homepage. |
 | `/work` | Case study listing page. |
 | `/work/[slug]` | Individual statically generated case study pages. |
+| `/blog` | Blog article listing page. |
+| `/blog/[slug]` | Individual statically generated blog articles. |
+| `/til` | TIL note listing page. |
+| `/til/[slug]` | Individual statically generated TIL notes. |
 | `/about` | About page. |
+| `/experience` | Experience page. |
 | `/contact` | Contact page. |
+| `/api/contact` | Route handler that accepts contact form submissions (`POST`). |
 | `robots.ts` | Metadata Route generating the site's robots.txt. |
 | `sitemap.ts` | Metadata Route generating the XML sitemap. |
+| `work/[slug]/opengraph-image.tsx`, `blog/[slug]/opengraph-image.tsx` | Generate Open Graph images at build time. |
 
 Application-wide layout responsibilities are implemented in `app/layout.tsx`, including global metadata, typography, and shared page layout.
 
@@ -176,6 +199,10 @@ The current component domains include:
 | `case-study/` | Components used by case study pages. |
 | `mdx/` | Components available inside MDX content. |
 | `reading/` | Reading experience enhancements such as the reading progress indicator and table of contents. |
+| `certificates/` | Certificate list shown on the About page. |
+| `cv/` | CV download links and the CV menu. |
+
+`ContactForm.tsx` sits at the top level of `components/`.
 
 Components are imported directly from their implementation paths. The repository does not currently use barrel (`index.ts`) exports.
 
@@ -199,6 +226,11 @@ Observable responsibilities include:
 - Heading extraction.
 - Slug generation.
 - Structured data generation.
+- Blog and TIL loading (`lib/blog.ts`, `lib/til.ts`).
+- Frontmatter validation (`lib/content-schemas.ts`).
+- Open Graph card generation (`lib/og-card.tsx`).
+- Contact form rate limiting (`lib/contact-rate-limit.ts`).
+- Checking MDX component attributes at build time (`lib/mdx-literal-props.ts`).
 - Supporting utility functions.
 
 The current implementation includes a temporary compatibility function (`getCaseStudyBySlug`) retained to support existing consumers during an incremental migration.
@@ -215,8 +247,10 @@ The current implementation includes:
 - Open Graph images.
 - Featured case study images.
 - Supporting images referenced by MDX content.
+- CV files in four formats (`public/cv/`).
+- Certificate PDFs (`public/certificates/`).
 
-Each published case study currently reuses a single image for both featured display and Open Graph metadata.
+Four of the six published case studies set an `ogImage` that is the same file as their featured image. The other two case studies, and the blog articles, use the image generated by their route's `opengraph-image.tsx`.
 
 ## Documentation
 
@@ -283,7 +317,12 @@ The current application implements the following primary routes.
 | `/` | Portfolio homepage. |
 | `/work` | Lists published case studies. |
 | `/work/[slug]` | Displays an individual case study. |
+| `/blog` | Lists published blog articles. |
+| `/blog/[slug]` | Displays an individual blog article. |
+| `/til` | Lists TIL notes. |
+| `/til/[slug]` | Displays an individual TIL note. |
 | `/about` | About page. |
+| `/experience` | Experience page. |
 | `/contact` | Contact page. |
 
 Supporting application routes are implemented using the Next.js Metadata API.
@@ -292,6 +331,7 @@ Supporting application routes are implemented using the Next.js Metadata API.
 |--------|---------|
 | `robots.ts` | Generates `robots.txt`. |
 | `sitemap.ts` | Generates `sitemap.xml`. |
+| `opengraph-image.tsx` | Generates Open Graph images for case study and blog pages. |
 
 ## Shared Layout
 
@@ -380,7 +420,17 @@ The current application architecture exhibits the following characteristics.
 
 The portfolio uses a repository-managed content architecture.
 
-Long-form content is authored as MDX files stored within the `content/` directory. Published case studies are discovered from the local file system, transformed into application data structures, and rendered through the shared MDX rendering pipeline.
+Long-form content is authored as MDX files stored within the `content/` directory. Published case studies, blog articles, and TIL notes are discovered from the local file system, validated, transformed into application data structures, and rendered through the shared MDX rendering pipeline.
+
+Each collection has its own content directory, loader, and frontmatter schema.
+
+| Collection | Content Directory | Loader | Frontmatter Schema |
+|------------|-------------------|--------|--------------------|
+| Case studies | `content/case-studies/` | `lib/mdx.ts`, `lib/case-studies.ts` | `caseStudyFrontmatterSchema` |
+| Blog | `content/blog/` | `lib/blog.ts` | `blogFrontmatterSchema` |
+| TIL | `content/til/` | `lib/til.ts` | `tilFrontmatterSchema` |
+
+The rest of this section describes case studies. Blog articles and TIL notes follow the same pattern.
 
 No external content management system or database is used for published content.
 
@@ -398,16 +448,24 @@ Frontmatter provides metadata used throughout the application, including page ge
 Observable frontmatter fields include:
 
 - Title
+- Slug
 - Summary
-- Category
+- Published
+- Featured
+- Featured Order
 - Date
 - Year
+- Client
+- Clinical Setting
+- Role
+- Category
+- Tags
+- Repository
+- Demo
 - Status
 - Reading Time
-- Tags
 - Featured Image
 - Open Graph Image
-- Publication Status
 
 ## Content Discovery
 
@@ -436,6 +494,8 @@ Application Routes
 
 Content is read directly from the repository and parsed using `gray-matter`.
 
+Parsed frontmatter is validated against the collection's Zod schema. An invalid file, or a case study whose `slug` does not match its filename, throws an error and fails the build.
+
 Published case studies are transformed into application models before being consumed by route components.
 
 The content layer currently includes a temporary compatibility function (`getCaseStudyBySlug`) alongside the newer published-case-study retrieval functions.
@@ -456,7 +516,10 @@ The implementation provides custom component mappings for supported MDX elements
 Observable custom components include:
 
 - Callout
+- CaseSummary
+- DataTable
 - Figure
+- FlowDiagram
 - MetricCard
 - MetricGrid
 
@@ -465,6 +528,8 @@ These components allow structured visual elements to be embedded directly within
 The repository does not use the `@next/mdx` integration.
 
 MDX compilation is performed through the runtime rendering pipeline.
+
+`DataTable`, `FlowDiagram`, and `MetricGrid` may receive attribute expressions that are plain data, such as arrays and objects. The remark plugin in `lib/mdx-literal-props.ts` fails the build if any other expression is used. Other components keep `next-mdx-remote`'s default of stripping attribute expressions.
 
 ## Heading Processing
 
@@ -497,7 +562,7 @@ Observable integrations include:
 - Reading time display.
 - Technology tag display.
 
-Featured images and Open Graph images currently reference the same asset for each published case study.
+Four of the six published case studies use the same asset as their featured image and Open Graph image. Case studies without an `ogImage` use a generated Open Graph image.
 
 ## Observable Characteristics
 
@@ -539,6 +604,8 @@ The `components/` directory is organized into the following domains.
 | `case-study/` | Components supporting case study pages and related presentation. |
 | `mdx/` | Components available within MDX content. |
 | `reading/` | Reading experience enhancements including reading progress and table of contents. |
+| `certificates/` | Certificate list shown on the About page. |
+| `cv/` | CV download links and the CV menu. |
 
 Each domain provides components with a clearly scoped responsibility while remaining reusable within that domain.
 
@@ -563,7 +630,10 @@ MDX documents are extended through custom React component mappings implemented b
 The current implementation exposes the following custom MDX components:
 
 - `Callout`
+- `CaseSummary`
+- `DataTable`
 - `Figure`
+- `FlowDiagram`
 - `MetricCard`
 - `MetricGrid`
 
@@ -579,6 +649,8 @@ Observable reading components include:
 - Table of Contents
 
 These components consume processed content metadata rather than implementing content parsing directly.
+
+They are used on case study pages only. Blog and TIL pages render MDX content without them.
 
 ## Component Relationships
 
@@ -814,7 +886,7 @@ Static Route Generation
 HTML Output
 ```
 
-Each published case study is rendered as an individual static page.
+Each published case study is rendered as an individual static page. Blog articles and TIL notes are generated the same way, and each detail route sets `dynamicParams = false`.
 
 Routes not returned by `generateStaticParams()` are not generated as part of the static build.
 
@@ -860,8 +932,18 @@ The repository currently includes:
 |--------|--------|
 | `robots.ts` | `robots.txt` |
 | `sitemap.ts` | XML sitemap |
+| `opengraph-image.tsx` | PNG Open Graph images for case study and blog pages |
 
 These routes are generated through framework handlers rather than static files.
+
+## Server Route
+
+`app/api/contact/route.ts` is the only route rendered on request. It exports `POST` only, rate-limits submissions by client IP through Upstash Redis, validates the fields, and sends accepted messages through Resend. Outside Production, `CONTACT_DRY_RUN=1` returns success without sending. Every page, including `/contact`, remains static.
+
+The route's behaviour and status codes are recorded in ADR-004. Its tests and the Preview smoke test are described in 09-Developer-Guide.md.
+
+> 🔗 **Related ADR**  
+> ADR-004 – Contact Form Server Route *(Accepted)*
 
 ## Rendering Components
 
@@ -885,7 +967,8 @@ These elements are assembled during page rendering through reusable components a
 
 The current rendering strategy exhibits the following characteristics.
 
-- Static generation for published case studies.
+- Static generation for published case studies, blog articles, and TIL notes.
+- One server route for contact form submissions.
 - Metadata generated per page.
 - Structured data generated alongside rendered pages.
 - Metadata Routes for search engine discovery.
@@ -941,8 +1024,7 @@ The current implementation loads the following Google Fonts:
 
 | Font | Primary Usage |
 |------|---------------|
-| DM Sans | Primary body text. |
-| DM Serif Display | Headings and display typography. |
+| DM Sans | Body text, headings, and display typography. |
 | IBM Plex Mono | Monospaced technical content. |
 
 Fonts are configured through `next/font/google` within the shared application layout.
@@ -1049,12 +1131,9 @@ The current implementation stores Open Graph images in:
 public/images/og/
 ```
 
-Each published case study currently references a single image for both:
+Four of the six published case studies set an `ogImage` in frontmatter, and each uses the same file as its featured image.
 
-- Featured page image.
-- Open Graph preview image.
-
-This reuse is an observable characteristic of the current implementation.
+When a case study or blog article sets no `ogImage`, the route's `opengraph-image.tsx` generates a 1200×630 PNG card at build time through `lib/og-card.tsx`. Two case studies and both blog articles use the generated card. TIL notes use the site's default image.
 
 ## Metadata Routes
 
@@ -1066,6 +1145,7 @@ The repository currently provides:
 |--------|--------|
 | `robots.ts` | Generates `robots.txt`. |
 | `sitemap.ts` | Generates `sitemap.xml`. |
+| `opengraph-image.tsx` | Generates Open Graph images for case study and blog pages. |
 
 These routes are generated through framework handlers rather than static files.
 
@@ -1112,7 +1192,7 @@ The current SEO architecture exhibits the following characteristics.
 - Metadata Routes for sitemap and robots generation.
 - Shared structured-data helper library.
 - Repository-managed Open Graph assets.
-- Shared Open Graph and featured image assets.
+- Static Open Graph images for four case studies and generated cards for the rest of the case studies and blog articles.
 - Unused `breadcrumbSchema` helper present in the repository.
 
 > 🔗 **Related ADR**  
@@ -1138,7 +1218,7 @@ The current implementation provides the following reader-facing features:
 | Heading Anchors | Provides stable heading identifiers for in-page navigation. |
 | Smooth Scrolling | Enables animated navigation between document sections. |
 
-These features are available on case study pages without requiring changes to the underlying MDX content.
+These features are available on case study pages without requiring changes to the underlying MDX content. Blog and TIL pages do not include them.
 
 ## Reading Architecture
 
@@ -1226,7 +1306,7 @@ These extension points are part of the implemented architecture and represent ex
 
 ## Content Extension
 
-The content pipeline is designed to discover published case studies from the repository.
+The content pipeline is designed to discover published case studies, blog articles, and TIL notes from the repository.
 
 Additional case studies can be introduced by adding new MDX documents that follow the established frontmatter structure.
 
@@ -1350,6 +1430,8 @@ These extension points are implemented within the current repository and do not 
 - 🔗 ADR-001 – Content Pipeline *(Accepted)*
 - 🔗 ADR-002 – Routing Strategy *(Accepted)*
 - 🔗 ADR-003 – Rendering Strategy *(Accepted)*
+- 🔗 ADR-004 – Contact Form Server Route *(Accepted)*
+- 🔗 ADR-005 – Additional Content Collections and Pages *(Accepted)*
 
 ---
 

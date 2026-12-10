@@ -5,7 +5,7 @@
 > Index of all Architecture Decision Records.
 
 **Handbook Version:** 1.0.0
-**Document Version:** 1.3.0
+**Document Version:** 1.3.1
 **Project Version:** 1.7.0
 **Status:** Reviewed
 **Last Updated:** 2026-12-10
@@ -265,8 +265,8 @@ The ADR Index does not summarize or reproduce architectural decisions. Individua
 | ADR-001 | Content Pipeline | Accepted | 2026-07-24 | 02-Architecture.md, 04-Case-Study-System.md, 05-SEO-System.md, 06-Reading-Experience.md |
 | ADR-002 | Routing Strategy | Accepted | 2026-07-24 | 02-Architecture.md |
 | ADR-003 | Rendering Strategy | Accepted | 2026-07-24 | 02-Architecture.md, 04-Case-Study-System.md, 05-SEO-System.md, 06-Reading-Experience.md |
-| ADR-004 | Contact Form Server Route | Accepted | 2026-12-10 | 07-Release-History.md, 09-Developer-Guide.md |
-| ADR-005 | Additional Content Collections and Pages | Accepted | 2026-12-10 | 07-Release-History.md |
+| ADR-004 | Contact Form Server Route | Accepted | 2026-12-10 | 02-Architecture.md, 07-Release-History.md, 09-Developer-Guide.md |
+| ADR-005 | Additional Content Collections and Pages | Accepted | 2026-12-10 | 02-Architecture.md, 04-Case-Study-System.md, 05-SEO-System.md, 06-Reading-Experience.md, 07-Release-History.md |
 
 All Architecture Decision Records are recorded with Accepted status, and each includes the Evidence section that 00-Handbook-Standards.md requires for Accepted ADRs. Each ADR also contains every section of the ADR template. ADR-001 to ADR-005 keep an Implementation Notes section and a short Decision summary at the top, which the template does not list.
 
@@ -341,15 +341,15 @@ These relationships reflect the architectural dependencies recorded within each 
 
 ## Handbook Relationships
 
-Each ADR lists its related handbook documents in its Related Documents section. No subsystem chapter references ADR-004 or ADR-005 yet; re-reviewing the chapters against v1.7.0 is RW-010.
+Each ADR lists its related handbook documents in its Related Documents section.
 
 | ADR | Related Documents |
 |-----|-------------------|
 | ADR-001 | 02-Architecture.md, 04-Case-Study-System.md, 05-SEO-System.md, 06-Reading-Experience.md |
 | ADR-002 | 02-Architecture.md |
 | ADR-003 | 02-Architecture.md, 04-Case-Study-System.md, 05-SEO-System.md, 06-Reading-Experience.md |
-| ADR-004 | 07-Release-History.md, 09-Developer-Guide.md |
-| ADR-005 | 07-Release-History.md |
+| ADR-004 | 02-Architecture.md, 07-Release-History.md, 09-Developer-Guide.md |
+| ADR-005 | 02-Architecture.md, 04-Case-Study-System.md, 05-SEO-System.md, 06-Reading-Experience.md, 07-Release-History.md |
 
 These relationships are maintained within the corresponding ADRs and reproduced by the Decision Log for governance purposes.
 
@@ -511,6 +511,7 @@ The Decision Log records the existence and lifecycle status of these Architectur
 
 | Version | Date | Changes |
 |---------|------|---------|
+| 1.3.1 | 2026-12-10 | Updated the Related Documents for ADR-004 and ADR-005 after the subsystem chapters were reviewed against v1.7.0 (RW-010). |
 | 1.3.0 | 2026-12-10 | ADR-001 to ADR-005 now contain every ADR template section. Updated the template section lists, the Related Documents columns to match each ADR's Related Documents section, and the governance notes. Completes RW-009. |
 | 1.2.0 | 2026-12-10 | ADR status recorded as Accepted instead of Implemented, matching the ADR Status values in 00-Handbook-Standards.md; status model and index tables updated. |
 | 1.1.0 | 2026-12-10 | Indexed ADR-004 (Contact Form Server Route) and ADR-005 (Additional Content Collections and Pages); updated ADR count, relationships and handbook relationships. |

@@ -3,8 +3,8 @@
 > Describes the implemented Search Engine Optimization (SEO) subsystem responsible for transforming and publishing application metadata for search engines and social platforms.
 
 **Handbook Version:** 1.0.0
-**Document Version:** 1.0.1
-**Project Version:** 1.6.0
+**Document Version:** 1.1.0
+**Project Version:** 1.7.0
 **Status:** Reviewed
 **Last Updated:** 2026-12-10
 
@@ -20,6 +20,8 @@ The SEO System forms a supporting application subsystem that consumes metadata f
 
 - Site-level metadata defined within the shared site configuration.
 - Case study metadata produced by the Case Study System.
+
+Blog articles and TIL notes supply page metadata from their own frontmatter through the same mechanisms. Where they differ from case studies, the differences are recorded in **Blog, TIL, and Other Pages**.
 
 These metadata sources are transformed and published through shared application components using the Next.js Metadata API, Schema.org JSON-LD, and Metadata Routes.
 
@@ -823,11 +825,9 @@ Observable image roles include:
 | Featured Image | Rendered within the page content. |
 | Open Graph Image | Published through Open Graph, Twitter metadata, and Article structured data. |
 
-The published case studies currently reference the same image asset for both fields.
+Four of the six published case studies set an `ogImage` in frontmatter, and each uses the same file as its featured image.
 
-This represents an observable implementation characteristic rather than a required architectural constraint.
-
-Future case studies may publish different assets while preserving the same metadata model.
+When a case study sets no `ogImage`, `app/work/[slug]/opengraph-image.tsx` generates a 1200×630 PNG card at build time from the title and category, using `lib/og-card.tsx`. Two case studies use the generated card.
 
 ---
 
@@ -911,7 +911,9 @@ The observable implementation includes:
 
 Case study entries are derived from the published content model supplied by the Case Study System.
 
-Only published case studies are included within the sitemap.
+The sitemap also lists `/about`, `/experience`, `/contact`, `/blog`, and `/til`, every published blog article, and every visible TIL note.
+
+Only published case studies and blog articles are included within the sitemap. TIL drafts are excluded from production builds.
 
 ---
 
@@ -952,7 +954,11 @@ The current implementation assigns last modified values according to route type.
 |--------|-------------------|
 | Home | Runtime date |
 | Work | Runtime date |
+| About, Experience, Contact | Runtime date |
+| Blog and TIL indexes | Runtime date |
 | Case Study | Published frontmatter date |
+| Blog Article | Frontmatter date |
+| TIL Note | Frontmatter date |
 
 This document records the implementation as observed and does not infer additional publication history beyond the available metadata.
 
@@ -1067,6 +1073,7 @@ The SEO System publishes outputs for two content scopes.
 |--------|-------------------|
 | Global | Site metadata, Person schema, WebSite schema, robots.txt, sitemap.xml |
 | Case Study | Page metadata, Article schema, Open Graph metadata, Twitter metadata |
+| Blog Article and TIL Note | Page metadata, Open Graph metadata, Twitter metadata (no Article schema) |
 
 This separation allows site-wide information and page-specific information to be published independently while maintaining a consistent metadata model.
 
@@ -1109,7 +1116,7 @@ The current Search Engine Outputs exhibit the following characteristics.
 
 The SEO System relies on application-level validation and shared metadata models to maintain consistent metadata publication.
 
-The current implementation does not implement a dedicated SEO validation subsystem. Instead, validation is achieved through typed metadata structures, centralized metadata sources, and shared publication components.
+The current implementation does not implement a dedicated SEO validation subsystem. Instead, validation is achieved through typed metadata structures, centralized metadata sources, shared publication components, and frontmatter schema validation.
 
 ## Validation Overview
 
@@ -1131,7 +1138,7 @@ Metadata Publication
 Published SEO Outputs
 ```
 
-The implementation emphasizes consistency through shared metadata models rather than runtime validation.
+The implementation emphasizes consistency through shared metadata models. Frontmatter for every content collection is also validated against a Zod schema in `lib/content-schemas.ts` when it is loaded, so a missing title, summary, or date fails the build before any metadata is published.
 
 ---
 
@@ -1175,6 +1182,8 @@ Observable publication outputs derive content from:
 
 ```text
 getPublishedCaseStudies()
+getPublishedBlogArticles()
+getVisibleTils()
 ```
 
 This filtering affects:
@@ -1183,7 +1192,7 @@ This filtering affects:
 - Page metadata.
 - XML sitemap generation.
 
-Unpublished case studies are not observed within these publication outputs.
+Unpublished case studies and blog articles are not observed within these publication outputs. TIL drafts appear outside production builds only.
 
 ---
 
@@ -1218,6 +1227,26 @@ The current validation model exhibits the following characteristics.
 
 > 🔗 **Related Documents**
 > 04-Case-Study-System.md
+
+# Blog, TIL, and Other Pages
+
+Version 1.7.0 added the blog and TIL collections (ADR-005) and the Experience page. These pages use the same Metadata API, global JSON-LD, and Metadata Routes as case studies. The differences are recorded below.
+
+| Page | Page Metadata | Open Graph Image | Page JSON-LD |
+|------|---------------|------------------|--------------|
+| Blog article (`/blog/[slug]`) | `generateMetadata()` from blog frontmatter, with a canonical URL. | `ogImage` from frontmatter if set; otherwise generated by `app/blog/[slug]/opengraph-image.tsx`. Both current articles use the generated card. | None |
+| TIL note (`/til/[slug]`) | `generateMetadata()` from TIL frontmatter, with a canonical URL. | The site default image. | None |
+| `/blog`, `/til` | Page `metadata` export with a canonical URL. | The site default image. | None |
+| `/about`, `/experience`, `/contact`, `/work` | Page `metadata` export with a canonical URL. | None published. See below. | None |
+
+Article structured data is published for case studies only. Every page receives the global Person and WebSite schemas from the root layout.
+
+`/about`, `/experience`, `/contact`, and `/work` each set an `openGraph` object without `images`. Next.js merges metadata shallowly, so a page's `openGraph` object replaces the root layout's, including its default image. In the build output of 2026-12-10, these four pages contain no `og:image` tag. They still publish `twitter:image`, because they do not set their own `twitter` object.
+
+`public/google90ae12d89c123026.html` is served as a static file for Google Search Console ownership verification.
+
+> 🔗 **Related ADR**
+> ADR-005 – Additional Content Collections and Pages *(Accepted)*
 
 # Extension Points
 
@@ -1339,6 +1368,7 @@ This chapter documents the observable implementation of the SEO System. Engineer
 |-----|--------------|
 | ADR-001 – Content Pipeline *(Accepted)* | Documents the architectural decisions governing content processing, metadata production, and the content publication pipeline consumed by the SEO System. |
 | ADR-003 – Rendering Strategy *(Accepted)* | Documents the rendering strategy that determines how metadata, structured data, Metadata Routes, and page outputs are published within the application. |
+| ADR-005 – Additional Content Collections and Pages *(Accepted)* | Records the blog and TIL collections whose metadata is described in Blog, TIL, and Other Pages. |
 
 This chapter intentionally references ADRs rather than repeating engineering rationale.
 
@@ -1370,6 +1400,7 @@ This chapter intentionally references related documents rather than duplicating 
 
 | Document Version | Handbook Version | Date | Author | Summary |
 |-----------------|------------------|------|--------|---------|
+| 1.1.0 | 1.0 | 2026-12-10 | Kevin Kirui | Reviewed against v1.7.0 (RW-010). Added Blog, TIL, and Other Pages, recording metadata, Open Graph images, and JSON-LD for the blog, TIL, and static pages, and the four pages that publish no `og:image`. Corrected the statement that every case study reuses one image for featured and Open Graph use, and recorded generated Open Graph cards. Extended the sitemap, `lastModified`, publication filtering, and output scope descriptions to blog and TIL. Recorded frontmatter schema validation and the Search Console verification file. Added ADR-005. |
 | 1.0.1 | 1.0 | 2026-12-10 | Kevin Kirui | ADR status labels changed from Implemented to Accepted to match the ADR Status values in 00-Handbook-Standards.md. No decision content changed. |
 | 1.0.0 | 1.0 | 2026-07-24 | Kevin Kirui | Initial implementation of the SEO System chapter. Documented metadata sources, metadata transformation, metadata publication, structured data, Open Graph and social metadata, Metadata Routes, search engine outputs, validation model, and observable extension points based on the implemented portfolio application. |
 
