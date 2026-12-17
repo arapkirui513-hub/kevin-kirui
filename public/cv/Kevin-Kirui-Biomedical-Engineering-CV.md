@@ -11,7 +11,7 @@ Biomedical Engineering graduate of Kenya Medical Training College (KMTC), with a
 ## Experience
 
 ### Biomedical Engineering Trainee (Supervised Clinical Placement)
-Kisii Teaching and Referral Hospital | Feb 2025 – Apr 2025
+Kisii Teaching and Referral Hospital | Mar 2025 – Apr 2025
 
 - Carried out preventive and corrective maintenance on clinical equipment under supervision.
 - Checked equipment records and test results for accuracy as part of device maintenance.

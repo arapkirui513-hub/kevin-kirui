@@ -19,7 +19,7 @@ FlyRank AI (remote) | Jul 2026 – Sep 2026
 - Completed a capstone project: an embeddable lead-capture widget platform with tenant isolation, rate limiting and provider fallback, with 33 of 33 automated tests passing.
 
 ### Biomedical Engineering Trainee (Supervised Clinical Placements)
-Kisii Teaching and Referral Hospital (Feb – Apr 2025), Kenyatta National Hospital (Sep – Nov 2022), Tenwek Hospital (Feb – Apr 2022) | 2022 – 2025
+Kisii Teaching and Referral Hospital (Mar – Apr 2025), Kenyatta National Hospital (Sep – Nov 2022), Tenwek Hospital (Feb – Apr 2022) | 2022 – 2025
 
 - Kisii: preventive and corrective maintenance on clinical equipment under supervision, including checking equipment records and test results for accuracy.
 - Kenyatta National Hospital: supervised maintenance work in the biomedical engineering department of Kenya's largest national referral hospital.
