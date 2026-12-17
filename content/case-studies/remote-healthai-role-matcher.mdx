@@ -35,7 +35,7 @@ ogImage: "/images/og/remote-healthai-role-matcher.jpg"
 
 <CaseSummary
   problem="Finding relevant remote healthcare AI roles meant repeatedly searching several job boards that describe similar roles in different terms, then deciding which ones deserved attention before they disappeared."
-  built="Designed and built the multi-source scraping, scoring, and ranking pipeline. It collects roles from six remote job platforms, classifies them with deterministic pattern matching, scores them with keyword rules and delivers prioritised outputs to Google Sheets and Telegram."
+  built="Designed and built the multi-source scraping, scoring, and ranking pipeline. It collects roles from six remote job platforms, classifies them with deterministic pattern matching, scores them with keyword rules and delivers prioritised outputs as CSV files and Google Sheets tabs."
   result="A captured run of the earlier three-source version processed 393 opportunities from 112 organisations."
   limits="Classification and scoring use deterministic pattern matching and keyword rules, not machine learning. The pipeline does not evaluate candidate qualifications or predict hiring outcomes."
 />
@@ -46,7 +46,7 @@ Remote HealthAI Role Matcher is a rule-based decision-support pipeline designed 
 
 The project addresses the challenge of navigating a fragmented remote job market by collecting opportunities from six remote job platforms, classifying them into domain-specific role categories, applying transparent relevance scoring, and progressively narrowing them into structured decision outputs for human review.
 
-Rather than functioning as a traditional job scraper, the pipeline transforms large volumes of job listings into increasingly actionable opportunities through a repeatable workflow of collection, processing, prioritisation, and automated delivery. Structured outputs are exported to Google Sheets and supported by Telegram notifications, creating a workflow that reduces manual effort while maintaining transparent decision logic.
+Rather than functioning as a traditional job scraper, the pipeline transforms large volumes of job listings into increasingly actionable opportunities through a repeatable workflow of collection, processing, prioritisation, and automated delivery. Structured outputs are exported as CSV files and synchronised to Google Sheets, creating a workflow that reduces manual effort while maintaining transparent decision logic.
 
 The project demonstrates workflow automation, rule-based decision support, structured data processing, and end-to-end information pipeline design. It illustrates how transparent processing and clearly documented decision rules can support efficient opportunity prioritisation without replacing human judgement.
 
@@ -54,7 +54,7 @@ The project demonstrates workflow automation, rule-based decision support, struc
 
 This project demonstrates a transparent, rule-based workflow for discovering and prioritising remote healthcare AI opportunities. It is designed to automate information gathering and opportunity prioritisation while ensuring that every processing decision remains explainable, reproducible, and open to inspection.
 
-The current implementation aggregates opportunities from six remote job platforms, classifies them into domain-specific role categories using deterministic pattern matching, applies rule-based relevance scoring, progressively prioritises opportunities for review, and delivers structured outputs through CSV exports, Google Sheets, and Telegram notifications.
+The current implementation aggregates opportunities from six remote job platforms, classifies them into domain-specific role categories using deterministic pattern matching, applies rule-based relevance scoring, progressively prioritises opportunities for review, and delivers structured outputs through CSV exports and Google Sheets.
 
 The pipeline is intended to support human decision-making rather than replace it. It does not evaluate candidate qualifications, predict hiring outcomes, or generate personalised recommendations. Instead, it applies transparent processing rules consistently across all collected opportunities, allowing users to understand how opportunities are classified and prioritised before making their own application decisions.
 
@@ -97,7 +97,7 @@ This project was designed around five objectives that together support a structu
 
 - **Prioritise actionable opportunities** by progressively narrowing large collections of job postings into scored datasets, shortlists, application-ready roles, and top-priority recommendations.
 
-- **Support repeatable workflows** by generating structured CSV outputs, synchronising results with Google Sheets, and delivering automated Telegram notifications for high-priority opportunities.
+- **Support repeatable workflows** by generating structured CSV outputs and synchronising the prioritised views to Google Sheets.
 
 - **Demonstrate transparent workflow automation** through a deterministic processing pipeline whose classification rules, scoring logic, and prioritisation decisions can be inspected, reproduced, and refined over time.
 
@@ -117,7 +117,7 @@ Rather than relying on a single ranking step, I designed the workflow to narrow 
 
 ### 3. Treat automation as workflow support
 
-I designed exports, Google Sheets synchronisation, and Telegram notifications as integral parts of the workflow rather than optional utilities. These delivery mechanisms ensure that prioritised opportunities move efficiently from data processing into everyday decision-making without requiring additional manual effort.
+I designed the CSV exports and Google Sheets synchronisation as integral parts of the workflow rather than optional utilities. These delivery mechanisms ensure that prioritised opportunities move efficiently from data processing into everyday decision-making without requiring additional manual effort.
 
 This approach allowed the project to evolve beyond a simple collection script into a structured workflow that combines transparent processing, progressive prioritisation, and automated delivery within a single repeatable pipeline.
 
@@ -163,7 +163,7 @@ This staged approach reduces manual review effort while preserving human judgeme
 
 ### 4. Automation and Delivery
 
-The automation component distributes prioritised outputs through structured CSV exports, Google Sheets synchronisation, and Telegram notifications. Separating delivery from processing allows the same prioritisation workflow to support multiple downstream destinations without changing the decision pipeline itself.
+The automation component distributes prioritised outputs through structured CSV exports and Google Sheets synchronisation. Separating delivery from processing allows the same prioritisation workflow to support multiple downstream destinations without changing the decision pipeline itself.
 
 ### 5. Reporting Outputs
 
@@ -219,7 +219,7 @@ Minimum score thresholds determine shortlist eligibility, while posting freshnes
 
 Following prioritisation, the pipeline automatically generates multiple workflow outputs.
 
-Structured CSV datasets are produced for downstream processing, synchronised with Google Sheets, and high-priority opportunities are delivered through Telegram notifications. In addition, the pipeline generates simple source-level and company-level summary reports that provide visibility into the processed dataset without influencing the prioritisation workflow itself.
+Structured CSV datasets are produced for downstream processing, and the prioritised views are synchronised with Google Sheets. In addition, the pipeline generates simple source-level and company-level summary reports that provide visibility into the processed dataset without influencing the prioritisation workflow itself.
 
 ## Results
 
@@ -251,7 +251,7 @@ The repository snapshot demonstrates the following operational outputs from a ca
 
 <MetricCard
   label="Workflow Delivery"
-  value="Google Sheets + Telegram"
+  value="CSV + Google Sheets"
   description="Automated delivery destinations"
 />
 
@@ -285,7 +285,6 @@ The implemented workflow provides:
 - Progressive opportunity prioritisation
 - Structured CSV output generation
 - Google Sheets synchronisation
-- Telegram notification delivery
 - Source and company summary reporting
 
 <Callout
