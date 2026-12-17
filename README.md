@@ -113,7 +113,7 @@ https://kevinkirui.engineer/work/maintenance-reporting-pipeline
 
 ### Remote HealthAI Role Matcher
 
-Collects remote healthcare AI roles from six job sources, classifies and scores them with deterministic rules, and delivers prioritised outputs to Google Sheets and Telegram.
+Collects remote healthcare AI roles from six job sources, classifies and scores them with deterministic rules, and delivers prioritised outputs as CSV files and Google Sheets tabs.
 
 https://kevinkirui.engineer/work/remote-healthai-role-matcher
 
