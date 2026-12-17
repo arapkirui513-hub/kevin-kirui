@@ -308,7 +308,7 @@ The portfolio connects healthcare operations, AI systems, product thinking, and 
 
 The portfolio repository contains:
 
-`week-07-evidence/`
+`docs/evidence/week-07/`
 
 The evidence package covers the site-hardening work completed during the Break Your Own Site assignment.
 
@@ -437,10 +437,10 @@ The final package is organized around these documents:
 docs/
 ├── FINAL-PACKAGE.md
 ├── RETROSPECTIVE.md
-└── HOURS-LOG.md
-
-week-07-evidence/
-└── Week 7 site-hardening evidence
+├── HOURS-LOG.md
+└── evidence/
+    └── week-07/
+        └── Week 7 site-hardening evidence
 
 Portfolio repository
 └── Engineering documentation and project links
