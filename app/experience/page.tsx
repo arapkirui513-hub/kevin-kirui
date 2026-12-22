@@ -37,61 +37,77 @@ export default function ExperiencePage() {
           divider="heartbeat"
         />
 
-        <ol className="mt-12 max-w-3xl space-y-12">
-          {experience.entries.map((entry) => (
-            <li key={entry.organisation}>
-              <h2 className="h3">{entry.organisation}</h2>
-              <p className="mt-1 text-sm font-medium text-ink">{entry.role}</p>
-              <p className="text-sm text-ink-muted">{entry.meta}</p>
+        <div className="mt-12 grid gap-12 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] lg:items-start lg:gap-14">
+          <ol className="space-y-6">
+            {experience.entries.map((entry) => (
+              <li
+                key={entry.organisation}
+                className="rounded-panel border border-line bg-card p-6 md:p-7"
+              >
+                <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+                  <h2 className="h3">{entry.organisation}</h2>
+                  <p className="font-mono text-xs text-ink-subtle">
+                    {entry.meta}
+                  </p>
+                </div>
 
-              <div className="mt-4 space-y-4 body">
-                {entry.paragraphs.map((paragraph) => (
-                  <p key={paragraph}>{paragraph}</p>
-                ))}
-              </div>
+                <p className="mt-1 text-sm font-medium text-brand">
+                  {entry.role}
+                </p>
 
-              {"links" in entry && entry.links && (
-                <div className="mt-4 flex flex-wrap gap-x-6 gap-y-2">
-                  {entry.links.map((link) => (
-                    <TextLink
-                      key={link.href}
-                      href={link.href}
-                      {...("external" in link && link.external
-                        ? { target: "_blank", rel: "noopener noreferrer" }
-                        : {})}
-                    >
-                      {link.label}
-                      {"external" in link && link.external && (
-                        <span className="sr-only"> (opens in a new tab)</span>
-                      )}
-                    </TextLink>
+                <div className="mt-4 space-y-4 body text-ink">
+                  {entry.paragraphs.map((paragraph) => (
+                    <p key={paragraph}>{paragraph}</p>
                   ))}
                 </div>
-              )}
-            </li>
-          ))}
-        </ol>
 
-        <div className="mt-16 max-w-3xl">
-          <h2 className="h3">Equipment I have worked on</h2>
-          <p className="mt-4 body">{experience.equipment}</p>
-          <p className="mt-4 text-sm text-ink-muted">
-            {experience.placementNote}
-          </p>
-        </div>
-
-        <div className="mt-16 max-w-3xl">
-          <h2 className="h3">Education</h2>
-          <ul className="mt-5 space-y-5">
-            {experience.education.map((item) => (
-              <li key={item.qualification}>
-                <p className="font-medium text-ink">{item.qualification}</p>
-                <p className="text-sm text-ink-muted">
-                  {item.institution} · {item.years}
-                </p>
+                {"links" in entry && entry.links && (
+                  <div className="mt-5 flex flex-wrap gap-x-6 gap-y-2 border-t border-line pt-4">
+                    {entry.links.map((link) => (
+                      <TextLink
+                        key={link.href}
+                        href={link.href}
+                        {...("external" in link && link.external
+                          ? { target: "_blank", rel: "noopener noreferrer" }
+                          : {})}
+                      >
+                        {link.label}
+                        {"external" in link && link.external && (
+                          <span className="sr-only"> (opens in a new tab)</span>
+                        )}
+                      </TextLink>
+                    ))}
+                  </div>
+                )}
               </li>
             ))}
-          </ul>
+          </ol>
+
+          <aside className="space-y-6 lg:sticky lg:top-28">
+            <div className="rounded-panel border border-line bg-card p-6 md:p-7">
+              <h2 className="h3">Education</h2>
+              <ul className="mt-5 space-y-5">
+                {experience.education.map((item) => (
+                  <li key={item.qualification}>
+                    <p className="font-medium text-ink">{item.qualification}</p>
+                    <p className="mt-0.5 text-sm text-ink-muted">
+                      {item.institution} · {item.years}
+                    </p>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="rounded-panel border border-line bg-card p-6 md:p-7">
+              <h2 className="h3">Equipment I have worked on</h2>
+              <p className="mt-4 text-sm leading-relaxed text-ink">
+                {experience.equipment}
+              </p>
+              <p className="mt-4 border-t border-line pt-4 text-xs leading-relaxed text-ink-muted">
+                {experience.placementNote}
+              </p>
+            </div>
+          </aside>
         </div>
       </Container>
     </Section>

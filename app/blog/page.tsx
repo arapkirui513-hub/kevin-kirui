@@ -60,15 +60,23 @@ export default function BlogPage() {
           </p>
 
           {showTilLink ? (
-            <p className="mt-6 font-mono text-sm opacity-75">
-              Short notes:{" "}
+            <nav
+              aria-label="Writing sections"
+              className="mt-7 inline-flex items-center gap-1 rounded-full border border-line bg-card p-1 shadow-[0_1px_2px_rgb(13_14_17/0.04)]"
+            >
+              <span
+                aria-current="page"
+                className="rounded-full bg-ink px-4 py-1.5 text-sm font-medium text-canvas"
+              >
+                Articles
+              </span>
               <Link
                 href="/til"
-                className="underline underline-offset-4 transition-opacity hover:opacity-70"
+                className="rounded-full px-4 py-1.5 text-sm font-medium text-ink-muted transition-colors duration-200 hover:bg-card-strong hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
               >
-                Today I Learned →
+                Today I Learned
               </Link>
-            </p>
+            </nav>
           ) : null}
         </div>
 

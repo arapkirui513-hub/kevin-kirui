@@ -61,7 +61,21 @@ export default function AboutPage() {
           </p>
 
           <p>
-            My clearest example is the Clinical Workflow Signal Audit. It measures how long an ICU warning takes to reach someone who can act on it, sorts warnings by how quickly they need a response, and shows where they get stuck. It runs on simulated data, not a real hospital. The Kenya Health Facilities Dashboard does the same at county level. It brings together public records for 10,483 health facilities across all 47 counties, so gaps between counties show up, such as the difference in facility density between Mandera and Nyeri. Other software can look up the same data through its public API.
+            My clearest example is the{" "}
+            <Link
+              href="/work/clinical-workflow-signal-audit"
+              className="underline underline-offset-4"
+            >
+              Clinical Workflow Signal Audit
+            </Link>
+            . It measures how long an ICU warning takes to reach someone who can act on it, sorts warnings by how quickly they need a response, and shows where they get stuck. It runs on simulated data, not a real hospital. The{" "}
+            <Link
+              href="/work/kenya-health-dashboard"
+              className="underline underline-offset-4"
+            >
+              Kenya Health Facilities Dashboard
+            </Link>{" "}
+            does the same at county level. It brings together public records for 10,483 health facilities across all 47 counties, so gaps between counties show up, such as the difference in facility density between Mandera and Nyeri. Other software can look up the same data through its public API.
           </p>
 
           <p>
@@ -73,6 +87,7 @@ export default function AboutPage() {
             <Link href="/blog/keeping-hospital-equipment-in-service" className="underline underline-offset-4">
               When a Medical Device Breaks, Where Does the Workflow Break?
             </Link>
+            .
           </p>
 
           <p>
@@ -87,10 +102,7 @@ export default function AboutPage() {
             >
               biomedical engineering CV (PDF)
             </a>{" "}
-            has the details, and I wrote about equipment fault workflows in{" "}
-            <Link href="/blog/keeping-hospital-equipment-in-service" className="underline underline-offset-4">
-              When a Medical Device Breaks, Where Does the Workflow Break?
-            </Link>
+            has the full placement and equipment breakdown.
           </p>
 
           <div className="pt-4">
@@ -100,12 +112,12 @@ export default function AboutPage() {
           </div>
         </div>
 
-        <div className="mt-16 max-w-3xl">
+        <div className="mt-16 max-w-4xl">
           <h2 className="h3">CV</h2>
           <CvDownloads className="mt-5" />
         </div>
 
-        <div className="mt-16 max-w-3xl">
+        <div className="mt-16 max-w-4xl">
           <h2 className="h3">Certificates</h2>
           <Certificates className="mt-5" />
         </div>

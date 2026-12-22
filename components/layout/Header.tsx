@@ -2,6 +2,7 @@ import Link from "next/link";
 
 import { Container } from "@/components/ui/Container";
 import { SocialIcons } from "@/components/ui/SocialIcons";
+import { MobileNav } from "@/components/layout/MobileNav";
 import { NavPill } from "@/components/layout/NavPill";
 import { site } from "@/data/site";
 
@@ -15,11 +16,10 @@ export function Header() {
         Skip to main content
       </a>
 
-      {/* Sticky from md up only; on phones the two-row header scrolls away. */}
-      <header className="relative z-50 border-b md:sticky md:top-0 border-line/60 bg-canvas/70 backdrop-blur-md">
-        {/* Mobile: name + icons on one row, pill on its own row below.
+      <header className="sticky top-0 z-50 border-b border-line/60 bg-canvas/80 backdrop-blur-md">
+        {/* Mobile: name on left, icons + menu button on right.
             md and up: name | centred pill | icons. */}
-        <Container className="grid grid-cols-[1fr_auto] items-center gap-x-4 gap-y-3 py-3 md:grid-cols-[1fr_auto_1fr] md:py-4">
+        <Container className="grid grid-cols-[1fr_auto] items-center gap-x-4 py-3 md:grid-cols-[1fr_auto_1fr] md:py-4">
           <Link
             href="/"
             className="justify-self-start rounded-full font-display text-lg font-semibold tracking-tight text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
@@ -27,9 +27,12 @@ export function Header() {
             {site.name}
           </Link>
 
-          <NavPill className="col-span-2 row-start-2 justify-self-center md:col-span-1 md:col-start-2 md:row-start-1" />
+          <NavPill className="md:col-start-2 md:row-start-1 md:justify-self-center" />
 
-          <SocialIcons className="justify-self-end md:col-start-3 md:row-start-1" />
+          <div className="flex items-center gap-1.5 justify-self-end md:col-start-3 md:row-start-1">
+            <SocialIcons />
+            <MobileNav />
+          </div>
         </Container>
       </header>
     </>

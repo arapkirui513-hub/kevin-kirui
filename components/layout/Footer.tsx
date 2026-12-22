@@ -229,14 +229,35 @@ export function Footer() {
               </span>
             </a>
 
-            {/* Social links */}
-            <nav aria-label="Social links">
-              <ul className="flex gap-6 text-sm">
+            {/* Footer navigation & social links */}
+            <nav aria-label="Footer navigation">
+              <ul className="flex flex-wrap gap-x-6 gap-y-2 text-sm text-ink-muted">
+                <li>
+                  <Link href="/work" className="transition-colors hover:text-ink">
+                    Projects
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/blog" className="transition-colors hover:text-ink">
+                    Blog
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/til" className="transition-colors hover:text-ink">
+                    TIL
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/contact" className="transition-colors hover:text-ink">
+                    Contact
+                  </Link>
+                </li>
                 <li>
                   <Link
                     href={socialLinks.github}
                     target="_blank"
                     rel="noopener noreferrer"
+                    className="transition-colors hover:text-ink"
                   >
                     GitHub
                   </Link>
@@ -247,6 +268,7 @@ export function Footer() {
                     href={socialLinks.linkedin}
                     target="_blank"
                     rel="noopener noreferrer"
+                    className="transition-colors hover:text-ink"
                   >
                     LinkedIn
                   </Link>

@@ -37,9 +37,15 @@ export default function ContactPage() {
           description="I work with founders and Heads of Product at early-stage health-tech companies who need clinical workflows translated into specs their engineering team can build from. If that's the kind of problem you're facing, I'd like to hear from you."
         />
 
-        <div className="mt-10 max-w-3xl rounded-panel border border-line bg-card p-7 md:p-8">
-          <h2 className="h3">Available now</h2>
-          <p className="mt-3 body">
+        <div className="mt-10 rounded-panel border border-line bg-card p-6 md:flex md:items-center md:justify-between md:gap-8 md:p-7">
+          <div className="flex items-center gap-3">
+            <span
+              aria-hidden="true"
+              className="h-2.5 w-2.5 shrink-0 rounded-full bg-emerald-600 ring-4 ring-emerald-500/20"
+            />
+            <h2 className="h3 whitespace-nowrap">Available now</h2>
+          </div>
+          <p className="mt-3 body text-ink-muted md:mt-0 md:max-w-2xl">
             Open to full-time roles in healthcare AI, backend and data
             engineering, and biomedical engineering. Based in Nairobi, open to
             remote work and contracts.
