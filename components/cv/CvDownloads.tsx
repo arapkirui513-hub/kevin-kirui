@@ -31,14 +31,14 @@ export function CvDownloads({
 
           <ul
             aria-labelledby={`cv-${cv.id}`}
-            className="mt-3 flex flex-wrap gap-2"
+            className="mt-3 flex flex-wrap gap-1.5"
           >
             {cvFiles(cv.base).map((file) => (
               <li key={file.ext}>
                 <a
                   href={file.href}
                   download={file.filename}
-                  className="inline-flex min-h-10 items-center rounded-full border border-line-strong px-3.5 text-sm font-medium text-ink transition-colors duration-200 hover:border-brand hover:text-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-canvas"
+                  className="inline-flex min-h-9 items-center whitespace-nowrap rounded-full border border-line-strong px-3 text-[0.8125rem] font-medium text-ink transition-colors duration-200 hover:border-brand hover:text-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-canvas"
                 >
                   {file.label}
                   <span className="sr-only">, {cv.title}</span>

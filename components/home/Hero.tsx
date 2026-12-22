@@ -3,16 +3,23 @@ import Image from "next/image";
 import Section from "@/components/ui/Section";
 import { Container } from "@/components/ui/Container";
 import { Button } from "@/components/ui/Button";
+import { TextLink } from "@/components/ui/TextLink";
 import { CvMenu } from "@/components/cv/CvMenu";
 
 import { home } from "@/data/home";
 import { site } from "@/data/site";
 
+const proofMetrics = [
+  { value: "36.0 min", label: "Median signal-to-action" },
+  { value: "35.8%", label: "Met response target" },
+  { value: "500", label: "Synthetic ICU events" },
+] as const;
+
 export function Hero() {
   return (
     <Section
       spacing="spacious"
-      className="pt-20 md:pt-28"
+      className="pt-16 md:pt-24"
     >
       <Container>
         <div className="mx-auto flex max-w-3xl flex-col items-center text-center">
@@ -47,9 +54,31 @@ export function Hero() {
             <CvMenu />
           </div>
 
-          <div className="mt-12 max-w-xl space-y-2 text-sm leading-relaxed text-ink-muted">
-            <p>{home.hero.proof}</p>
-            <p>{home.hero.credibility}</p>
+          <div className="mt-12 w-full max-w-2xl rounded-panel border border-line bg-card p-5 text-left shadow-[0_1px_2px_rgb(13_14_17/0.04)] sm:p-6">
+            <dl className="grid grid-cols-1 gap-4 border-b border-line pb-4 sm:grid-cols-3">
+              {proofMetrics.map((metric) => (
+                <div key={metric.label}>
+                  <dt className="text-xs font-medium text-ink-subtle">
+                    {metric.label}
+                  </dt>
+                  <dd className="mt-1 font-mono text-xl font-semibold tracking-tight text-ink">
+                    {metric.value}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+
+            <div className="mt-4 space-y-2 text-sm leading-relaxed text-ink-muted">
+              <p>{home.hero.proof}</p>
+              <p className="text-ink">{home.hero.credibility}</p>
+            </div>
+
+            <TextLink
+              href="/work/clinical-workflow-signal-audit"
+              className="mt-4"
+            >
+              Inspect the ICU signal audit
+            </TextLink>
           </div>
         </div>
       </Container>

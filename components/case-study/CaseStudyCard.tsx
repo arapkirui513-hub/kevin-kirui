@@ -23,6 +23,7 @@ export function CaseStudyCard({ project }: CaseStudyCardProps) {
       <Link
         href={href}
         tabIndex={-1}
+        aria-hidden="true"
         className="block aspect-[16/9] overflow-hidden border-b border-line bg-card-strong"
         style={{ backgroundColor: image.background }}
       >

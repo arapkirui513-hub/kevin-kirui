@@ -45,7 +45,7 @@ export function ProjectBlock({ project }: ProjectBlockProps) {
     },
     {
       term: "Result",
-      value: copy?.summary,
+      value: copy?.result ?? copy?.summary,
       todo: "TODO: add to project-copy.ts",
       show: copy?.measuredResult === true,
     },
@@ -56,17 +56,17 @@ export function ProjectBlock({ project }: ProjectBlockProps) {
       <Link
         href={href}
         tabIndex={-1}
-        className="group block overflow-hidden rounded-panel border border-line bg-card-strong shadow-[0_1px_2px_rgb(13_14_17/0.04),0_12px_32px_-16px_rgb(13_14_17/0.18)]"
+        aria-hidden="true"
+        className="group flex aspect-[16/10] items-center justify-center overflow-hidden rounded-panel border border-line bg-card-strong shadow-[0_1px_2px_rgb(13_14_17/0.04),0_12px_32px_-16px_rgb(13_14_17/0.18)]"
         style={{ backgroundColor: image.background }}
       >
-        {/* Height cap keeps square images from towering over the text. */}
         <Image
           src={image.src}
           alt={copy?.imageAlt ?? project.title}
           width={image.width}
           height={image.height}
           sizes="(min-width: 1024px) 34rem, 100vw"
-          className="mx-auto h-auto max-h-[26rem] w-auto max-w-full transition-transform duration-500 ease-out group-hover:scale-[1.02] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+          className="h-full w-full object-contain transition-transform duration-500 ease-out group-hover:scale-[1.02] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
         />
       </Link>
 
@@ -79,6 +79,19 @@ export function ProjectBlock({ project }: ProjectBlockProps) {
         </div>
 
         <h3 className="h3 mt-3 md:text-[1.625rem]">{project.title}</h3>
+
+        {copy?.highlights && copy.highlights.length > 0 && (
+          <ul className="mt-4 flex flex-wrap gap-2">
+            {copy.highlights.map((item) => (
+              <li
+                key={item}
+                className="rounded-full border border-line bg-card px-3 py-1 font-mono text-xs font-medium text-ink"
+              >
+                {item}
+              </li>
+            ))}
+          </ul>
+        )}
 
         <dl className="mt-6 space-y-5">
           {fields.map((field) => {
