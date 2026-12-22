@@ -52,6 +52,9 @@ export const home = {
       "AI that supports, not replaces, human judgment",
     ],
 
+    direction:
+      "Long term, I am building toward Clinical Systems Architect work—designing predictive maintenance pipelines and reliable clinical infrastructure for hospitals and health-tech teams.",
+
     cta: {
       label: "Learn More About Me",
       href: "/about",

@@ -13,7 +13,22 @@ import { CvDownloads } from "@/components/cv/CvDownloads";
 import { Certificates } from "@/components/certificates/Certificates";
 
 const description =
-  "About Kevin Kirui, a Healthcare AI Product Systems Specialist working across clinical workflows, healthcare operations, and AI systems.";
+  "About Kevin Kirui, a Healthcare AI Product Systems Specialist building toward Clinical Systems Architect work across clinical workflows, predictive hospital maintenance, and smart clinical infrastructure.";
+
+const directionPillars = [
+  {
+    title: "Smart clinical infrastructure",
+    body: "Connecting medical device logs, maintenance records, and FHIR-based clinical data into clean, auditable operational pipelines rather than scattered spreadsheets and paper forms.",
+  },
+  {
+    title: "Predictive hospital maintenance",
+    body: "Helping biomedical engineering teams move from reacting to sudden breakdowns toward spotting repeat failures, overdue preventive maintenance, and equipment downtime risk early.",
+  },
+  {
+    title: "Reliable clinical alert workflows",
+    body: "Building escalation and triage systems where critical warnings carry clear context, reach the right person on time, and leave a measurable trail from signal to action.",
+  },
+] as const;
 
 export const metadata: Metadata = {
   title: "About",
@@ -46,71 +61,110 @@ export default function AboutPage() {
             as="h1"
             eyebrow="About"
             title="Healthcare AI Product Systems Specialist"
-            description="I find where hospital work slows down, such as a fault report missing details or a warning that waits too long, and turn it into software a team can build."
+            description="I trace where hospital work slows down—from vague equipment fault reports to clinical warnings that wait too long—and turn those gaps into structured software."
             divider="heartbeat"
           />
         </div>
 
         <div className="mt-12 max-w-3xl space-y-6 body">
           <p>
-            I look at how information moves between people in a hospital: who reports a problem, who receives it and what they need to act. Then I write that down clearly enough for software engineers to build from it.
+            My foundation is biomedical engineering. I earned a Diploma in Biomedical Engineering (Upgrading) from Kenya Medical Training College (KMTC), with supervised placements at Tenwek Hospital, Kenyatta National Hospital, and Kisii Teaching and Referral Hospital. Working hands-on with patient monitors, ventilators, infusion pumps, and mobile X-ray units taught me to look past the device itself and find the exact handoff where a hospital process breaks down.
           </p>
 
           <p>
-            My foundation is biomedical engineering. I trained at Kenya Medical Training College (KMTC), with supervised placements at Tenwek Hospital, Kenyatta National Hospital and Kisii Teaching and Referral Hospital, where I carried out preventive maintenance, fault-finding and maintenance record checks on equipment from patient monitors and ventilators to mobile X-ray units. That work taught me to look for the exact step where a process breaks down.
+            To build software for those problems, I trained in backend and AI engineering—most recently as a Backend AI Engineering Intern at FlyRank AI—building APIs, data pipelines, and bounded AI workflows in Python, FastAPI, Node.js, and PostgreSQL.
           </p>
 
           <p>
-            My clearest example is the{" "}
+            My projects put that bridge to work. The{" "}
             <Link
               href="/work/clinical-workflow-signal-audit"
               className="underline underline-offset-4"
             >
               Clinical Workflow Signal Audit
-            </Link>
-            . It measures how long an ICU warning takes to reach someone who can act on it, sorts warnings by how quickly they need a response, and shows where they get stuck. It runs on simulated data, not a real hospital. The{" "}
+            </Link>{" "}
+            measures how long ICU warnings take to reach action and where escalations stall (using simulated data, not a real hospital). The{" "}
             <Link
               href="/work/kenya-health-dashboard"
               className="underline underline-offset-4"
             >
               Kenya Health Facilities Dashboard
             </Link>{" "}
-            does the same at county level. It brings together public records for 10,483 health facilities across all 47 counties, so gaps between counties show up, such as the difference in facility density between Mandera and Nyeri. Other software can look up the same data through its public API.
-          </p>
-
-          <p>
-            Hospital operations have the same problem. When a medical device breaks, much of the delay sits in the handoffs around it: how the fault is reported, what the technician knows before starting, and whether the ward hears that the device is back in service.{" "}
-            <Link href="/work/maintenance-triage" className="underline underline-offset-4">
+            brings together public records for 10,483 facilities across all 47 counties to surface regional gaps and expose a public API. And{" "}
+            <Link
+              href="/work/maintenance-triage"
+              className="underline underline-offset-4"
+            >
               Maintenance Triage
             </Link>{" "}
-            is a prototype that turns a free-text fault report into the details a technician needs before starting. It has not been used in a hospital. I wrote about this workflow in{" "}
-            <Link href="/blog/keeping-hospital-equipment-in-service" className="underline underline-offset-4">
+            is a prototype that turns free-text fault reports into the structured details a technician needs before starting—a workflow I also broke down in{" "}
+            <Link
+              href="/blog/keeping-hospital-equipment-in-service"
+              className="underline underline-offset-4"
+            >
               When a Medical Device Breaks, Where Does the Workflow Break?
             </Link>
             .
           </p>
+        </div>
 
-          <p>
-            I want to work with health-tech startups, and with hospitals in Kenya that want their equipment and information to flow better. I can work between the clinical team and the engineers, and hand the engineers something they can build.
+        <section
+          aria-labelledby="where-im-heading"
+          className="mt-16 max-w-4xl rounded-panel border border-line bg-card p-7 md:p-9"
+        >
+          <p className="label">Direction</p>
+          <h2 id="where-im-heading" className="h2 mt-3">
+            Where I&apos;m heading
+          </h2>
+
+          <p className="mt-4 max-w-3xl body text-ink">
+            My goal is to grow into a{" "}
+            <strong className="font-semibold text-ink">
+              Clinical Systems Architect
+            </strong>
+            —designing the software and data infrastructure that keeps hospital equipment reliable and clinical workflows moving without hidden handoff delays.
           </p>
 
-          <p>
-            If you run a hospital biomedical engineering team: I hold a Diploma in Biomedical Engineering (Upgrading) from Kenya Medical Training College (KMTC). On the supervised placements above, I carried out preventive maintenance, fault finding and maintenance record checks. At Tenwek I also helped organise refresher sessions for nurses on BP cuff selection and SpO2 cable handling and cleaning, and prepared a visual guide for them. My{" "}
+          <p className="mt-3 max-w-3xl body text-ink-muted">
+            Right now, I work between clinical operations and engineering by building tested prototypes and data pipelines. Over the next few years, I am working toward designing and leading production systems for health-tech teams and hospitals across three areas:
+          </p>
+
+          <ul className="mt-7 grid gap-4 md:grid-cols-3">
+            {directionPillars.map((pillar) => (
+              <li
+                key={pillar.title}
+                className="rounded-card border border-line bg-card-strong p-5"
+              >
+                <h3 className="text-base font-semibold text-ink">
+                  {pillar.title}
+                </h3>
+                <p className="mt-2 text-sm leading-relaxed text-ink-muted">
+                  {pillar.body}
+                </p>
+              </li>
+            ))}
+          </ul>
+
+          <div className="mt-8">
+            <Button href="/contact">Let&apos;s Talk</Button>
+          </div>
+        </section>
+
+        <aside className="mt-10 max-w-4xl rounded-card border border-line bg-card p-6 md:p-7">
+          <h2 className="text-base font-semibold text-ink">
+            For hospital biomedical engineering teams
+          </h2>
+          <p className="mt-2 text-sm leading-relaxed text-ink-muted">
+            During my supervised hospital placements, I carried out preventive maintenance, fault-finding, and maintenance record checks across ICU, theatre, radiology, and outpatient departments. At Tenwek Hospital, I also helped organise refresher sessions for nurses on blood pressure (BP) cuff selection and oxygen sensor (SpO2) cable handling and cleaning, along with a visual bedside guide. My{" "}
             <a
               href="/cv/Kevin-Kirui-Biomedical-Engineering-CV.pdf"
-              className="underline underline-offset-4"
+              className="font-medium text-ink underline underline-offset-4 hover:text-brand"
             >
               biomedical engineering CV (PDF)
             </a>{" "}
             has the full placement and equipment breakdown.
           </p>
-
-          <div className="pt-4">
-            <Button href="/contact">
-              Let&apos;s Talk
-            </Button>
-          </div>
-        </div>
+        </aside>
 
         <div className="mt-16 max-w-4xl">
           <h2 className="h3">CV</h2>
@@ -125,4 +179,3 @@ export default function AboutPage() {
     </Section>
   );
 }
-

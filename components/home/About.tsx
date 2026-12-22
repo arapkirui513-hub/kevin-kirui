@@ -34,6 +34,10 @@ export function About() {
               ))}
             </ul>
 
+            <p className="mt-7 border-l-2 border-brand/40 pl-4 text-sm leading-relaxed text-ink-muted">
+              {home.aboutPreview.direction}
+            </p>
+
             <TextLink
               href={home.aboutPreview.cta.href}
               className="mt-8"
