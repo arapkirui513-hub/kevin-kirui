@@ -2,11 +2,11 @@
 title: "Tests crashed because my Node version didn't match the project"
 date: "2026-12-08"
 tags: ["node", "testing", "tooling"]
-summary: "My Vitest test files crashed on load until I switched from Node 26 to the Node 24 the project requires."
+summary: "Running the project on Node 26 instead of the required Node 24 made automated tests crash before they even started."
 draft: false
 ---
 
-The project's `package.json` sets the Node version it needs:
+Every JavaScript project expects a specific version of Node.js. In this project, `package.json` specifies Node 24:
 
 ```json
 "engines": {
@@ -14,34 +14,30 @@ The project's `package.json` sets the Node version it needs:
 }
 ```
 
-I had Node 26 installed.
-
-npm showed an `EBADENGINE` warning. That warning was the clue: my Node version did not match the one in `engines`.
-
-Then the Vitest test files crashed on load.
+My machine was running Node 26 instead. When I installed packages, npm printed an `EBADENGINE` ("unsupported engine version") warning—and when I ran the Vitest automated test suite, the test files crashed on load before running a single test.
 
 ## The fix
 
-I switched to Node 24 with fnm:
+I switched to Node 24 using `fnm` (a Node.js version manager):
 
 ```bash
 fnm use 24
 node -v
 ```
 
-After that, the tests ran again: 21/21 passing.
+After switching versions, all 21 tests ran and passed cleanly.
 
 <FlowDiagram
   title="From warning to passing tests"
   direction="horizontal"
   steps={[
-    { label: "EBADENGINE warning", note: "Node 26, project needs 24.x" },
-    { label: "Tests crash", note: "Vitest files crash on load" },
-    { label: "Switch Node", note: "fnm use 24" },
+    { label: "Version warning", note: "npm flagged Node 26 vs required 24.x" },
+    { label: "Tests crash", note: "Vitest files crashed on load" },
+    { label: "Switch Node", note: "Switched to Node 24 with fnm" },
     { label: "Tests pass", note: "21/21 passing" },
   ]}
 />
 
 ## What I learned
 
-An `EBADENGINE` warning is worth reading. It told me about the version mismatch before the tests crashed.
+Install warnings like `EBADENGINE` are easy to skim past, but reading them right away saves debugging time—the warning pointed straight to the root cause before the tests even crashed.

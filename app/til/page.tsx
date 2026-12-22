@@ -3,6 +3,7 @@ import Link from "next/link";
 
 import { Container } from "@/components/ui/Container";
 import Section from "@/components/ui/Section";
+import { TextLink } from "@/components/ui/TextLink";
 import { site } from "@/data/site";
 import { socialMetadata } from "@/lib/page-metadata";
 import { getVisibleTils } from "@/lib/til";
@@ -39,9 +40,9 @@ export default function TilIndexPage() {
             Short notes.
           </h1>
 
-          <p className="mt-6 max-w-2xl text-lg leading-8 opacity-75">
-            Small things I learned while building, written down so I
-            remember them.
+          <p className="mt-6 max-w-2xl text-lg leading-8 text-ink-muted">
+            One-minute lessons from hospital workflows, data pipelines, and
+            backend engineering—written in plain language.
           </p>
 
           <nav
@@ -64,15 +65,17 @@ export default function TilIndexPage() {
         </div>
 
         {tils.length === 0 ? (
-          <p className="mt-16 border-t border-current/10 pt-8 opacity-75">
+          <p className="mt-16 border-t border-line pt-8 text-ink-muted">
             No notes yet. Check back soon.
           </p>
         ) : (
           <ol className="mt-16 grid max-w-3xl gap-0">
             {tils.map(({ slug, frontmatter }) => (
-              <li key={slug} className="border-t border-current/10 py-7">
-                <div className="flex flex-wrap items-center gap-3 font-mono text-xs uppercase tracking-[0.12em] opacity-60">
+              <li key={slug} className="border-t border-line py-7">
+                <div className="flex flex-wrap items-center gap-3 font-mono text-xs uppercase tracking-[0.12em] text-ink-subtle">
                   <time dateTime={frontmatter.date}>{frontmatter.date}</time>
+                  <span aria-hidden="true">·</span>
+                  <span>1 min read</span>
                   {frontmatter.draft ? (
                     <span className="rounded-full bg-lilac/60 px-2 py-0.5 text-ink">
                       Draft
@@ -83,26 +86,33 @@ export default function TilIndexPage() {
                 <h2 className="mt-3 text-xl font-semibold md:text-2xl">
                   <Link
                     href={`/til/${slug}`}
-                    className="transition-opacity hover:opacity-70"
+                    className="transition-colors hover:text-brand"
                   >
                     {frontmatter.title}
                   </Link>
                 </h2>
 
-                <p className="mt-3 leading-7 opacity-75">
+                <p className="mt-3 leading-7 text-ink-muted">
                   {frontmatter.summary}
                 </p>
 
-                <ul className="mt-4 flex flex-wrap gap-2" aria-label="Tags">
-                  {frontmatter.tags.map((tag) => (
-                    <li
-                      key={tag}
-                      className="rounded-full border border-current/10 px-3 py-1 font-mono text-xs opacity-70"
-                    >
-                      {tag}
-                    </li>
-                  ))}
-                </ul>
+                <div className="mt-4 flex flex-wrap items-center justify-between gap-4">
+                  <ul className="flex flex-wrap gap-2" aria-label="Tags">
+                    {frontmatter.tags.map((tag) => (
+                      <li
+                        key={tag}
+                        className="rounded-full border border-line bg-card px-3 py-1 font-mono text-xs text-ink-subtle"
+                      >
+                        {tag}
+                      </li>
+                    ))}
+                  </ul>
+
+                  <TextLink href={`/til/${slug}`}>
+                    Read note
+                    <span className="sr-only">: {frontmatter.title}</span>
+                  </TextLink>
+                </div>
               </li>
             ))}
           </ol>
