@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 
 import { MDXContent } from "@/components/mdx/MDXContent";
 import { Container } from "@/components/ui/Container";
 import Section from "@/components/ui/Section";
+import { TextLink } from "@/components/ui/TextLink";
 import {
   getPublishedBlogArticles,
   getPublishedBlogArticleBySlug,
@@ -91,21 +93,28 @@ export default async function BlogArticlePage({
     <Section spacing="spacious">
       <Container>
         <header className="mx-auto max-w-3xl">
-          <div className="font-mono text-xs uppercase tracking-[0.14em] opacity-60">
+          <Link
+            href="/blog"
+            className="font-mono text-xs uppercase tracking-[0.14em] text-ink-subtle transition-colors hover:text-ink"
+          >
+            ← Back to Articles
+          </Link>
+
+          <div className="mt-6 font-mono text-xs uppercase tracking-[0.14em] text-ink-subtle">
             {frontmatter.category} · {frontmatter.readingTime}
           </div>
 
-          <h1 className="mt-5 font-display text-4xl font-semibold tracking-tight leading-tight md:text-5xl">
+          <h1 className="mt-4 font-display text-4xl font-semibold tracking-tight leading-tight md:text-5xl">
             {frontmatter.title}
           </h1>
 
-          <p className="mt-6 text-lg leading-8 opacity-75">
+          <p className="mt-6 text-lg leading-8 text-ink-muted">
             {frontmatter.summary}
           </p>
 
           <time
             dateTime={frontmatter.date}
-            className="mt-6 block font-mono text-sm opacity-60"
+            className="mt-6 block font-mono text-sm text-ink-subtle"
           >
             {frontmatter.date}
           </time>
@@ -114,6 +123,16 @@ export default async function BlogArticlePage({
         <article className="mx-auto mt-14 max-w-3xl">
           <MDXContent source={content} />
         </article>
+
+        <nav
+          aria-label="Article navigation"
+          className="mx-auto mt-16 flex max-w-3xl flex-wrap items-center justify-between gap-4 border-t border-line pt-8"
+        >
+          <TextLink href="/blog" showArrow={false}>
+            ← All articles
+          </TextLink>
+          <TextLink href="/til">Browse Today I Learned</TextLink>
+        </nav>
       </Container>
     </Section>
   );

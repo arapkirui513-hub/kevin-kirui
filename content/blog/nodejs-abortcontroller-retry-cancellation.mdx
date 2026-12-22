@@ -1,7 +1,7 @@
 ---
 title: "When a Timeout Doesn't Cancel the Request: Fixing Cancellation Propagation in Node.js"
 slug: "nodejs-abortcontroller-retry-cancellation"
-summary: "How I traced a workflow deadline through an LLM request, retry layer, and backoff sleep, then used AbortController to propagate cancellation."
+summary: "When a backend request times out, the work underneath can keep retrying in the background. Here is how I fixed that in Node.js using AbortController."
 published: true
 date: "2026-10-06"
 category: "Backend Engineering"
@@ -17,11 +17,15 @@ readingTime: "8 min"
 
 A timeout can stop a workflow from waiting without stopping the work underneath it.
 
-While working on Biomedical Maintenance Triage, a backend service that turns unstructured hospital equipment maintenance reports into structured routing decisions, I traced a gap in the workflow's deadline handling.
+<Callout title="In plain English" variant="info">
+Imagine hanging up a phone call after waiting too long, only for an automated assistant to keep redialing in the background. In backend software, a timeout can tell the user "this took too long" without telling the AI request or retry loop to actually stop. This article walks through how I passed a single stop signal (`AbortController`) down through every layer so timed-out work stops cleanly.
+</Callout>
 
-Each workflow can involve a model request, transport retries, and a model-output repair step. The outer deadline could return a timeout response without communicating cancellation to those lower layers.
+While working on Biomedical Maintenance Triage—a backend service that turns unstructured hospital equipment maintenance reports into structured routing decisions—I found a gap in how the workflow handled deadlines.
 
-The problem was not simply the timeout. It was cancellation propagation.
+Each request can involve an AI model call, automatic retries on network hiccups, and a second call to repair malformed output. Previously, the overall deadline could return a timeout response without telling those lower layers to cancel.
+
+The problem was not just setting a timeout. It was passing the stop signal all the way down—known as **cancellation propagation**.
 
 <FlowDiagram
   title="Cancellation path after the fix"
@@ -64,9 +68,9 @@ This was an implementation-level failure mode, not a claim that I had observed a
 
 ## Propagating the deadline
 
-The deadline now creates an `AbortController` and passes its signal into the operation before starting it.
+To fix this, the deadline now creates an `AbortController`—JavaScript's built-in stop signal—and passes that signal into the operation before starting it.
 
-The important change was moving from an already-created promise to a promise factory:
+The key code change was passing a function (a "promise factory") that only starts the work once it receives the stop signal:
 
 ```js
 const controller = new AbortController();
@@ -120,11 +124,11 @@ If the signal is aborted when an attempt rejects, the wrapper throws a `Transpor
 
 This prevents the resulting error from being treated as an ordinary retryable transport failure.
 
-## Backoff also needs cancellation
+## Waiting between retries also needs cancellation
 
-Passing a signal to the model request addresses only part of the execution path.
+Passing a stop signal to the AI request only solves part of the problem.
 
-Between attempts, the retry layer waits:
+Between failed attempts, the retry layer pauses briefly before trying again (called a **backoff sleep**):
 
 ```text
 Attempt fails
@@ -144,44 +148,40 @@ The principle is straightforward:
 
 > Every asynchronous layer that can keep the operation alive needs a cancellation path.
 
-## What the tests cover
+## What the tests prove
 
-The commit adds three tests using Node's built-in test runner.
+To verify the fix, I added three automated tests using Node's built-in test runner:
 
-### 1. Ordinary timeout still retries
+### 1. Normal network timeouts still retry
 
-The first operation throws `APIConnectionTimeoutError` on its first attempt and succeeds on its second.
+**What it proves:** Adding cancellation did not break normal recovery from brief network hiccups.
 
-No cancellation signal is supplied. The assertions check that the result is `"ok"` and that two attempts occurred.
+The test simulates a single network timeout (`APIConnectionTimeoutError`) with no stop signal attached, then succeeds on the second try. It checks that two attempts ran and the final result is `"ok"`.
 
-This checks that introducing cancellation did not break the existing timeout-retry behavior.
+### 2. A stop signal immediately prevents retries
 
-### 2. Caller cancellation prevents retries
+**What it proves:** Once the overall deadline cancels the request, the retry wrapper will not try again.
 
-The second test simulates an aborted SDK call: the operation aborts the controller and throws `APIUserAbortError`.
-
-It checks that the wrapper rejects with a `TransportError` classified as `"cancelled"`, marks it non-retryable, and makes only one attempt:
+The test simulates an aborted AI call (`APIUserAbortError`) after the controller fires, and verifies that the wrapper throws a non-retryable `"cancelled"` error after a single attempt:
 
 ```js
 assert.equal(attempts, 1);
 ```
 
-This tests the retry wrapper's response to simulated cancellation. It does not make a live model request.
+This tests the retry logic locally using a simulated cancellation rather than calling a live AI model.
 
-### 3. Cancellation interrupts backoff
+### 3. Cancellation cuts short the retry wait timer
 
-The third operation throws a retryable timeout and enters backoff. The controller is then scheduled to abort after approximately 20 milliseconds.
+**What it proves:** If a deadline fires while the code is waiting to retry, it stops immediately instead of sitting idle until the timer finishes.
 
-For this test, the retry layer receives an injected abortable sleep based on Node's `node:timers/promises` API:
+The test triggers a 1,000-millisecond retry wait, then fires the stop signal after ~20 milliseconds using Node's abortable timer (`node:timers/promises`):
 
 ```js
 const realSleepFn = (ms, signal) =>
   timersSetTimeout(ms, undefined, { signal });
 ```
 
-The assertions check that cancellation is classified consistently, no second attempt starts, and execution finishes in less than 500 milliseconds rather than waiting out the expected 1,000-millisecond backoff.
-
-This exercises the retry wrapper with an abortable timer. It does not directly test the separate custom `sleep()` implementation used by default.
+It checks that no second attempt starts and execution wraps up in under 500 milliseconds instead of waiting the full second. (This exercises the retry wrapper with an abortable timer rather than the default custom `sleep()` helper directly.)
 
 ## Scope of the fix
 

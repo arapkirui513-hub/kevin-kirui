@@ -2,14 +2,12 @@
 title: "Cancellation should propagate through the whole system"
 date: "2026-12-10"
 tags: ["javascript", "nodejs", "backend-engineering"]
-summary: "Cancelling a request in the interface does not stop the work underneath unless the cancellation is passed down."
+summary: "Closing a page or hitting Cancel does not automatically stop background work unless you pass a stop signal down."
 draft: false
 ---
 
-In asynchronous applications, cancelling a request in the interface does not necessarily stop the operation underneath.
+When someone leaves a page or clicks Cancel while an app is loading data, the background work does not automatically stop. Unless the app passes that cancellation down to the code running underneath, network requests and retries can keep going unseen.
 
-A user may leave a page while a request is still running. If the cancellation is not passed down, the work carries on in the background.
+In JavaScript and Node.js, `AbortController` acts as a shared stop signal. Passing its `signal` into every layer—API requests, retry loops, and wait timers—makes stopping work cleanly part of the system design rather than just a button on screen.
 
-Creating an `AbortController` and passing its `signal` to each operation in the request makes cancellation explicit. Stopping an operation then becomes part of the system design rather than a button in the interface.
-
-I wrote up a longer example in [When a Timeout Doesn't Cancel the Request](/blog/nodejs-abortcontroller-retry-cancellation).
+I wrote a full walkthrough with code in [When a Timeout Doesn't Cancel the Request](/blog/nodejs-abortcontroller-retry-cancellation).

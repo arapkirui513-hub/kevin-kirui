@@ -4,6 +4,7 @@ import Link from "next/link";
 
 import { Container } from "@/components/ui/Container";
 import Section from "@/components/ui/Section";
+import { TextLink } from "@/components/ui/TextLink";
 import { site } from "@/data/site";
 import { getPublishedBlogArticles } from "@/lib/blog";
 import { generatedOgImagePath } from "@/lib/og-card";
@@ -47,16 +48,16 @@ export default function BlogPage() {
       <Container>
         <div className="max-w-3xl">
           <p className="mb-4 font-mono text-sm uppercase tracking-[0.18em] text-[var(--color-accent)]">
-            Technical Blog
+            Writing
           </p>
 
           <h1 className="font-display text-4xl font-semibold tracking-tight leading-tight md:text-5xl">
-            Engineering notes from building AI systems.
+            Notes on clinical workflows and backend systems.
           </h1>
 
-          <p className="mt-6 max-w-2xl text-lg leading-8 opacity-75">
-            Practical write-ups on backend engineering, AI systems,
-            reliability, and the engineering decisions behind my projects.
+          <p className="mt-6 max-w-2xl text-lg leading-8 text-ink-muted">
+            Plain-English write-ups on hospital operations, backend engineering,
+            and the practical decisions behind my healthcare AI projects.
           </p>
 
           {showTilLink ? (
@@ -87,7 +88,7 @@ export default function BlogPage() {
             return (
               <article
                 key={article.frontmatter.slug}
-                className="grid gap-6 border-t border-current/10 pt-8 sm:grid-cols-[12rem_minmax(0,1fr)] sm:gap-8"
+                className="grid gap-6 border-t border-line pt-8 sm:grid-cols-[12rem_minmax(0,1fr)] sm:gap-8"
               >
                 {image ? (
                   // Decorative: the title link next to it names the post.
@@ -104,35 +105,36 @@ export default function BlogPage() {
                 )}
 
                 <div>
-                  <div className="flex flex-wrap items-center gap-3 font-mono text-xs uppercase tracking-[0.12em] opacity-60">
+                  <div className="flex flex-wrap items-center gap-3 font-mono text-xs uppercase tracking-[0.12em] text-ink-subtle">
                     <span>{article.frontmatter.category}</span>
-                    <span>·</span>
+                    <span aria-hidden="true">·</span>
                     <time dateTime={article.frontmatter.date}>
                       {article.frontmatter.date}
                     </time>
-                    <span>·</span>
+                    <span aria-hidden="true">·</span>
                     <span>{article.frontmatter.readingTime}</span>
                   </div>
 
                   <h2 className="mt-4 text-2xl font-semibold md:text-3xl">
                     <Link
                       href={`/blog/${article.frontmatter.slug}`}
-                      className="transition-opacity hover:opacity-70"
+                      className="transition-colors hover:text-brand"
                     >
                       {article.frontmatter.title}
                     </Link>
                   </h2>
 
-                  <p className="mt-4 max-w-3xl leading-7 opacity-75">
+                  <p className="mt-4 max-w-3xl leading-7 text-ink-muted">
                     {article.frontmatter.summary}
                   </p>
 
-                  <Link
+                  <TextLink
                     href={`/blog/${article.frontmatter.slug}`}
-                    className="mt-6 inline-flex font-mono text-sm underline underline-offset-4"
+                    className="mt-6"
                   >
-                    Read technical write-up →
-                  </Link>
+                    Read article
+                    <span className="sr-only">: {article.frontmatter.title}</span>
+                  </TextLink>
                 </div>
               </article>
             );

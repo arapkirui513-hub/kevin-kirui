@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { MDXContent } from "@/components/mdx/MDXContent";
 import { Container } from "@/components/ui/Container";
 import Section from "@/components/ui/Section";
+import { TextLink } from "@/components/ui/TextLink";
 import { site } from "@/data/site";
 import { getVisibleTilBySlug, getVisibleTils } from "@/lib/til";
 
@@ -118,6 +119,16 @@ export default async function TilPage({ params }: TilPageProps) {
         <div className="mx-auto mt-10 max-w-3xl">
           <MDXContent source={content} className="case-study-content til-content" />
         </div>
+
+        <nav
+          aria-label="Note navigation"
+          className="mx-auto mt-16 flex max-w-3xl flex-wrap items-center justify-between gap-4 border-t border-line pt-8"
+        >
+          <TextLink href="/til" showArrow={false}>
+            ← All Today I Learned notes
+          </TextLink>
+          <TextLink href="/blog">Read longer articles</TextLink>
+        </nav>
       </Container>
     </Section>
   );
