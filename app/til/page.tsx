@@ -42,7 +42,7 @@ export default function TilIndexPage() {
 
           <p className="mt-6 max-w-2xl text-lg leading-8 text-ink-muted">
             One-minute lessons from hospital workflows, data pipelines, and
-            backend engineering—written in plain language.
+            backend engineering, written in plain language.
           </p>
 
           <nav

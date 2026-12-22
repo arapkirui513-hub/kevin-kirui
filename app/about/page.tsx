@@ -18,7 +18,7 @@ const description =
 const directionPillars = [
   {
     title: "Smart clinical infrastructure",
-    body: "Connecting medical device logs, maintenance records, and FHIR-based clinical data into clean, auditable operational pipelines rather than scattered spreadsheets and paper forms.",
+    body: "Connecting medical device logs, maintenance records, and FHIR-based clinical data into clean, auditable operational pipelines that replace scattered spreadsheets and paper forms.",
   },
   {
     title: "Predictive hospital maintenance",
@@ -61,7 +61,7 @@ export default function AboutPage() {
             as="h1"
             eyebrow="About"
             title="Healthcare AI Product Systems Specialist"
-            description="I trace where hospital work slows down—from vague equipment fault reports to clinical warnings that wait too long—and turn those gaps into structured software."
+            description="I trace where hospital work slows down, from vague equipment fault reports to clinical warnings that wait too long, and turn those gaps into structured software."
             divider="heartbeat"
           />
         </div>
@@ -72,7 +72,7 @@ export default function AboutPage() {
           </p>
 
           <p>
-            To build software for those problems, I trained in backend and AI engineering—most recently as a Backend AI Engineering Intern at FlyRank AI—building APIs, data pipelines, and bounded AI workflows in Python, FastAPI, Node.js, and PostgreSQL.
+            To build software for those problems, I trained in backend and AI engineering, most recently as a Backend AI Engineering Intern at FlyRank AI, building APIs, data pipelines, and bounded AI workflows in Python, FastAPI, Node.js, and PostgreSQL.
           </p>
 
           <p>
@@ -97,7 +97,7 @@ export default function AboutPage() {
             >
               Maintenance Triage
             </Link>{" "}
-            is a prototype that turns free-text fault reports into the structured details a technician needs before starting—a workflow I also broke down in{" "}
+            is a prototype that turns free-text fault reports into the structured details a technician needs before starting. I also broke down this workflow in{" "}
             <Link
               href="/blog/keeping-hospital-equipment-in-service"
               className="underline underline-offset-4"
@@ -122,7 +122,7 @@ export default function AboutPage() {
             <strong className="font-semibold text-ink">
               Clinical Systems Architect
             </strong>
-            —designing the software and data infrastructure that keeps hospital equipment reliable and clinical workflows moving without hidden handoff delays.
+            , designing the software and data infrastructure that keeps hospital equipment reliable and clinical workflows moving without hidden handoff delays.
           </p>
 
           <p className="mt-3 max-w-3xl body text-ink-muted">

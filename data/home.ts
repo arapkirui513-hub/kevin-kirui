@@ -53,7 +53,7 @@ export const home = {
     ],
 
     direction:
-      "Long term, I am building toward Clinical Systems Architect work—designing predictive maintenance pipelines and reliable clinical infrastructure for hospitals and health-tech teams.",
+      "Long term, I am building toward Clinical Systems Architect work, designing predictive maintenance pipelines and reliable clinical infrastructure for hospitals and health-tech teams.",
 
     cta: {
       label: "Learn More About Me",

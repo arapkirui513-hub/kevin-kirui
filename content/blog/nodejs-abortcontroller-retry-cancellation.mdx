@@ -21,11 +21,11 @@ A timeout can stop a workflow from waiting without stopping the work underneath 
 Imagine hanging up a phone call after waiting too long, only for an automated assistant to keep redialing in the background. In backend software, a timeout can tell the user "this took too long" without telling the AI request or retry loop to actually stop. This article walks through how I passed a single stop signal (`AbortController`) down through every layer so timed-out work stops cleanly.
 </Callout>
 
-While working on Biomedical Maintenance Triage—a backend service that turns unstructured hospital equipment maintenance reports into structured routing decisions—I found a gap in how the workflow handled deadlines.
+While working on Biomedical Maintenance Triage, a backend service that turns unstructured hospital equipment maintenance reports into structured routing decisions, I found a gap in how the workflow handled deadlines.
 
 Each request can involve an AI model call, automatic retries on network hiccups, and a second call to repair malformed output. Previously, the overall deadline could return a timeout response without telling those lower layers to cancel.
 
-The problem was not just setting a timeout. It was passing the stop signal all the way down—known as **cancellation propagation**.
+Setting a timeout was only half the fix. The deadline also had to pass a stop signal down through every layer, a pattern known as **cancellation propagation**.
 
 <FlowDiagram
   title="Cancellation path after the fix"
@@ -68,7 +68,7 @@ This was an implementation-level failure mode, not a claim that I had observed a
 
 ## Propagating the deadline
 
-To fix this, the deadline now creates an `AbortController`—JavaScript's built-in stop signal—and passes that signal into the operation before starting it.
+To fix this, the deadline now creates an `AbortController` (JavaScript's built-in stop signal) and passes that signal into the operation before starting it.
 
 The key code change was passing a function (a "promise factory") that only starts the work once it receives the stop signal:
 
@@ -154,15 +154,11 @@ To verify the fix, I added three automated tests using Node's built-in test runn
 
 ### 1. Normal network timeouts still retry
 
-**What it proves:** Adding cancellation did not break normal recovery from brief network hiccups.
-
-The test simulates a single network timeout (`APIConnectionTimeoutError`) with no stop signal attached, then succeeds on the second try. It checks that two attempts ran and the final result is `"ok"`.
+This test confirms that adding cancellation did not break normal recovery from brief network hiccups. It simulates a single network timeout (`APIConnectionTimeoutError`) with no stop signal attached, then succeeds on the second try, checking that two attempts ran and the final result is `"ok"`.
 
 ### 2. A stop signal immediately prevents retries
 
-**What it proves:** Once the overall deadline cancels the request, the retry wrapper will not try again.
-
-The test simulates an aborted AI call (`APIUserAbortError`) after the controller fires, and verifies that the wrapper throws a non-retryable `"cancelled"` error after a single attempt:
+This test confirms that once the overall deadline cancels the request, the retry wrapper will not try again. It simulates an aborted AI call (`APIUserAbortError`) after the controller fires, and verifies that the wrapper throws a non-retryable `"cancelled"` error after a single attempt:
 
 ```js
 assert.equal(attempts, 1);
@@ -172,9 +168,7 @@ This tests the retry logic locally using a simulated cancellation rather than ca
 
 ### 3. Cancellation cuts short the retry wait timer
 
-**What it proves:** If a deadline fires while the code is waiting to retry, it stops immediately instead of sitting idle until the timer finishes.
-
-The test triggers a 1,000-millisecond retry wait, then fires the stop signal after ~20 milliseconds using Node's abortable timer (`node:timers/promises`):
+This test confirms that if a deadline fires while the code is waiting to retry, it stops right away instead of sitting idle until the timer finishes. It triggers a 1,000-millisecond retry wait, then fires the stop signal after ~20 milliseconds using Node's abortable timer (`node:timers/promises`):
 
 ```js
 const realSleepFn = (ms, signal) =>
