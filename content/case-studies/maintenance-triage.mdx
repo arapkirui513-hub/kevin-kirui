@@ -184,7 +184,7 @@ confidence < 0.50 (application routing threshold)
 
 **Important: The 0.50 threshold is an application routing boundary, not a statistically calibrated probability of correctness.** It is a policy decision: below this reported confidence, the application defaults to the safest routing (biomedical engineering) and escalates urgency decisions to human review. This boundary may shift based on production experience; it is not derived from statistical analysis of the evaluation suite.
 
-If the model's output fails schema validation, the system makes exactly one repair attempt, providing the validation error back to the model. If that repair also fails, the failure is quarantined—routed to a human queue rather than guessed-at with a fallback heuristic. For a routing system where an incorrect classification cascades into operational decisions, deliberate abstention is safer than introducing an unevaluated secondary classification mechanism.
+If the model's output fails schema validation, the system makes exactly one repair attempt, providing the validation error back to the model. If that repair also fails, the failure is quarantined and routed to a human queue rather than guessed-at with a fallback heuristic. For a routing system where an incorrect classification cascades into operational decisions, deliberate abstention is safer than introducing an unevaluated secondary classification mechanism.
 
 ### Cost and usage logging
 
@@ -231,7 +231,7 @@ The most consequential lesson was that a plausible-looking timeout check can be 
 
 The second lesson came from fixing my own fix. Wiring the `AbortController` correctly for the in-flight request case initially left a gap: an abort landing during the retry backoff sleep would not take effect. The fix worked for some timing windows and silently failed in others. The takeaway: cancellation boundaries need to run orthogonally through the entire pipeline, including sleeps and backoff logic, not just the main request path.
 
-The third lesson was more about the product than the code: for a system whose output routes real operational decisions, the boundary between what the model decides and what the application decides is not just an architectural preference—it is a reliability requirement. A model that makes both the classification *and* the policy decision about what to do when confidence is low can fail silently. An application that clearly separates these two concerns can fail explicitly and be operated on.
+The third lesson was more about the product than the code: for a system whose output routes real operational decisions, the boundary between what the model decides and what the application decides is a reliability requirement. A model that makes both the classification *and* the policy decision about what to do when confidence is low can fail silently. An application that clearly separates these two concerns can fail explicitly and be operated on.
 
 ## What I'd Do Next
 

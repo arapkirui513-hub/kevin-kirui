@@ -14,7 +14,7 @@ Every JavaScript project expects a specific version of Node.js. In this project,
 }
 ```
 
-My machine was running Node 26 instead. When I installed packages, npm printed an `EBADENGINE` ("unsupported engine version") warning—and when I ran the Vitest automated test suite, the test files crashed on load before running a single test.
+My machine was running Node 26 instead. When I installed packages, npm printed an `EBADENGINE` ("unsupported engine version") warning, and when I ran the Vitest automated test suite, the test files crashed on load before running a single test.
 
 ## The fix
 
@@ -40,4 +40,4 @@ After switching versions, all 21 tests ran and passed cleanly.
 
 ## What I learned
 
-Install warnings like `EBADENGINE` are easy to skim past, but reading them right away saves debugging time—the warning pointed straight to the root cause before the tests even crashed.
+Install warnings like `EBADENGINE` are easy to skim past, but reading them right away saves debugging time. The warning pointed straight to the root cause before the tests even crashed.

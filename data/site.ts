@@ -10,7 +10,7 @@ export const site = {
     name: "Kevin Kirui",
     role: "Healthcare AI Product Systems Specialist",
     headshot: "/images/kevin-kirui-headshot.webp",
-    email: "arapkirui513@gmail.com",
+    email: "kiruikevin91@gmail.com",
   },
 
   social: {

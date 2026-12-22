@@ -8,6 +8,6 @@ draft: false
 
 When someone leaves a page or clicks Cancel while an app is loading data, the background work does not automatically stop. Unless the app passes that cancellation down to the code running underneath, network requests and retries can keep going unseen.
 
-In JavaScript and Node.js, `AbortController` acts as a shared stop signal. Passing its `signal` into every layer—API requests, retry loops, and wait timers—makes stopping work cleanly part of the system design rather than just a button on screen.
+In JavaScript and Node.js, `AbortController` acts as a shared stop signal. Passing its `signal` into every layer (API requests, retry loops, and wait timers) makes stopping work cleanly part of the system design rather than just a button on screen.
 
 I wrote a full walkthrough with code in [When a Timeout Doesn't Cancel the Request](/blog/nodejs-abortcontroller-retry-cancellation).
