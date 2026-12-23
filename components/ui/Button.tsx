@@ -6,10 +6,6 @@ type ButtonProps = {
   href: string;
   children: ReactNode;
   variant?: "primary" | "secondary";
-  /**
-   * Render a plain <a download> instead of a Next.js Link, for files
-   * such as the CV. Pass a string to suggest a filename.
-   */
   download?: boolean | string;
   className?: string;
 };
@@ -20,7 +16,7 @@ const baseStyles =
 const variants = {
   primary: "bg-brand text-on-brand hover:bg-brand-hover",
   secondary:
-    "border border-ink/80 bg-transparent text-ink hover:border-brand hover:text-brand",
+    "border border-line-strong bg-card text-ink hover:border-brand hover:text-brand",
 } as const;
 
 export function Button({

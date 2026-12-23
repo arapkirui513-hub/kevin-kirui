@@ -10,21 +10,21 @@ export function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="mt-24 border-t border-black/10">
+    <footer className="mt-20 border-t border-line bg-card">
       <Container className="py-12">
         <HeartbeatDivider className="mb-8" />
 
         <div className="flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
           <div>
-            <h2 className="font-[var(--font-heading)] text-xl text-[var(--color-primary)]">
+            <h2 className="font-[var(--font-heading)] text-xl font-semibold text-ink">
               {site.name}
             </h2>
 
-            <p className="mt-2 max-w-md text-sm text-black/70">
+            <p className="mt-2 max-w-md text-sm text-ink-muted">
               {site.description}
             </p>
 
-            <p className="mt-4 text-sm text-black/50">
+            <p className="mt-4 text-sm text-ink-subtle">
               © {year} {site.name}
             </p>
           </div>
@@ -233,22 +233,27 @@ export function Footer() {
             <nav aria-label="Footer navigation">
               <ul className="flex flex-wrap gap-x-6 gap-y-2 text-sm text-ink-muted">
                 <li>
-                  <Link href="/work" className="transition-colors hover:text-ink">
+                  <Link href="/about" className="transition-colors hover:text-brand">
+                    About
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/work" className="transition-colors hover:text-brand">
                     Projects
                   </Link>
                 </li>
                 <li>
-                  <Link href="/blog" className="transition-colors hover:text-ink">
+                  <Link href="/blog" className="transition-colors hover:text-brand">
                     Blog
                   </Link>
                 </li>
                 <li>
-                  <Link href="/til" className="transition-colors hover:text-ink">
+                  <Link href="/til" className="transition-colors hover:text-brand">
                     TIL
                   </Link>
                 </li>
                 <li>
-                  <Link href="/contact" className="transition-colors hover:text-ink">
+                  <Link href="/contact" className="transition-colors hover:text-brand">
                     Contact
                   </Link>
                 </li>
@@ -257,7 +262,7 @@ export function Footer() {
                     href={socialLinks.github}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="transition-colors hover:text-ink"
+                    className="transition-colors hover:text-brand"
                   >
                     GitHub
                   </Link>
@@ -268,7 +273,7 @@ export function Footer() {
                     href={socialLinks.linkedin}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="transition-colors hover:text-ink"
+                    className="transition-colors hover:text-brand"
                   >
                     LinkedIn
                   </Link>

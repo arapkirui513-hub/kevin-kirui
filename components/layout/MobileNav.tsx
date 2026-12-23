@@ -94,15 +94,15 @@ export function MobileNav() {
                     className={clsx(
                       "flex min-h-11 items-center justify-between rounded-card px-4 py-2.5 text-sm font-medium transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand",
                       active
-                        ? "bg-ink text-canvas"
-                        : "text-ink-muted hover:bg-card-strong hover:text-ink"
+                        ? "bg-brand text-on-brand"
+                        : "text-ink-muted hover:bg-tint hover:text-brand"
                     )}
                   >
                     <span>{item.label}</span>
                     {active && (
                       <span
                         aria-hidden="true"
-                        className="h-1.5 w-1.5 rounded-full bg-canvas"
+                        className="h-1.5 w-1.5 rounded-full bg-on-brand"
                       />
                     )}
                   </Link>

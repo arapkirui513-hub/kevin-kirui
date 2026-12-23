@@ -18,15 +18,13 @@ export function TextLink({
     <Link
       {...props}
       className={clsx(
-        "inline-flex items-center gap-2 text-sm font-medium text-[var(--color-primary)] transition-colors duration-200 hover:text-[var(--color-accent)]",
-        className
+        "inline-flex items-center gap-1.5 text-sm font-semibold text-brand transition-colors duration-200 hover:text-brand-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-canvas",
+        className,
       )}
     >
       <span>{children}</span>
 
-      {showArrow && (
-        <span aria-hidden="true">→</span>
-      )}
+      {showArrow && <span aria-hidden="true">→</span>}
     </Link>
   );
 }

@@ -10,7 +10,7 @@ export function HeartbeatDivider({
       className={`flex items-center ${className}`}
       aria-hidden="true"
     >
-      <div className="h-px flex-1 bg-black/10" />
+      <div className="h-px flex-1 bg-line" />
 
       <svg
         viewBox="0 0 120 20"
@@ -24,7 +24,7 @@ export function HeartbeatDivider({
         <path d="M0 10 H30 L40 10 L48 2 L58 18 L68 6 L76 10 H120" />
       </svg>
 
-      <div className="h-px flex-1 bg-black/10" />
+      <div className="h-px flex-1 bg-line" />
     </div>
   );
 }
