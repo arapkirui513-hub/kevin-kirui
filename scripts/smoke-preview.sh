@@ -44,7 +44,11 @@ get_status() {
 }
 
 echo "== Route checks against $BASE_URL"
-check_status "GET /" 307 "$(get_status "/")"
+root_response="$(curl "${curl_args[@]}" --output /dev/null --write-out '%{http_code}\n%{redirect_url}' "$BASE_URL/")"
+root_status="${root_response%%$'\n'*}"
+root_location="${root_response#*$'\n'}"
+check_status "GET /" 307 "$root_status"
+check_status "GET / redirect destination" "$BASE_URL/about" "$root_location"
 for path in /about /work /blog /contact /robots.txt /sitemap.xml; do
   check_status "GET $path" 200 "$(get_status "$path")"
 done
