@@ -44,8 +44,7 @@ get_status() {
 }
 
 echo "== Route checks against $BASE_URL"
-check_status "GET /" 307 "$(get_status "/")"
-for path in /about /work /blog /contact /robots.txt /sitemap.xml; do
+for path in / /about /work /blog /contact /robots.txt /sitemap.xml; do
   check_status "GET $path" 200 "$(get_status "$path")"
 done
 check_status "GET /smoke-test-missing-route" 404 "$(get_status /smoke-test-missing-route)"

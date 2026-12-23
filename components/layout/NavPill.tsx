@@ -4,9 +4,10 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import clsx from "clsx";
 
-// The site's primary navigation. "Projects" points at /work.
+// The site's primary navigation. "About" is the homepage (/) and
+// "Projects" points at /work.
 export const navItems = [
-  { label: "About", href: "/about" },
+  { label: "About", href: "/" },
   { label: "Experience", href: "/experience" },
   { label: "Projects", href: "/work" },
   { label: "Blog", href: "/blog" },
@@ -15,6 +16,9 @@ export const navItems = [
 ] as const;
 
 export function isNavItemActive(pathname: string, href: string) {
+  if (href === "/") {
+    return pathname === "/" || pathname === "/about";
+  }
   return pathname === href || pathname.startsWith(`${href}/`);
 }
 

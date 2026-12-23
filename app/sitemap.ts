@@ -13,11 +13,15 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   return [
     {
-      url: `${site.url}/about`,
+      url: `${site.url}/`,
       lastModified: new Date(),
     },
     {
       url: `${site.url}/work`,
+      lastModified: new Date(),
+    },
+    {
+      url: `${site.url}/about`,
       lastModified: new Date(),
     },
     {
