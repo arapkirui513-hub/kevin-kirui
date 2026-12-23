@@ -19,6 +19,8 @@
   --color-brand: var(--color-accent);
   --color-brand-hover: var(--color-accent-hover);
   --color-on-brand: var(--color-on-accent);
+  --color-tint: var(--color-tint);
+  --color-tint-border: var(--color-tint-border);
   --color-line: var(--color-border);
   --color-line-strong: var(--color-border-strong);
 
@@ -39,9 +41,6 @@
    Base
    =========================== */
 
-/* In the base layer so Tailwind utilities (which live in a layer) can
-   override these. Unlayered CSS always beats layered CSS, which is why
-   e.g. text-on-brand on an <a> used to lose to a { color: inherit }. */
 @layer base {
   * {
     box-sizing: border-box;
@@ -53,8 +52,6 @@
     background-color: var(--color-background);
   }
 
-  /* Keep in-page anchor targets (#projects, table-of-contents headings)
-     clear of the sticky header. */
   @media (min-width: 48rem) {
     html {
       scroll-padding-top: 6rem;
@@ -65,47 +62,12 @@
     position: relative;
     margin: 0;
     min-height: 100vh;
-
+    background-color: var(--color-background);
     color: var(--color-text);
-
     font-family: var(--font-body);
     line-height: 1.6;
-
     text-rendering: optimizeLegibility;
     -webkit-font-smoothing: antialiased;
-  }
-
-  /* Soft pastel backdrop. A fixed layer rather than background-attachment:
-     fixed, which iOS Safari ignores. Blobs stay low-opacity so text over
-     them keeps its contrast. */
-  body::before {
-    content: "";
-    position: fixed;
-    inset: 0;
-    z-index: -1;
-    pointer-events: none;
-    background-color: var(--palette-base);
-    background-image:
-      radial-gradient(
-        55rem 38rem at 8% -8%,
-        rgb(205 184 217 / 0.5),
-        transparent 65%
-      ),
-      radial-gradient(
-        48rem 34rem at 96% 4%,
-        rgb(188 205 236 / 0.55),
-        transparent 65%
-      ),
-      radial-gradient(
-        52rem 36rem at 70% 108%,
-        rgb(181 173 207 / 0.35),
-        transparent 65%
-      ),
-      radial-gradient(
-        36rem 26rem at 0% 100%,
-        rgb(158 139 161 / 0.14),
-        transparent 70%
-      );
   }
 
   img {
@@ -119,15 +81,12 @@
   }
 
   ::selection {
-    background: rgb(18 40 234 / 0.16);
+    background: rgb(15 118 110 / 0.16);
   }
 }
 
 /* ===========================
    Typography classes
-   ---------------------------
-   In the components layer so a utility on the same element
-   (e.g. text-ink-muted) can override them.
    =========================== */
 
 @layer components {
@@ -136,7 +95,7 @@
     font-size: var(--text-display);
     font-weight: 600;
     line-height: var(--leading-display);
-    letter-spacing: -0.04em;
+    letter-spacing: -0.03em;
     color: var(--color-primary);
   }
 
@@ -145,7 +104,7 @@
     font-size: var(--text-h1);
     font-weight: 600;
     line-height: var(--leading-heading);
-    letter-spacing: -0.03em;
+    letter-spacing: -0.025em;
     color: var(--color-primary);
   }
 
@@ -154,7 +113,7 @@
     font-size: var(--text-h2);
     font-weight: 600;
     line-height: var(--leading-heading);
-    letter-spacing: -0.025em;
+    letter-spacing: -0.02em;
     color: var(--color-primary);
   }
 
@@ -183,8 +142,8 @@
     font-family: var(--font-body);
     font-size: var(--text-xs);
     font-weight: 600;
-    letter-spacing: 0.14em;
+    letter-spacing: 0.12em;
     text-transform: uppercase;
-    color: var(--color-accent-text);
+    color: var(--color-muted);
   }
 }

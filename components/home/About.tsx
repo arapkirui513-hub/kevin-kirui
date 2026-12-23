@@ -7,47 +7,36 @@ import { home } from "@/data/home";
 
 export function About() {
   return (
-    <Section id="about">
+    <Section id="about" spacing="compact">
       <Container>
-        <div className="grid gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] lg:gap-20">
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <h2 className="h2">{home.aboutPreview.eyebrow}</h2>
+            <p className="label">{home.aboutPreview.eyebrow}</p>
+            <h2 className="h2 mt-2">{home.aboutPreview.title}</h2>
           </div>
 
-          <div>
-            <p className="body-lg text-ink-muted">
-              {home.aboutPreview.description}
-            </p>
-
-            <ul className="mt-8 grid gap-x-8 gap-y-3 sm:grid-cols-2">
-              {home.aboutPreview.principles.map((principle) => (
-                <li
-                  key={principle}
-                  className="flex gap-3 text-sm font-medium text-ink"
-                >
-                  <span
-                    aria-hidden="true"
-                    className="mt-[0.45rem] h-1.5 w-1.5 shrink-0 rounded-full bg-brand"
-                  />
-                  {principle}
-                </li>
-              ))}
-            </ul>
-
-            <p className="mt-7 border-l-2 border-brand/40 pl-4 text-sm leading-relaxed text-ink-muted">
-              {home.aboutPreview.direction}
-            </p>
-
-            <TextLink
-              href={home.aboutPreview.cta.href}
-              className="mt-8"
-            >
-              {home.aboutPreview.cta.label}
-            </TextLink>
-          </div>
+          <TextLink href={home.aboutPreview.cta.href}>
+            {home.aboutPreview.cta.label}
+          </TextLink>
         </div>
 
-        <div className="mt-16 border-t border-line pt-12 md:mt-20 md:pt-16">
+        <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {home.aboutPreview.principles.map((principle) => (
+            <li
+              key={principle.title}
+              className="rounded-card border border-line bg-card p-5"
+            >
+              <h3 className="text-sm font-semibold text-ink">
+                {principle.title}
+              </h3>
+              <p className="mt-1.5 text-sm leading-relaxed text-ink-muted">
+                {principle.detail}
+              </p>
+            </li>
+          ))}
+        </ul>
+
+        <div className="mt-12 border-t border-line pt-10">
           <TechStack />
         </div>
       </Container>

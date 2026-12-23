@@ -24,10 +24,10 @@ const ibmPlexMono = IBM_Plex_Mono({
   weight: ["400", "500"],
 });
 
-// Light-only: the pastel palette is not designed for a dark inversion.
+// Light-only: Clinical Teal + Deep Slate palette is pinned to light mode.
 export const viewport: Viewport = {
   colorScheme: "light",
-  themeColor: "#f9f7fd",
+  themeColor: "#F8FAFC",
 };
 
 export const metadata: Metadata = {

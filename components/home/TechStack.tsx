@@ -1,33 +1,28 @@
-// Order is intentional: as supplied by Kevin.
-const tech = [
-  "Python",
-  "SQL",
-  "FastAPI",
-  "PostgreSQL",
-  "Pandas",
-  "Node.js",
-  "Next.js",
-  "React",
-  "TypeScript",
-  "Tailwind CSS",
-  "Vercel",
-] as const;
+import { home } from "@/data/home";
 
 export function TechStack() {
   return (
     <div>
-      <h3 className="h3">Tech I Work With</h3>
+      <p className="label">Stack</p>
 
-      <ul className="mt-6 flex flex-wrap gap-3">
-        {tech.map((name) => (
-          <li
-            key={name}
-            className="rounded-card border border-line bg-card px-4 py-2.5 text-sm font-medium text-ink shadow-[0_1px_2px_rgb(13_14_17/0.04)]"
-          >
-            {name}
-          </li>
+      <div className="mt-5 grid gap-6 md:grid-cols-3">
+        {home.techGroups.map((group) => (
+          <div key={group.label}>
+            <h3 className="text-sm font-semibold text-ink">{group.label}</h3>
+
+            <ul className="mt-3 flex flex-wrap gap-2">
+              {group.items.map((name) => (
+                <li
+                  key={name}
+                  className="rounded-full border border-line bg-card px-3 py-1 text-sm text-ink-muted"
+                >
+                  {name}
+                </li>
+              ))}
+            </ul>
+          </div>
         ))}
-      </ul>
+      </div>
     </div>
   );
 }

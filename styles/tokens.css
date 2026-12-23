@@ -1,15 +1,11 @@
 /* ===========================
-   Design tokens
+   Design tokens: Clinical Teal + Deep Slate
    ---------------------------
-   Two layers:
-   1. --palette-*  raw colours from the pastel reference. Use them only
-      through the semantic tokens below, except for decoration.
-   2. Semantic tokens (--color-*, --font-*, ...). Components read these
-      with var(). The Tailwind utilities that map onto them are
-      registered in app/globals.css (@theme inline).
+   60% Neutral base (#F8FAFC canvas, #FFFFFF surface, #E2E8F0 border)
+   30% Structural anchor (#0F172A headings/ink, #475569 muted body)
+   10% Intentional color (#0F766E clinical teal actions/live, #B45309 amber status)
 
-   Light-only by design: the pastel palette does not survive a dark
-   inversion, so color-scheme is pinned to light.
+   Light-only by design: color-scheme is pinned to light.
    =========================== */
 
 :root {
@@ -17,41 +13,61 @@
 
   /* ---------- Palette (raw) ---------- */
 
-  --palette-base: #f9f7fd;
-  --palette-lilac: #cdb8d9;
-  --palette-mauve: #9e8ba1; /* decoration only: ~3:1 on base, fails as text */
-  --palette-sky: #bccdec;
-  --palette-lavender: #b5adcf;
-  --palette-ink: #0d0e11;
-  --palette-blue: #1228ea; /* ~8:1 on base, ~8.4:1 under white text */
-  --palette-blue-deep: #0b1bb0; /* hover/pressed state for the accent */
+  --palette-base: #f8fafc;
+  --palette-surface: #ffffff;
+  --palette-border: #e2e8f0;
+  --palette-border-strong: #cbd5e1;
+
+  --palette-ink: #0f172a;
+  --palette-slate-muted: #475569;
+  --palette-slate-subtle: #64748b;
+
+  --palette-teal: #0f766e; /* >=5.4:1 with #FFFFFF, >=4.6:1 on #CCFBF1 */
+  --palette-teal-deep: #115e59; /* hover/pressed state */
+  --palette-teal-tint: #f0fdfa;
+  --palette-teal-border: #ccfbf1;
+
+  --palette-amber: #b45309; /* >=4.6:1 on #FEF3C7 */
+  --palette-amber-tint: #fef3c7;
+  --palette-amber-border: #fde68a;
+
+  --palette-capstone: #334155;
+  --palette-capstone-tint: #f1f5f9;
+
+  /* Legacy decorative token aliases mapped onto Clinical Teal + Deep Slate
+     so MDX components, TIL pills, and secondary pages stay consistent. */
+  --palette-lilac: #ccfbf1;
+  --palette-mauve: #64748b;
+  --palette-sky: #cbd5e1;
+  --palette-lavender: #cbd5e1;
 
   /* ---------- Colour (semantic) ---------- */
 
   --color-background: var(--palette-base);
-  --color-surface: rgb(255 255 255 / 0.72);
-  --color-surface-strong: #ffffff;
+  --color-surface: var(--palette-surface);
+  --color-surface-strong: var(--palette-surface);
 
   --color-text: var(--palette-ink);
-  --color-primary: var(--palette-ink); /* headings */
-  --color-muted: rgb(13 14 17 / 0.68); /* secondary text, ≥4.5:1 on base */
-  --color-subtle: rgb(13 14 17 / 0.62); /* meta text, ~5:1 on base */
+  --color-primary: var(--palette-ink);
+  --color-muted: var(--palette-slate-muted);
+  --color-subtle: var(--palette-slate-subtle);
 
-  --color-accent: var(--palette-blue);
-  --color-accent-hover: var(--palette-blue-deep);
-  --color-accent-text: var(--palette-blue);
+  --color-accent: var(--palette-teal);
+  --color-accent-hover: var(--palette-teal-deep);
+  --color-accent-text: var(--palette-teal);
   --color-on-accent: #ffffff;
 
-  --color-border: rgb(13 14 17 / 0.1);
-  --color-border-strong: rgb(13 14 17 / 0.18);
+  --color-tint: var(--palette-teal-tint);
+  --color-tint-border: var(--palette-teal-border);
+
+  --color-border: var(--palette-border);
+  --color-border-strong: var(--palette-border-strong);
 
   /* ---------- Layout ---------- */
 
   --layout-max-width: 72rem;
 
-  /* ---------- Fonts ----------
-     next/font sets --font-dm-sans and --font-ibm-plex-mono on <html>.
-     Headings and body share the same geometric sans. */
+  /* ---------- Fonts ---------- */
 
   --font-heading: var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif;
   --font-body: var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif;
@@ -59,41 +75,41 @@
 
   /* ---------- Type scale ---------- */
 
-  --text-display: clamp(2.75rem, 7vw, 5rem);
-  --text-h1: clamp(2.25rem, 5vw, 3.5rem);
-  --text-h2: clamp(1.75rem, 3.5vw, 2.5rem);
-  --text-h3: 1.375rem;
+  --text-display: clamp(2.25rem, 4.5vw, 3.25rem);
+  --text-h1: clamp(2rem, 4vw, 3rem);
+  --text-h2: clamp(1.5rem, 2.5vw, 2rem);
+  --text-h3: 1.25rem;
 
-  --text-body-lg: 1.125rem;
+  --text-body-lg: 1.0625rem;
   --text-body: 1rem;
   --text-small: 0.875rem;
   --text-xs: 0.75rem;
 
   /* ---------- Line heights ---------- */
 
-  --leading-display: 1.05;
-  --leading-heading: 1.15;
-  --leading-body: 1.7;
+  --leading-display: 1.1;
+  --leading-heading: 1.2;
+  --leading-body: 1.65;
 
   /* ---------- Radius ---------- */
 
   --radius-sm: 0.5rem;
   --radius-md: 0.75rem;
-  --radius-lg: 1.25rem;
-  --radius-xl: 1.75rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.25rem;
   --radius-pill: 9999px;
 
-  /* ---------- Section spacing (generous white space) ---------- */
+  /* ---------- Section spacing ---------- */
 
-  --space-section-compact: 4rem;
-  --space-section-default: 7rem;
-  --space-section-spacious: 9rem;
+  --space-section-compact: 3.5rem;
+  --space-section-default: 5rem;
+  --space-section-spacious: 6.5rem;
 }
 
 @media (max-width: 767px) {
   :root {
-    --space-section-compact: 3rem;
-    --space-section-default: 4.5rem;
-    --space-section-spacious: 5.5rem;
+    --space-section-compact: 2.5rem;
+    --space-section-default: 3.5rem;
+    --space-section-spacious: 4.5rem;
   }
 }

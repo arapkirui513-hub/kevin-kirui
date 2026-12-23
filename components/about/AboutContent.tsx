@@ -36,7 +36,7 @@ export function AboutContent() {
             width={176}
             height={176}
             priority
-            className="h-32 w-32 shrink-0 rounded-full border-4 border-lilac object-cover sm:h-40 sm:w-40 lg:h-44 lg:w-44"
+            className="h-32 w-32 shrink-0 rounded-full border-2 border-tint-border object-cover sm:h-40 sm:w-40 lg:h-44 lg:w-44"
           />
 
           <SectionHeading

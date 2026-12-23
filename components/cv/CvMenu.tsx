@@ -58,9 +58,9 @@ export function CvMenu({ className }: CvMenuProps) {
         aria-expanded={open}
         aria-controls={listId}
         onClick={() => setOpen((value) => !value)}
-        className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-ink/80 bg-transparent px-6 py-3 text-sm font-semibold text-ink transition-colors duration-200 hover:border-brand hover:text-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-canvas"
+        className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-line-strong bg-card px-6 py-3 text-sm font-semibold text-ink transition-colors duration-200 hover:border-brand hover:text-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-canvas"
       >
-        Download CV
+        Download CV ↓
         <svg
           viewBox="0 0 16 16"
           className={clsx(
@@ -80,20 +80,27 @@ export function CvMenu({ className }: CvMenuProps) {
       <ul
         id={listId}
         hidden={!open}
-        className="absolute left-1/2 top-full z-20 mt-2 w-full min-w-56 -translate-x-1/2 rounded-card border border-line bg-card-strong p-1.5 text-left shadow-[0_1px_2px_rgb(13_14_17/0.04),0_16px_40px_-20px_rgb(13_14_17/0.3)]"
+        className="absolute left-0 top-full z-20 mt-2 w-full min-w-56 rounded-card border border-line bg-card p-1.5 text-left shadow-[0_1px_2px_rgb(15_23_42/0.05),0_16px_40px_-20px_rgb(15_23_42/0.2)]"
       >
-        {files.map((file) => (
+        {files.map((file, index) => (
           <li key={file.ext}>
             <a
               href={file.href}
               download={file.filename}
               onClick={() => setOpen(false)}
-              className="flex items-center justify-between gap-4 rounded-md px-3.5 py-3 text-sm font-medium text-ink transition-colors duration-150 hover:bg-lilac/30 hover:text-brand focus-visible:bg-lilac/30 focus-visible:text-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
+              className="flex items-center justify-between gap-4 rounded-md px-3.5 py-2.5 text-sm font-medium text-ink transition-colors duration-150 hover:bg-tint hover:text-brand focus-visible:bg-tint focus-visible:text-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
             >
-              {file.label}
+              <span>
+                {file.label}
+                {index === 0 && (
+                  <span className="ml-2 text-xs font-normal text-ink-subtle">
+                    Primary
+                  </span>
+                )}
+              </span>
               <span
                 aria-hidden="true"
-                className="text-xs font-normal text-ink-subtle"
+                className="font-mono text-xs font-normal text-ink-subtle"
               >
                 .{file.ext}
               </span>
