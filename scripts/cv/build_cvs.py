@@ -1,25 +1,12 @@
 """Build the .docx and .txt CVs from the Markdown sources in public/cv/.
 
 The Markdown files are the source of truth. This script turns each one into:
-  - a .docx that reuses template.docx (styles, bullets, fonts, page setup), and
+  - a black-and-white 1-page .docx reusing template.docx (styles, bullets, fonts), and
   - a .txt plain-text version.
 PDFs are exported from the .docx files by export_pdfs.ps1 (Microsoft Word).
 
 Usage (from the repo root):
     python scripts/cv/build_cvs.py
-
-Markdown shapes it understands, in the order a CV uses them:
-    # Name
-    **Headline**
-    contact line
-    ## Section
-    ### Entry title            followed by either
-    Organisation | dates       (experience and education: dates go right)
-    Tech, stack, list          (projects: no " | ", the whole line goes right)
-    - bullet
-    **Label:** text            (skills)
-    plain paragraph
-Only the shapes above are supported; anything else raises an error.
 """
 
 from __future__ import annotations
@@ -37,17 +24,19 @@ TEMPLATE = Path(__file__).with_name("template.docx")
 
 # (markdown file stem, docx title)
 CVS = [
-    ("Kevin-Kirui-HealthTech-CV", "Kevin Kirui, Healthcare AI Product Systems Specialist CV"),
+    ("Kevin-Kirui-HealthTech-CV", "Kevin Kirui, Healthcare Workflow and AI Systems Designer CV"),
     ("Kevin-Kirui-Biomedical-Engineering-CV", "Kevin Kirui, Biomedical Engineering Technologist CV"),
 ]
 
 FONT = '<w:rFonts w:ascii="Arial" w:cs="Arial" w:eastAsia="Arial" w:hAnsi="Arial"/>'
 
 
-def run(text: str, *, bold=False, color: str | None = None, size: int = 21) -> str:
+def run(text: str, *, bold=False, italic=False, color: str | None = "111111", size: int = 19) -> str:
     props = FONT
     if bold:
         props += "<w:b/><w:bCs/>"
+    if italic:
+        props += "<w:i/><w:iCs/>"
     if color:
         props += f'<w:color w:val="{color}"/>'
     props += f'<w:sz w:val="{size}"/><w:szCs w:val="{size}"/>'
@@ -59,14 +48,25 @@ def para(ppr: str, *runs: str) -> str:
     return f"<w:p><w:pPr>{ppr}</w:pPr>{''.join(runs)}</w:p>"
 
 
-# Paragraph properties copied from the original CV documents.
-P_NAME = '<w:spacing w:after="40"/>'
-P_CONTACT = '<w:pBdr><w:bottom w:val="single" w:color="123A5C" w:sz="12" w:space="6"/></w:pBdr><w:spacing w:after="80"/>'
-P_SECTION = '<w:keepNext/><w:pBdr><w:bottom w:val="single" w:color="B8C7D6" w:sz="6" w:space="2"/></w:pBdr><w:spacing w:after="80" w:before="220"/>'
-P_ENTRY = '<w:keepNext/><w:tabs><w:tab w:val="right" w:pos="9746"/></w:tabs><w:spacing w:after="0" w:before="120"/>'
-P_ORG = '<w:keepNext/><w:spacing w:after="40" w:line="264"/>'
-P_BULLET = '<w:pStyle w:val="ListParagraph"/><w:numPr><w:ilvl w:val="0"/><w:numId w:val="2"/></w:numPr><w:spacing w:after="40" w:line="264"/>'
-P_BODY = '<w:spacing w:after="60" w:line="264"/>'
+# Strict black-and-white, compact 1-page A4 layout.
+# Page width 11906 twips minus left/right margins (780 * 2 = 1560) = 10346 twips.
+SECT_PR_ONE_PAGE = (
+    '<w:sectPr>'
+    '<w:pgSz w:w="11906" w:h="16838" w:orient="portrait"/>'
+    '<w:pgMar w:top="580" w:right="780" w:bottom="580" w:left="780" w:header="400" w:footer="400" w:gutter="0"/>'
+    '<w:pgNumType/>'
+    '<w:docGrid w:linePitch="360"/>'
+    '</w:sectPr>'
+)
+
+P_NAME = '<w:spacing w:after="20" w:line="240"/>'
+P_HEADLINE = '<w:spacing w:after="30" w:line="220"/>'
+P_CONTACT = '<w:pBdr><w:bottom w:val="single" w:color="000000" w:sz="10" w:space="4"/></w:pBdr><w:spacing w:after="50" w:line="210"/>'
+P_SECTION = '<w:keepNext/><w:pBdr><w:bottom w:val="single" w:color="444444" w:sz="6" w:space="2"/></w:pBdr><w:spacing w:after="45" w:before="115" w:line="220"/>'
+P_ENTRY = '<w:keepNext/><w:tabs><w:tab w:val="right" w:pos="10346"/></w:tabs><w:spacing w:after="0" w:before="70" w:line="220"/>'
+P_ORG = '<w:keepNext/><w:spacing w:after="20" w:line="215"/>'
+P_BULLET = '<w:pStyle w:val="ListParagraph"/><w:numPr><w:ilvl w:val="0"/><w:numId w:val="2"/></w:numPr><w:spacing w:after="22" w:line="220"/>'
+P_BODY = '<w:spacing w:after="30" w:line="220"/>'
 
 
 def parse(md: str) -> list[tuple[str, ...]]:
@@ -111,51 +111,63 @@ def parse(md: str) -> list[tuple[str, ...]]:
     return blocks
 
 
-# A contact line longer than this wraps, and Word would break it at the first
-# hyphen that fits (inside "arapkirui513-hub", for example). Lines this long
-# are broken at the last " | " separator within CONTACT_LINE_CHARS instead.
-CONTACT_WRAP_OVER = 110
-CONTACT_LINE_CHARS = 100
+CONTACT_WRAP_OVER = 122
+CONTACT_LINE_CHARS = 112
 
 
 def contact_runs(line: str) -> list[str]:
     if len(line) <= CONTACT_WRAP_OVER:
-        return [run(line, size=20)]
+        return [run(line, color="222222", size=17)]
     cut = line.rfind(" | ", 0, CONTACT_LINE_CHARS)
     if cut == -1:
-        return [run(line, size=20)]
-    return [run(line[:cut] + " |", size=20), "<w:r><w:br/></w:r>", run(line[cut + 3 :], size=20)]
+        return [run(line, color="222222", size=17)]
+    return [
+        run(line[:cut] + " |", color="222222", size=17),
+        "<w:r><w:br/></w:r>",
+        run(line[cut + 3 :], color="222222", size=17),
+    ]
 
 
 def to_document_xml(blocks, template_xml: str) -> str:
     out = []
     for kind, *parts in blocks:
         if kind == "name":
-            out.append(para(P_NAME, run(parts[0], bold=True, color="123A5C", size=40)))
+            out.append(para(P_NAME, run(parts[0], bold=True, color="000000", size=34)))
         elif kind == "headline":
-            out.append(para(P_NAME, run(parts[0], bold=True, color="0F7B6C", size=24)))
+            out.append(para(P_HEADLINE, run(parts[0], bold=True, color="222222", size=20)))
         elif kind == "contact":
             out.append(para(P_CONTACT, *contact_runs(parts[0])))
         elif kind == "section":
-            out.append(para(P_SECTION, run(parts[0].upper(), bold=True, color="123A5C", size=22)))
+            out.append(para(P_SECTION, run(parts[0].upper(), bold=True, color="000000", size=19)))
         elif kind == "entry":
             title, meta = parts
             if " | " in meta:
                 org, dates = meta.rsplit(" | ", 1)
             else:
                 org, dates = None, meta
-            out.append(para(P_ENTRY, run(title, bold=True), run("\t" + dates, color="444444", size=20)))
+            out.append(
+                para(
+                    P_ENTRY,
+                    run(title, bold=True, color="000000", size=18),
+                    run("\t" + dates, color="333333", size=17),
+                )
+            )
             if org:
-                out.append(para(P_ORG, run(org, color="123A5C")))
+                out.append(para(P_ORG, run(org, italic=True, color="222222", size=17)))
         elif kind == "bullet":
-            out.append(para(P_BULLET, run(parts[0])))
+            out.append(para(P_BULLET, run(parts[0], color="111111", size=18)))
         elif kind == "labelled":
-            out.append(para(P_BODY, run(parts[0] + " ", bold=True), run(parts[1])))
+            out.append(
+                para(
+                    P_BODY,
+                    run(parts[0] + " ", bold=True, color="000000", size=18),
+                    run(parts[1], color="111111", size=18),
+                )
+            )
         elif kind == "body":
-            out.append(para(P_BODY, run(parts[0])))
+            out.append(para(P_BODY, run(parts[0], color="111111", size=18)))
     head = template_xml[: template_xml.index("<w:body>") + len("<w:body>")]
-    sect = re.search(r"<w:sectPr>.*?</w:sectPr>", template_xml, flags=re.S).group(0)
-    return head + "".join(out) + sect + "</w:body></w:document>"
+    return head + "".join(out) + SECT_PR_ONE_PAGE + "</w:body></w:document>"
 
 
 def to_txt(blocks) -> str:

@@ -27,6 +27,12 @@ try {
       $doc.Close($false)
     }
   }
+  $htPdf = Join-Path $Dir "Kevin-Kirui-HealthTech-CV.pdf"
+  $aliasPdf = Join-Path $Dir "kevin-kirui-cv.pdf"
+  if (Test-Path $htPdf) {
+    Copy-Item -Path $htPdf -Destination $aliasPdf -Force
+    Write-Output "synced kevin-kirui-cv.pdf"
+  }
 } finally {
   $word.Quit()
   [System.Runtime.InteropServices.Marshal]::ReleaseComObject($word) | Out-Null
