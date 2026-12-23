@@ -1,15 +1,5 @@
-import { About } from "@/components/home/About";
-import { CTA } from "@/components/home/CTA";
-import { FeaturedWork } from "@/components/home/FeaturedWork";
-import { Hero } from "@/components/home/Hero";
+import { AboutContent } from "@/components/about/AboutContent";
 
 export default function HomePage() {
-  return (
-    <>
-      <Hero />
-      <FeaturedWork />
-      <About />
-      <CTA />
-    </>
-  );
+  return <AboutContent />;
 }
