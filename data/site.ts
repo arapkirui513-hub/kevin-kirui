@@ -19,7 +19,7 @@ export const site = {
   },
 
   seo: {
-    defaultImage: "/images/og/portfolio.jpg",
+    defaultImage: "/images/og/portfolio.png",
     keywords: [
       "Healthcare AI",
       "Healthcare AI Product",
