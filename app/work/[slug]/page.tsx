@@ -18,7 +18,12 @@ import {
   getPublishedCaseStudyBySlug,
 } from "@/lib/case-studies";
 
-import { articleSchema } from "@/lib/structured-data";
+import {
+  articleSchema,
+  sectionBreadcrumbSchema,
+  serializeJsonLd,
+  softwareSourceCodeSchema,
+} from "@/lib/structured-data";
 import { extractHeadings } from "@/lib/toc";
 
 export const dynamicParams = false;
@@ -64,6 +69,8 @@ export async function generateMetadata({
       description: caseStudy.frontmatter.summary,
       url: `/work/${caseStudy.frontmatter.slug}`,
       type: "article",
+      publishedTime: caseStudy.frontmatter.date,
+      tags: [...caseStudy.frontmatter.tags],
       ...(ogImage && {
         images: [
           {
@@ -97,6 +104,13 @@ export default async function CaseStudyPage({
   }
 
   const article = articleSchema(caseStudy.frontmatter);
+  const softwareCode = softwareSourceCodeSchema(caseStudy.frontmatter);
+  const breadcrumb = sectionBreadcrumbSchema(
+    "Work",
+    "/work",
+    caseStudy.frontmatter.title,
+    caseStudy.frontmatter.slug,
+  );
   const image = projectImage(slug, caseStudy.frontmatter.featuredImage);
   const copy = projectCopy[slug];
   const headings = extractHeadings(caseStudy.source);
@@ -123,7 +137,21 @@ export default async function CaseStudyPage({
           <script
             type="application/ld+json"
             dangerouslySetInnerHTML={{
-              __html: JSON.stringify(article),
+              __html: serializeJsonLd(article),
+            }}
+          />
+
+          <script
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{
+              __html: serializeJsonLd(softwareCode),
+            }}
+          />
+
+          <script
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{
+              __html: serializeJsonLd(breadcrumb),
             }}
           />
 

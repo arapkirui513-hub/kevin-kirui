@@ -7,6 +7,11 @@ import { Container } from "@/components/ui/Container";
 import Section from "@/components/ui/Section";
 import { TextLink } from "@/components/ui/TextLink";
 import { site } from "@/data/site";
+import {
+  sectionBreadcrumbSchema,
+  serializeJsonLd,
+  tilNoteSchema,
+} from "@/lib/structured-data";
 import { getVisibleTilBySlug, getVisibleTils } from "@/lib/til";
 
 export const dynamicParams = false;
@@ -85,10 +90,35 @@ export default async function TilPage({ params }: TilPageProps) {
   }
 
   const { frontmatter, content } = til;
+  const techArticle = tilNoteSchema(slug, frontmatter);
+  const breadcrumb = sectionBreadcrumbSchema(
+    "Today I Learned",
+    "/til",
+    frontmatter.title,
+    slug,
+  );
 
   return (
     <Section spacing="regular">
       <Container>
+        {!frontmatter.draft ? (
+          <>
+            <script
+              type="application/ld+json"
+              dangerouslySetInnerHTML={{
+                __html: serializeJsonLd(techArticle),
+              }}
+            />
+
+            <script
+              type="application/ld+json"
+              dangerouslySetInnerHTML={{
+                __html: serializeJsonLd(breadcrumb),
+              }}
+            />
+          </>
+        ) : null}
+
         <header className="mx-auto max-w-3xl">
           <Link
             href="/til"

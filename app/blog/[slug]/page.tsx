@@ -10,6 +10,11 @@ import {
   getPublishedBlogArticles,
   getPublishedBlogArticleBySlug,
 } from "@/lib/blog";
+import {
+  blogArticleSchema,
+  sectionBreadcrumbSchema,
+  serializeJsonLd,
+} from "@/lib/structured-data";
 
 export const dynamicParams = false;
 
@@ -56,6 +61,7 @@ export async function generateMetadata({
       url: `/blog/${frontmatter.slug}`,
       type: "article",
       publishedTime: frontmatter.date,
+      tags: frontmatter.tags,
       ...(ogImage && {
         images: [
           {
@@ -88,10 +94,31 @@ export default async function BlogArticlePage({
   }
 
   const { frontmatter, content } = article;
+  const techArticle = blogArticleSchema(frontmatter);
+  const breadcrumb = sectionBreadcrumbSchema(
+    "Blog",
+    "/blog",
+    frontmatter.title,
+    frontmatter.slug,
+  );
 
   return (
     <Section spacing="spacious">
       <Container>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: serializeJsonLd(techArticle),
+          }}
+        />
+
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: serializeJsonLd(breadcrumb),
+          }}
+        />
+
         <header className="mx-auto max-w-3xl">
           <Link
             href="/blog"
