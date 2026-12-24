@@ -12,6 +12,7 @@ import Section from "@/components/ui/Section";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { LiveBadge } from "@/components/ui/LiveBadge";
 import { TextLink } from "@/components/ui/TextLink";
+import { Button } from "@/components/ui/Button";
 
 import {
   getPublishedCaseStudies,
@@ -276,6 +277,32 @@ export default async function CaseStudyPage({
               </article>
 
               <TableOfContents headings={headings} />
+            </div>
+
+            <div className="mt-20 rounded-panel border border-tint-border bg-tint p-8 sm:p-10">
+              <div className="max-w-2xl">
+                <p className="label">Next Steps</p>
+                <h2 className="h2 mt-2 text-ink">
+                  Need resilient clinical data pipelines or workflow automation?
+                </h2>
+                <p className="body mt-3 text-ink-muted">
+                  I help health-tech teams and hospital systems bridge clinical operations with bounded, zero-PHI backend engineering.
+                </p>
+              </div>
+
+              <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center">
+                <Button href="/contact">
+                  Discuss a Project or Role
+                </Button>
+                <Button
+                  href="https://calendly.com/kiruikevin388/intro-call"
+                  variant="secondary"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Book a 30-Min Call
+                </Button>
+              </div>
             </div>
 
             <div className="mt-24 border-t border-line pt-16">

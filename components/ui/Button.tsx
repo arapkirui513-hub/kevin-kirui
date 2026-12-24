@@ -8,6 +8,8 @@ type ButtonProps = {
   variant?: "primary" | "secondary";
   download?: boolean | string;
   className?: string;
+  target?: string;
+  rel?: string;
 };
 
 const baseStyles =
@@ -25,6 +27,8 @@ export function Button({
   variant = "primary",
   download,
   className,
+  target,
+  rel,
 }: ButtonProps) {
   const classes = clsx(baseStyles, variants[variant], className);
 
@@ -34,6 +38,8 @@ export function Button({
         href={href}
         download={download === true ? "" : download}
         className={classes}
+        target={target}
+        rel={rel}
       >
         {children}
       </a>
@@ -41,7 +47,7 @@ export function Button({
   }
 
   return (
-    <Link href={href} className={classes}>
+    <Link href={href} target={target} rel={rel} className={classes}>
       {children}
     </Link>
   );

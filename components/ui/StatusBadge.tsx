@@ -1,6 +1,11 @@
 import clsx from "clsx";
 
-export type ProjectStatus = "Live" | "Synthetic" | "Prototype" | "Capstone";
+export type ProjectStatus =
+  | "Live"
+  | "Synthetic"
+  | "Simulated Benchmark"
+  | "Prototype"
+  | "Capstone";
 
 type StatusBadgeProps = {
   status: ProjectStatus;
@@ -9,9 +14,18 @@ type StatusBadgeProps = {
 
 const statusStyles: Record<ProjectStatus, string> = {
   Live: "border-[#CCFBF1] bg-[#F0FDFA] text-[#0F766E]",
-  Synthetic: "border-[#FDE68A] bg-[#FEF3C7] text-[#B45309]",
+  Synthetic: "border-sky-200 bg-sky-50 text-sky-800",
+  "Simulated Benchmark": "border-sky-200 bg-sky-50 text-sky-800",
   Prototype: "border-[#FDE68A] bg-[#FEF3C7] text-[#B45309]",
   Capstone: "border-[#E2E8F0] bg-[#F1F5F9] text-[#334155]",
+};
+
+const statusLabels: Record<ProjectStatus, string> = {
+  Live: "Live",
+  Synthetic: "Simulated Benchmark",
+  "Simulated Benchmark": "Simulated Benchmark",
+  Prototype: "Prototype",
+  Capstone: "Capstone",
 };
 
 export function StatusBadge({ status, className }: StatusBadgeProps) {
@@ -26,7 +40,7 @@ export function StatusBadge({ status, className }: StatusBadgeProps) {
       {status === "Live" && (
         <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-[#0F766E]" />
       )}
-      {status}
+      {statusLabels[status]}
     </span>
   );
 }
