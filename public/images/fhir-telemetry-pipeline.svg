@@ -1,0 +1,169 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" role="img" aria-labelledby="svg-title svg-desc">
+  <title id="svg-title">FHIR Clinical Telemetry Ingestion Pipeline Architecture</title>
+  <desc id="svg-desc">Claim-Check architecture diagram: Medical devices post vital signs to FastAPI, which uploads raw bytes to WORM S3/MinIO with SHA-256 before writing a claim to PostgreSQL and publishing only a lightweight ClaimCheckEnvelope ticket to Redis. A bounded async worker pool re-verifies SHA-256 before mapping to HL7 FHIR R4 Observations, with exponential backoff and tenant-isolated DLQ replay.</desc>
+
+  <defs>
+    <pattern id="subtle-grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#163254" stroke-width="1" opacity="0.45" />
+    </pattern>
+
+    <linearGradient id="accent-bar" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#06B6D4" />
+      <stop offset="100%" stop-color="#22D3EE" stop-opacity="0.25" />
+    </linearGradient>
+
+    <marker id="arrow-cyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#06B6D4" />
+    </marker>
+
+    <marker id="arrow-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#64748B" />
+    </marker>
+
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#F59E0B" />
+    </marker>
+  </defs>
+
+  <!-- Canvas background -->
+  <rect width="1200" height="630" fill="#0B1F3A" />
+  <rect width="1200" height="630" fill="url(#subtle-grid)" />
+
+  <!-- Top accent hairline -->
+  <rect x="0" y="0" width="1200" height="4" fill="url(#accent-bar)" />
+
+  <!-- Header -->
+  <text x="56" y="54" fill="#06B6D4" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace" font-size="12" font-weight="600" letter-spacing="2.2">
+    CLAIM-CHECK ARCHITECTURE · HL7 FHIR R4
+  </text>
+  <text x="56" y="92" fill="#F8FAFC" font-family="'DM Serif Display', Georgia, serif" font-size="34" font-weight="400">
+    FHIR Clinical Telemetry Ingestion Pipeline
+  </text>
+
+  <!-- PHI-free badge top right -->
+  <rect x="858" y="42" width="286" height="36" rx="18" fill="#0F2B4D" stroke="#06B6D4" stroke-width="1.25" />
+  <circle cx="880" cy="60" r="5" fill="#06B6D4" />
+  <text x="896" y="65" fill="#F8FAFC" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="12" font-weight="600" letter-spacing="0.8">
+    0 BYTES PHI ON BROKER / LOGS
+  </text>
+
+  <!-- Horizontal divider -->
+  <line x1="56" y1="116" x2="1144" y2="116" stroke="#1E3A5F" stroke-width="1" />
+
+  <!-- ==================== ROW 1: INGEST & PROCESSING FLOW ==================== -->
+
+  <!-- Card 1: Medical Device / Gateway -->
+  <g transform="translate(56, 148)">
+    <rect width="232" height="168" rx="12" fill="#10294A" stroke="#1E4370" stroke-width="1.5" />
+    <text x="20" y="30" fill="#06B6D4" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="11" font-weight="600" letter-spacing="1.4">01 · SOURCE</text>
+    <text x="20" y="58" fill="#F8FAFC" font-family="'DM Sans', system-ui, sans-serif" font-size="18" font-weight="700">Bedside Devices</text>
+    <text x="20" y="84" fill="#CBD5E1" font-family="'DM Sans', system-ui, sans-serif" font-size="13">Raw vitals JSON stream</text>
+    <text x="20" y="104" fill="#94A3B8" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="11.5">POST /v1/telemetry/ingest</text>
+    <rect x="20" y="122" width="192" height="28" rx="6" fill="#0B1F3A" stroke="#1E3A5F" stroke-width="1" />
+    <text x="30" y="140" fill="#CBD5E1" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="11">HR · SpO2 · 64 KiB cap</text>
+  </g>
+
+  <!-- Arrow 1 -> 2 -->
+  <line x1="288" y1="232" x2="332" y2="232" stroke="#06B6D4" stroke-width="2" marker-end="url(#arrow-cyan)" />
+
+  <!-- Card 2: FastAPI Ingest Service -->
+  <g transform="translate(338, 148)">
+    <rect width="244" height="168" rx="12" fill="#10294A" stroke="#06B6D4" stroke-width="1.75" />
+    <text x="20" y="30" fill="#06B6D4" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="11" font-weight="600" letter-spacing="1.4">02 · INGEST API</text>
+    <text x="20" y="58" fill="#F8FAFC" font-family="'DM Sans', system-ui, sans-serif" font-size="18" font-weight="700">FastAPI + Pydantic v2</text>
+    <text x="20" y="84" fill="#CBD5E1" font-family="'DM Sans', system-ui, sans-serif" font-size="13">1. Lock raw bytes in S3 first</text>
+    <text x="20" y="104" fill="#CBD5E1" font-family="'DM Sans', system-ui, sans-serif" font-size="13">2. Upsert claim in Postgres</text>
+    <rect x="20" y="122" width="204" height="28" rx="6" fill="#0B1F3A" stroke="#06B6D4" stroke-opacity="0.55" stroke-width="1" />
+    <text x="30" y="140" fill="#22D3EE" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="11">202 Accepted · PHI-safe 422</text>
+  </g>
+
+  <!-- Arrow 2 -> 3 -->
+  <line x1="582" y1="232" x2="626" y2="232" stroke="#06B6D4" stroke-width="2" marker-end="url(#arrow-cyan)" />
+  <text x="604" y="218" text-anchor="middle" fill="#94A3B8" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="10">ticket</text>
+
+  <!-- Card 3: Redis Claim-Check Broker -->
+  <g transform="translate(632, 148)">
+    <rect width="224" height="168" rx="12" fill="#10294A" stroke="#1E4370" stroke-width="1.5" />
+    <text x="20" y="30" fill="#06B6D4" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="11" font-weight="600" letter-spacing="1.4">03 · MESSAGE BROKER</text>
+    <text x="20" y="58" fill="#F8FAFC" font-family="'DM Sans', system-ui, sans-serif" font-size="18" font-weight="700">Redis Queue Broker</text>
+    <text x="20" y="84" fill="#CBD5E1" font-family="'DM Sans', system-ui, sans-serif" font-size="13">ClaimCheckEnvelope only</text>
+    <text x="20" y="104" fill="#94A3B8" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="11">claim_id · uri · sha256</text>
+    <rect x="20" y="122" width="184" height="28" rx="6" fill="#0B1F3A" stroke="#1E3A5F" stroke-width="1" />
+    <text x="30" y="140" fill="#CBD5E1" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="11">visibility + delayed nack</text>
+  </g>
+
+  <!-- Arrow 3 -> 4 -->
+  <line x1="856" y1="232" x2="900" y2="232" stroke="#06B6D4" stroke-width="2" marker-end="url(#arrow-cyan)" />
+
+  <!-- Card 4: Bounded Async Worker Pool -->
+  <g transform="translate(906, 148)">
+    <rect width="238" height="168" rx="12" fill="#10294A" stroke="#06B6D4" stroke-width="1.75" />
+    <text x="20" y="30" fill="#06B6D4" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="11" font-weight="600" letter-spacing="1.4">04 · ASYNC WORKER</text>
+    <text x="20" y="58" fill="#F8FAFC" font-family="'DM Sans', system-ui, sans-serif" font-size="18" font-weight="700">Worker &amp; FHIR Mapper</text>
+    <text x="20" y="84" fill="#CBD5E1" font-family="'DM Sans', system-ui, sans-serif" font-size="13">Re-verify SHA-256 first</text>
+    <text x="20" y="104" fill="#CBD5E1" font-family="'DM Sans', system-ui, sans-serif" font-size="13">Map LOINC 8867-4 / 59408-5</text>
+    <rect x="20" y="122" width="198" height="28" rx="6" fill="#0B1F3A" stroke="#06B6D4" stroke-opacity="0.55" stroke-width="1" />
+    <text x="30" y="140" fill="#22D3EE" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="11">prefetch 1–10 · Semaphore</text>
+  </g>
+
+  <!-- ==================== CONNECTORS: ROW 1 <-> ROW 2 ==================== -->
+
+  <!-- FastAPI -> WORM Object Store (upload raw bytes before DB) -->
+  <path d="M 412 316 L 412 350 L 222 350 L 222 384" fill="none" stroke="#06B6D4" stroke-width="1.75" marker-end="url(#arrow-cyan)" />
+  <text x="234" y="344" fill="#22D3EE" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="10.5">1. upload raw bytes + SHA-256</text>
+
+  <!-- FastAPI -> PostgreSQL (claim upsert) -->
+  <path d="M 508 316 L 508 384" fill="none" stroke="#64748B" stroke-width="1.75" stroke-dasharray="5 4" marker-end="url(#arrow-slate)" />
+  <text x="518" y="368" fill="#94A3B8" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="10.5">2. ON CONFLICT claim</text>
+
+  <!-- Worker -> WORM Object Store (fetch & re-verify SHA-256) -->
+  <path d="M 960 316 L 960 364 L 274 364 L 274 384" fill="none" stroke="#06B6D4" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#arrow-cyan)" />
+  <text x="748" y="359" fill="#94A3B8" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="10.5">fetch &amp; re-verify SHA-256 before JSON parse</text>
+
+  <!-- Worker -> PostgreSQL (single tx: observations + COMPLETED) -->
+  <path d="M 1012 316 L 1012 374 L 690 374 L 690 384" fill="none" stroke="#06B6D4" stroke-width="1.75" marker-end="url(#arrow-cyan)" />
+
+  <!-- Worker -> DLQ & Replay (uniform amber stroke + amber arrowhead) -->
+  <line x1="1074" y1="316" x2="1074" y2="384" stroke="#F59E0B" stroke-width="1.75" stroke-dasharray="4 3" marker-end="url(#arrow-amber)" />
+
+  <!-- ==================== ROW 2: PERSISTENCE & RESILIENCE ==================== -->
+
+  <!-- Bottom Card 1: WORM Object Store -->
+  <g transform="translate(56, 390)">
+    <rect width="340" height="164" rx="12" fill="#0F2645" stroke="#1E4370" stroke-width="1.5" />
+    <text x="20" y="30" fill="#06B6D4" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="11" font-weight="600" letter-spacing="1.4">STORAGE · WRITE-ONCE (WORM)</text>
+    <text x="20" y="58" fill="#F8FAFC" font-family="'DM Sans', system-ui, sans-serif" font-size="18" font-weight="700">S3 / MinIO Object Store</text>
+    <text x="20" y="84" fill="#CBD5E1" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="11">tenants/{t}/raw/{y}/{m}/{d}/{key}.json</text>
+    <text x="20" y="108" fill="#94A3B8" font-family="'DM Sans', system-ui, sans-serif" font-size="13">IfNoneMatch="*" prevents silent overwrites</text>
+    <text x="20" y="130" fill="#94A3B8" font-family="'DM Sans', system-ui, sans-serif" font-size="13">aws:kms policy · ChecksumSHA256 streaming</text>
+  </g>
+
+  <!-- Bottom Card 2: PostgreSQL 16 Fixed Schema -->
+  <g transform="translate(422, 390)">
+    <rect width="376" height="164" rx="12" fill="#0F2645" stroke="#06B6D4" stroke-width="1.5" />
+    <text x="20" y="30" fill="#06B6D4" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="11" font-weight="600" letter-spacing="1.4">DATABASE · FIXED 3-TABLE SCHEMA</text>
+    <text x="20" y="58" fill="#F8FAFC" font-family="'DM Sans', system-ui, sans-serif" font-size="18" font-weight="700">PostgreSQL 16 + Alembic 0001</text>
+    <text x="20" y="86" fill="#22D3EE" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="11.5">1. telemetry_claims      (UNIQUE tenant + key)</text>
+    <text x="20" y="108" fill="#22D3EE" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="11.5">2. fhir_observations     (HL7 FHIR R4 JSONB)</text>
+    <text x="20" y="130" fill="#22D3EE" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="11.5">3. telemetry_dlq_audit   (sanitized codes only)</text>
+  </g>
+
+  <!-- Bottom Card 3: Resilience & DLQ Replay -->
+  <g transform="translate(824, 390)">
+    <rect width="320" height="164" rx="12" fill="#0F2645" stroke="#1E4370" stroke-width="1.5" />
+    <text x="20" y="30" fill="#F59E0B" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="11" font-weight="600" letter-spacing="1.4">RESILIENCE · RETRIES &amp; REPLAY</text>
+    <text x="20" y="58" fill="#F8FAFC" font-family="'DM Sans', system-ui, sans-serif" font-size="18" font-weight="700">Backoff &amp; DLQ Replay</text>
+    <text x="20" y="86" fill="#CBD5E1" font-family="'DM Sans', system-ui, sans-serif" font-size="13">Transient → FAILED_RETRYABLE (full jitter)</text>
+    <text x="20" y="108" fill="#CBD5E1" font-family="'DM Sans', system-ui, sans-serif" font-size="13">Permanent → DLQ_FAILED + audit row</text>
+    <text x="20" y="130" fill="#94A3B8" font-family="'DM Sans', system-ui, sans-serif" font-size="13">Dry-run &amp; rate-limited tenant replay</text>
+  </g>
+
+  <!-- Footer bar -->
+  <line x1="56" y1="578" x2="1144" y2="578" stroke="#1E3A5F" stroke-width="1" />
+  <text x="56" y="604" fill="#94A3B8" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="11.5">
+    89 / 89 pytest tests passing · GitHub Actions CI · Python 3.12 · FastAPI · SQLAlchemy 2.0 · Docker Compose
+  </text>
+  <text x="1144" y="604" text-anchor="end" fill="#64748B" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="11.5">
+    kevinkirui.engineer
+  </text>
+</svg>

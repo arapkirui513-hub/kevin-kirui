@@ -1,0 +1,31 @@
+---
+title: "FastAPI's default 422 response echoes raw PHI back to the caller"
+date: "2026-12-24"
+tags: ["fastapi", "pydantic", "healthcare-it", "privacy"]
+summary: "Strip 'input' and 'ctx' from FastAPI RequestValidationError handlers so rejected clinical payloads never leak PHI into error responses or logs."
+draft: false
+---
+
+While writing tests for a clinical telemetry ingestion endpoint in FastAPI + Pydantic v2, I caught a subtle privacy leak: when schema validation fails, FastAPI's default `RequestValidationError` handler returns the raw `"input"` value (and sometimes `"ctx"` details) inside the HTTP 422 JSON body.
+
+For an ordinary CRUD app, echoing the rejected JSON makes debugging faster. For a healthcare API receiving `patient_id` or vital-sign payloads, it copies Protected Health Information (PHI) straight into HTTP error bodies, API gateway access logs, and client crash reports.
+
+The fix is a small custom exception handler that keeps only the safe diagnostic fields (`loc`, `type`, and sanitized `msg`) and strips `"input"` and `"ctx"` globally:
+
+```python
+@app.exception_handler(RequestValidationError)
+async def handle_validation_error(_request: Request, exc: RequestValidationError) -> JSONResponse:
+    sanitized = [
+        {
+            "loc": [str(part) for part in err.get("loc", ())],
+            "type": str(err.get("type", "validation_error")),
+            "msg": str(err.get("msg", "Invalid value")).removeprefix("Value error, "),
+        }
+        for err in exc.errors()
+    ]
+    return JSONResponse(status_code=422, content={"error_code": "VALIDATION_ERROR", "errors": sanitized})
+```
+
+Pair that with `Field(..., repr=False)` on sensitive fields like `patient_id` and a regression test asserting that synthetic patient identifiers never appear anywhere in `response.text` on 400 or 422 failures.
+
+Framework error defaults optimize for developer convenience, not HIPAA-style data minimization—so in clinical APIs, treat error serialization as part of the privacy boundary.
