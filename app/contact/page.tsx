@@ -1,4 +1,4 @@
-﻿import type { Metadata } from "next";
+import type { Metadata } from "next";
 
 import { site } from "@/data/site";
 import { socialMetadata } from "@/lib/page-metadata";
@@ -9,6 +9,7 @@ import Section from "@/components/ui/Section";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { TextLink } from "@/components/ui/TextLink";
 import { ContactForm } from "@/components/ContactForm";
+import { CopyEmailButton } from "@/components/CopyEmailButton";
 
 const description =
   "Contact Kevin Kirui about healthcare workflows, AI systems, product thinking, and healthcare technology projects.";
@@ -47,8 +48,7 @@ export default function ContactPage() {
           </div>
           <p className="mt-3 body text-ink-muted md:mt-0 md:max-w-2xl">
             Open to full-time roles in healthcare AI, backend and data
-            engineering, and biomedical engineering. Based in Nairobi, open to
-            remote work and contracts.
+            engineering, and biomedical engineering. Based in Nairobi (EAT / UTC+3), giving seamless overlap with UK/Europe afternoons and US East Coast mornings. Experienced working asynchronously with remote teams.
           </p>
         </div>
 
@@ -88,12 +88,15 @@ export default function ContactPage() {
                 Best for a first message: a short description of the problem
                 and where the project stands.
               </p>
-              <TextLink
-                href={`mailto:${site.author.email}`}
-                className="mt-3 break-all"
-              >
-                {site.author.email}
-              </TextLink>
+              <div className="mt-3 flex flex-wrap items-center gap-3">
+                <TextLink
+                  href={`mailto:${site.author.email}`}
+                  className="break-all"
+                >
+                  {site.author.email}
+                </TextLink>
+                <CopyEmailButton email={site.author.email} />
+              </div>
             </div>
 
             <div className="rounded-card border border-line bg-card p-5">

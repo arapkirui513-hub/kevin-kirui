@@ -127,8 +127,11 @@ export function AboutContent() {
             ))}
           </ul>
 
-          <div className="mt-8">
+          <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
             <Button href="/contact">Let&apos;s Talk</Button>
+            <p className="text-sm leading-relaxed text-ink-muted sm:max-w-md">
+              Based in Nairobi (EAT / UTC+3), giving seamless overlap with UK/Europe afternoons and US East Coast mornings. Experienced working asynchronously with remote teams.
+            </p>
           </div>
         </section>
 

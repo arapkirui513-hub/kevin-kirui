@@ -12,7 +12,7 @@ export const home = {
   hero: {
     role: "Healthcare Workflow and AI Systems Designer",
     valueProp:
-      "Trained across 3 Kenyan referral hospitals, I build workflow-first clinical data pipelines and bounded AI tools for hospital operations.",
+      "Trained across 3 Kenyan referral hospitals, I engineer resilient clinical data pipelines and bounded AI tools that prevent alert fatigue, protect PHI, and fix broken operational handoffs.",
     primaryCta: {
       label: "View Case Studies",
       href: "#projects",
