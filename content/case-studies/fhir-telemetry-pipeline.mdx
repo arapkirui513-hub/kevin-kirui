@@ -1,0 +1,185 @@
+---
+title: "FHIR Clinical Telemetry Ingestion Pipeline"
+slug: "fhir-telemetry-pipeline"
+
+summary: "Bedside monitors stream vital signs in incompatible vendor formats while healthcare systems forbid leaking patient data into queues or logs. I built an asynchronous Claim-Check ingestion pipeline that locks raw telemetry into write-once encrypted storage with SHA-256 verification and normalizes readings into HL7 FHIR R4 Observation records."
+
+published: false
+featured: true
+featuredOrder: 5
+
+date: "2026-12-24"
+year: "2026"
+
+client: "Independent Project"
+clinicalSetting: "Hospital bedside monitoring & vital-sign ingestion (synthetic data, not deployed)"
+
+role:
+  - Healthcare Backend & Systems Engineer
+
+category: Healthcare Infrastructure
+
+tags:
+  - HL7 FHIR R4
+  - Claim-Check Pattern
+  - FastAPI
+  - PostgreSQL
+  - SQLAlchemy 2.0
+  - Redis
+  - Alembic
+  - Python
+
+repository: "https://github.com/arapkirui513-hub/fhir-telemetry-pipeline"
+
+status: Completed
+
+readingTime: "8 min"
+
+featuredImage: "/images/fhir-telemetry-pipeline.svg"
+---
+
+<CaseSummary
+  problem="Hospital bedside monitors emit vital signs in inconsistent device formats, while network retries can duplicate clinical records and standard job queues risk exposing Protected Health Information (PHI) in brokers, logs, and HTTP error responses."
+  built="An asynchronous Python 3.12 Claim-Check ingestion pipeline with FastAPI, write-once S3/MinIO storage with streaming SHA-256 verification, a fixed 3-table PostgreSQL schema with Alembic migrations, a Redis broker, a bounded async worker pool, an HL7 FHIR R4 LOINC/UCUM mapper, and tenant-isolated DLQ replay tooling."
+  result="89 of 89 automated pytest tests pass across 9 test suites on GitHub Actions CI, verifying idempotent ingestion, verify-before-parse tamper detection, atomic state transitions, zero PHI leakage in queues and 422 responses, and 1-to-1 Alembic migration parity with SQLAlchemy 2.0 metadata."
+  limits="All test payloads use synthetic vitals data against aiosqlite and in-memory Redis/S3 fakes. The Docker Compose stack has been configuration-validated but not yet live-tested end-to-end with docker compose up, and the system has not been deployed in a hospital."
+/>
+
+<MetricGrid columns={4}>
+
+<MetricCard
+  label="Automated tests"
+  value="89 / 89"
+  description="Passing across 9 pytest suites on GitHub Actions CI (Python 3.12)"
+/>
+
+<MetricCard
+  label="Fixed schema"
+  value="3 tables"
+  description="telemetry_claims, fhir_observations, telemetry_dlq_audit + Alembic 0001"
+/>
+
+<MetricCard
+  label="Lifecycle states"
+  value="5 states"
+  description="Strict ClaimStatus enum enforced with atomic compare-and-set updates"
+/>
+
+<MetricCard
+  label="PHI in queues & logs"
+  value="0 bytes"
+  description="Brokers carry ticket pointers only; 422 handlers strip raw input and ctx"
+/>
+
+</MetricGrid>
+
+<Callout variant="warning">
+
+All test results on this page come from automated tests running on synthetic vital-sign payloads using `aiosqlite` and in-memory Redis/S3 fakes. While `docker-compose.yml` and offline PostgreSQL Alembic DDL have been validated, the live container stack has not yet been smoke-tested end-to-end with `docker compose up`, and nothing here has been deployed in a clinical network or tested on real patient data.
+
+</Callout>
+
+## The problem
+
+Hospital monitors and wearable biosensors produce continuous streams of heart rate, blood oxygen (SpO2), respiratory rate, and temperature readings. Getting those readings safely into an Electronic Health Record (EHR) breaks down in four recurring ways:
+
+- **Incompatible device formats.** One bedside monitor reports heart rate as `HR` in `bpm`, while HL7 FHIR R4 expects LOINC `8867-4` in UCUM `/min`.
+- **PHI sprawl across infrastructure.** Putting raw clinical payloads directly onto Redis, SQS, or RabbitMQ copies patient identifiers into brokers, dead-letter queues, retry logs, and HTTP validation error bodies.
+- **Duplicate records on network retries.** When a gateway times out and resends a reading, naive endpoints insert a second clinical observation or overwrite the original evidence.
+- **Silent corruption and unguarded retries.** Without cryptographic verification before parsing, a corrupted payload can poison a worker loop or enter a clinical database unnoticed.
+
+In plain English, the goal is to make clinical ingestion behave like a **secure hospital coat-check vault**: lock the raw reading in tamper-evident storage first, pass only a numbered ticket through the background queue, verify the digital fingerprint before translating, and keep every retry safe against duplicates.
+
+## Objectives
+
+Before writing endpoints or workers, I locked down six non-negotiable invariants as an architecture contract:
+
+1. **Fixed relational surface:** strictly 3 PostgreSQL tables (`telemetry_claims`, `fhir_observations`, `telemetry_dlq_audit`) and 5 `ClaimStatus` enum states (`PENDING`, `PROCESSING`, `COMPLETED`, `FAILED_RETRYABLE`, `DLQ_FAILED`).
+2. **Storage before database:** raw telemetry bytes must land in write-once (WORM) object storage with a streaming SHA-256 digest before any row is written to PostgreSQL.
+3. **Zero PHI on brokers or errors:** message queues carry only immutable `ClaimCheckEnvelope` pointers, and HTTP 400/422 responses never echo raw request inputs.
+4. **Verify before parse:** background workers re-compute SHA-256 on download and quarantine mismatches before `json.loads()` ever executes.
+5. **Deterministic idempotency:** repeated deliveries of `{tenant_id}:{resource_type}:{resource_id}:{version_id}` return the original `claim_id` without duplicating observations.
+6. **Multi-tenant isolation:** every read, status transition, observation query, and DLQ replay is strictly scoped to `tenant_id`.
+
+## System design
+
+<Figure
+  src="/images/fhir-telemetry-pipeline.svg"
+  alt="Architecture diagram of the FHIR Clinical Telemetry Ingestion Pipeline showing raw device payloads uploaded to WORM S3/MinIO storage before PostgreSQL claim creation, ClaimCheckEnvelope tickets routed through Redis to a bounded async worker pool, SHA-256 verification prior to HL7 FHIR R4 mapping, and tenant-scoped DLQ replay."
+  caption="End-to-end Claim-Check architecture. Raw telemetry stays in WORM object storage while only lightweight ticket pointers move through Redis."
+/>
+
+<FlowDiagram
+  title="Claim-Check ingestion and processing path"
+  direction="horizontal"
+  steps={[
+    { label: "Validate & lock", note: "64 KiB cap, Pydantic v2, WORM S3 upload + SHA-256" },
+    { label: "Record claim", note: "ON CONFLICT DO NOTHING in telemetry_claims" },
+    { label: "Enqueue ticket", note: "ClaimCheckEnvelope only to Redis (202 Accepted)" },
+    { label: "Verify & map", note: "Re-hash bytes, then map to HL7 FHIR R4" },
+    { label: "Commit atomically", note: "Insert observations + COMPLETED in one transaction" },
+  ]}
+/>
+
+<Callout variant="decision" title="Why Claim-Check instead of passing FHIR JSON on the queue">
+
+Passing full payloads on a message broker looks simpler at first, but it turns the broker, its dead-letter queue, and worker crash logs into PHI stores that must be scrubbed and audited separately. Keeping raw bytes in write-once object storage (`tenants/{tenant_id}/raw/{yyyy}/{mm}/{dd}/{idempotency_key}.json`) and sending only a metadata envelope lets the queue stay lightweight and PHI-free while preserving the original device bytes for audit and controlled replay.
+
+</Callout>
+
+## Technical implementation
+
+The repository ([arapkirui513-hub/fhir-telemetry-pipeline](https://github.com/arapkirui513-hub/fhir-telemetry-pipeline)) is organized into 12 focused Python modules, an async Alembic migration suite, a Docker Compose local stack, and an interactive demo script.
+
+<DataTable
+  caption="Core modules and fixed persistence boundaries in fhir-telemetry-pipeline."
+  columns={["Layer", "Module(s)", "Enforced invariant"]}
+  rows={[
+    ["Shared contracts", "contracts.py, models.py", "Frozen Pydantic v2 models (extra='forbid'), patient_id hidden from repr, 3 fixed SQLAlchemy 2.0 tables"],
+    ["WORM storage", "storage.py, adapters.py", "IfNoneMatch='*', aws:kms policy, streaming hashlib.sha256() on upload and download"],
+    ["PostgreSQL & migrations", "database.py, repositories.py, alembic/", "ON CONFLICT DO NOTHING, atomic CAS transitions, 0001_initial_schema parity with Base.metadata"],
+    ["HTTP ingestion API", "api.py, asgi.py", "Object upload before DB insert, 202 Accepted, X-Tenant-ID isolation, PHI-stripped 422 handler"],
+    ["Queue & worker pool", "queue.py, worker.py, worker_main.py", "RedisQueueBroker + prefetch 1–10, asyncio.Semaphore bounds, job timeout < visibility timeout"],
+    ["FHIR mapping & replay", "mapper.py, processor.py, resilience.py", "LOINC 8867-4 / 59408-5 normalization, full-jitter backoff, dry-run & rate-limited DLQ replay"],
+  ]}
+/>
+
+### Key engineering details
+
+- **Atomic compare-and-set state machine.** Normal worker transitions (`PENDING | FAILED_RETRYABLE -> PROCESSING -> COMPLETED | FAILED_RETRYABLE | DLQ_FAILED`) execute via `UPDATE ... WHERE claim_id = :id AND tenant_id = :tid AND status IN (...) RETURNING ...`. Both `COMPLETED` and `DLQ_FAILED` are strictly terminal in `transition_status()`; operator replay uses a separate, explicit `reopen_for_replay()` method (`DLQ_FAILED -> FAILED_RETRYABLE`) so normal processing paths can never accidentally reopen quarantined claims.
+- **PHI-safe HTTP validation errors.** By default, FastAPI's `RequestValidationError` echoes the raw `"input"` payload (including `patient_id`) inside 422 JSON responses. A custom exception handler strips `"input"` and `"ctx"` globally, returning only field locations, error types, and sanitized messages.
+- **Single-transaction completion.** After `DefaultFhirMapperService` normalizes device aliases (`HR`/`bpm` → LOINC `8867-4` `/min`, `SPO2`/`%` → LOINC `59408-5` `%`) and builds HL7 FHIR R4 `Observation` JSONB payloads, `ClaimCheckProcessor` inserts the observations and transitions the claim to `COMPLETED` inside a single `DatabaseSessionManager.transaction()`.
+- **Explicit failure classification.** `IntegrityVerificationError`, `ObjectNotFoundError`, `PayloadParseError`, and `SchemaMappingError` route permanently to `DLQ_FAILED` + `telemetry_dlq_audit` with a sanitized uppercase `error_code`. Mapper timeouts and transient storage/DB errors transition to `FAILED_RETRYABLE` and trigger full-jitter exponential backoff (`RetryPolicy`) with clamped `Retry-After` support.
+
+## Results
+
+Every claim below is verified by automated tests in the repository and executed on GitHub Actions CI (`Python 3.12`).
+
+<DataTable
+  caption="Test suite breakdown verified on GitHub Actions CI (89 tests total, 0 warnings)."
+  columns={["Test suite", "Tests", "What is verified"]}
+  numeric={[1]}
+  rows={[
+    ["tests/test_contracts.py", 29, "5-state enum, frozen/extra-forbid models, deterministic keys, 64 KiB bounds, 3-table PG DDL"],
+    ["tests/test_worker.py", 19, "Prefetch/timeout invariants, visibility expiry, delayed nack, semaphore concurrency, graceful drain"],
+    ["tests/test_storage.py", 10, "UTC object keys, streaming SHA-256, WORM duplicate rejection, bit-flip detection, S3 KMS/WORM headers"],
+    ["tests/test_repositories.py", 9, "ON CONFLICT idempotency, atomic CAS, FK rollback PHI safety, tenant isolation, PG SQL compilation"],
+    ["tests/test_processor.py", 6, "End-to-end HR/SpO2 FHIR mapping, verify-before-parse guard, DLQ audit, timeout retry recovery"],
+    ["tests/test_resilience.py", 6, "Full-jitter backoff bounds, Retry-After clamping, dry-run & throttled live DLQ replay, tenant isolation"],
+    ["tests/test_api.py", 5, "put_object -> create_claim -> publish call order, WORM retry idempotency, zero-PHI 400/422, health probes"],
+    ["tests/test_adapters_and_demo.py", 3, "RedisQueueBroker lifecycle, Boto3AsyncS3Backend (KMS + MinIO compat), demo_ingest.py end-to-end"],
+    ["tests/test_migrations.py", 2, "Alembic 0001_initial_schema upgrade/downgrade 1-to-1 parity with Base.metadata + offline PG SQL"],
+  ]}
+/>
+
+## Lessons learned
+
+- **Default framework errors leak PHI unless explicitly intercepted.** Pydantic and FastAPI make debugging easy by echoing raw inputs on validation failure, which is unsafe in healthcare APIs. Writing explicit tests that assert sensitive patient strings never appear in 400/422 responses, exception messages, or captured logs caught real edge cases early.
+- **`asyncio.gather` on already-completed tasks can starve callbacks.** During worker pool testing, awaiting `asyncio.gather(*pending)` in a `while self._in_flight_tasks:` drain loop spun without yielding to the event loop because tasks finished before their `add_done_callback(discard)` ran. Pruning `task.done()` synchronously right after `gather`/`wait` eliminated the hang completely.
+- **SQLite `:memory:` hides multi-connection concurrency until you test with a file-backed database.** Running two concurrent workers against an in-memory SQLite `StaticPool` triggered single-connection transaction contention; separating multi-worker integration tests onto a file-backed SQLite database with `PRAGMA busy_timeout=5000` made concurrent worker behavior testable without needing a running Postgres server in CI.
+
+## What I'd do next
+
+1. **Live container smoke test in CI:** add a GitHub Actions job that runs `docker compose up` against real PostgreSQL 16, Redis 7, and MinIO containers and executes `scripts/demo_ingest.py` against the live stack.
+2. **OpenTelemetry instrumentation:** emit trace spans and Prometheus metrics (`claim_ingest_total`, `claim_processing_duration_seconds`, `dlq_routed_total`) keyed only by `tenant_id` and `error_code`.
+3. **Broader FHIR R4 resource coverage:** extend `DefaultFhirMapperService` beyond vital-sign `Observation` resources to `DeviceMetric` and multi-component blood pressure panels (LOINC `85354-9`).

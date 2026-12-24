@@ -76,6 +76,30 @@ export const projectCopy: Record<string, ProjectCopy> = {
     demoLabel: "Earlier prototype (Lovable)",
     hideLiveBadge: true,
   },
+  "fhir-telemetry-pipeline": {
+    imageAlt:
+      "FHIR Clinical Telemetry Ingestion Pipeline Claim-Check architecture diagram",
+    contribution:
+      "Designed and built the asynchronous Claim-Check ingestion API, WORM SHA-256 storage layer, PostgreSQL repositories, Alembic migrations, Redis worker pool, HL7 FHIR R4 mapper, and DLQ replay tooling.",
+    summary:
+      "Locks raw medical device vital signs in write-once encrypted storage with SHA-256 verification while passing only lightweight tracking tickets through Redis, normalizing readings into HL7 FHIR R4 Observation records in PostgreSQL.",
+    result:
+      "89 of 89 automated pytest tests pass across 9 test suites on GitHub Actions CI, verifying verify-before-parse tamper detection, zero PHI leakage in queues and 422 responses, atomic CAS transitions, and 1-to-1 Alembic migration parity (synthetic payloads, not deployed).",
+    highlights: [
+      "89/89 pytest tests passing",
+      "Zero PHI in queues & 422s",
+      "HL7 FHIR R4 + SHA-256 WORM",
+    ],
+    measuredResult: true,
+    screenshot: {
+      src: "/images/fhir-telemetry-pipeline.svg",
+      width: 1200,
+      height: 630,
+      background: "#0B1F3A",
+    },
+    heroCaption:
+      "Claim-Check ingestion architecture. Raw telemetry stays in WORM object storage; only metadata envelopes travel through Redis.",
+  },
   "kenya-health-dashboard": {
     imageAlt: "Kenya Health Facilities Dashboard Health Need Index",
     contribution:
