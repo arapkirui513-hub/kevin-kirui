@@ -10,6 +10,7 @@ import { generatedOgImagePath, OG_IMAGE_ID } from "@/lib/og-card";
 // one keep it: the generated route returns no image metadata for them.
 const GENERATED_WORK = [
   "ai-image-content-matching",
+  "fhir-telemetry-pipeline",
   "maintenance-reporting-pipeline",
 ];
 const GENERATED_BLOG = [
