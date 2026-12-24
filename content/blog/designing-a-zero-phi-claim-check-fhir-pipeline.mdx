@@ -1,0 +1,163 @@
+---
+title: "Why Clinical Payloads Don't Belong on a Message Queue: Engineering Trade-offs in a Zero-PHI FHIR Pipeline"
+slug: "designing-a-zero-phi-claim-check-fhir-pipeline"
+summary: "Putting raw medical device data onto Redis looks simple until you audit logs, retries, and dead-letter queues. Here are the five engineering trade-offs behind a Claim-Check HL7 FHIR R4 pipeline."
+published: true
+date: "2026-12-24"
+category: "Backend Engineering"
+tags:
+  - Backend Engineering
+  - HL7 FHIR R4
+  - Claim-Check Pattern
+  - FastAPI
+  - PostgreSQL
+  - Reliability Engineering
+readingTime: "9 min"
+---
+
+The easiest way to build an asynchronous clinical ingestion pipeline is also the easiest way to copy Protected Health Information (PHI) into places you never meant to audit.
+
+<Callout title="In plain English" variant="info">
+When a hospital monitor sends a patient's heart rate or blood oxygen reading, most apps drop the whole message into a background job queue. The problem is that queues, retry logs, and error screens end up holding copies of sensitive patient data. In this post, I walk through the five design trade-offs I made so raw patient readings stay locked in one encrypted vault while only numbered tracking tickets move through the rest of the system.
+</Callout>
+
+While building [FHIR Clinical Telemetry Ingestion Pipeline](/work/fhir-telemetry-pipeline), an asynchronous Python 3.12 backend that validates and normalizes raw biomedical device vitals into HL7 FHIR R4 `Observation` records, every major design decision came down to a trade-off between simplicity and strict privacy or integrity guarantees.
+
+None of these choices are free. Every guardrail adds a constraint you have to live with. Here are the five trade-offs that shaped the codebase, what each one protects, and what it costs.
+
+<FlowDiagram
+  title="Where raw payloads stop vs. where Claim-Check tickets travel"
+  direction="horizontal"
+  steps={[
+    { label: "FastAPI ingest", note: "Validates JSON and locks raw bytes in WORM S3/MinIO first" },
+    { label: "PostgreSQL claim", note: "Records URI, SHA-256, and tenant idempotency key" },
+    { label: "Redis queue", note: "Carries ClaimCheckEnvelope ticket only (0 bytes PHI)" },
+    { label: "Worker pool", note: "Re-hashes bytes before JSON parsing, then maps to FHIR R4" },
+  ]}
+/>
+
+## 1. Upload to write-once storage before writing to PostgreSQL
+
+The natural instinct in a FastAPI endpoint is to insert the database row first, get a generated `claim_id`, and then upload the payload to S3.
+
+I reversed the order: `POST /v1/telemetry/ingest` uploads raw payload bytes to write-once object storage (`IfNoneMatch="*"`) *before* calling `ClaimRepository.create_claim(...)`.
+
+```text
+Incoming POST /v1/telemetry/ingest
+        ↓
+1. Compute deterministic key:
+   tenants/{tenant_id}/raw/{yyyy}/{mm}/{dd}/{idempotency_key}.json
+        ↓
+2. Put raw bytes to WORM object store (streaming SHA-256)
+        ↓
+3. Insert claim via ON CONFLICT (tenant_id, idempotency_key) DO NOTHING
+        ↓
+4. Publish lightweight ClaimCheckEnvelope to Redis → 202 Accepted
+```
+
+**Why this order:** If object storage fails or times out, nothing is written to PostgreSQL: there is no half-created claim row pointing at a missing file, and no worker waking up to chase a URI that never existed. And because the object key is derived deterministically from the payload's own `recorded_at` UTC date and `{tenant_id}:{resource_type}:{resource_id}:{version_id}`, a network retry hits `ObjectAlreadyExistsError` instead of silently overwriting the original clinical bytes. The API catches that conflict, looks up the existing claim in PostgreSQL, and returns `202 Accepted` with the original `claim_id`.
+
+**The trade-off accepted:** If the process crashes in the narrow window *after* `put_object` succeeds and *before* the PostgreSQL transaction commits, an orphaned object exists in storage without a matching claim row. Instead of silently overwriting the WORM object on retry, the API returns HTTP `409 ORPHANED_OBJECT_CONFLICT` so an operator or reconciler can inspect it. We traded silent self-healing on a rare crash window for strict write-once immutability of raw clinical evidence.
+
+## 2. Re-verify SHA-256 as a stream before calling `json.loads()`
+
+When a worker receives a `ClaimCheckEnvelope`, it fetches the object via `ObjectStoreClient.get_object(object_uri, expected_sha256=envelope.sha256_checksum)`.
+
+The storage client hashes the downloaded bytes in fixed chunks with `hashlib.sha256()` and compares the digest with `hmac.compare_digest` *before* returning bytes to the processor. If a single byte drifted or was tampered with, `IntegrityVerificationError` fires and the claim transitions to `DLQ_FAILED` without `json.loads()` or the FHIR mapper ever touching the payload.
+
+**Why verify before parsing:** Treating untrusted or corrupted storage bytes as JSON invites parser failures, partial mapping bugs, or misclassified errors. Checking the cryptographic digest first makes corruption a clean, deterministic failure class (`SHA256_INTEGRITY_MISMATCH`) at the `CHECKSUM_VERIFICATION` stage.
+
+**The trade-off accepted:** Every read pays for a full streaming SHA-256 pass, and raw objects can never be edited in place to "patch" a bad reading. Corrected device readings must arrive under a new `version_id`, producing a new idempotency key and a new immutable object.
+
+## 3. Keep `DLQ_FAILED` strictly terminal in normal CAS, and isolate replay behind a separate method
+
+Claim status transitions use atomic compare-and-set SQL updates:
+
+```sql
+UPDATE telemetry_claims
+SET status = :target_status, updated_at = :now
+WHERE claim_id = :claim_id
+  AND tenant_id = :tenant_id
+  AND status IN (:expected_statuses)
+RETURNING *;
+```
+
+In `SQLAlchemyClaimRepository.transition_status()`, both `COMPLETED` and `DLQ_FAILED` map to an empty set of allowed next states (`frozenset()`). Even if a duplicate message arrives late or a worker retries a stale handle, normal processing code can never move a `DLQ_FAILED` claim back to `PROCESSING` or `FAILED_RETRYABLE`.
+
+To support legitimate recovery after a terminology bug fix or mapping update, I added a separate explicit method, `reopen_for_replay(claim_id, tenant_id)`, called only by `DlqReplayService`:
+
+- Defaults to `dry_run=True`, verifying that the backing WORM object still exists before mutating anything.
+- Requires explicit `tenant_id` scoping and optional `error_code` / `claim_ids` filters.
+- Atomically transitions `DLQ_FAILED -> FAILED_RETRYABLE`, throttles queue re-publishes via `rate_limit_per_second`, and skips claims whose underlying object is missing.
+
+**The trade-off accepted:** Two transition methods to maintain and test instead of one flexible status setter. That small duplication is worth it because normal worker bugs cannot accidentally resurrect quarantined poison pills.
+
+## 4. Treat framework validation errors as part of the PHI boundary
+
+One of the sharpest surprises in the build was how easily PHI slips out through default error handling. In FastAPI + Pydantic v2, a failed schema check raises `RequestValidationError`, whose default 422 JSON response echoes the rejected `"input"` object (including `patient_id`) straight back into the HTTP body and gateway logs.
+
+I covered that specific leak in a short note ([FastAPI's default 422 response echoes raw PHI back to the caller](/til/fastapi-422-validation-errors-echo-phi)). Across the rest of the pipeline, the same boundary applies everywhere:
+
+- `TelemetryIngestRequest.patient_id` sets `Field(..., repr=False)` so accidental `repr()` calls omit it.
+- Custom exception handlers strip `"input"` and `"ctx"` from every 422 response.
+- Repository `SQLAlchemyError` catches re-raise PHI-safe `RepositoryError(...) from None`, suppressing SQLAlchemy error strings that include bound JSONB parameters.
+- `telemetry_dlq_audit.error_code` and `DlqQueueEntry.error_code` validate against `^[A-Z0-9][A-Z0-9_.-]{0,63}$`, rejecting raw JSON or free-text exceptions at the boundary.
+
+**The trade-off accepted:** Debugging a rejected payload requires correlating `correlation_id` and field locations (`loc`, `type`) rather than reading the raw payload straight out of an error log. In healthcare systems, slightly slower ad-hoc debugging is the right price for keeping PHI out of observability infrastructure.
+
+## 5. Bound concurrency, enforce `job_timeout < visibility_timeout`, and prune completed tasks synchronously
+
+In `WorkerConfig`, Pydantic enforces three hard limits before a worker pool can even start:
+
+- `prefetch_limit` between `1` and `10`
+- `concurrency` between `1` and `32` (enforced via `asyncio.Semaphore`)
+- `job_timeout_seconds < visibility_timeout_seconds`
+
+If a job's execution timeout is longer than the broker's visibility timeout, the broker can assume the worker crashed and redeliver the same claim to a second worker while the first worker is still writing to PostgreSQL. Rejecting `job_timeout_seconds >= visibility_timeout_seconds` at config load turns a subtle production race into an immediate startup error.
+
+Testing graceful shutdown (`TelemetryWorkerPool.stop()`) also caught a real Python `asyncio` bug. The original drain loop looked like this:
+
+```python
+async def _drain_in_flight(self) -> None:
+    while self._in_flight_tasks:
+        pending = tuple(self._in_flight_tasks)
+        await asyncio.gather(*pending, return_exceptions=True)
+```
+
+Each task had `task.add_done_callback(self._in_flight_tasks.discard)`. When all tasks in `pending` finished just before `_drain_in_flight()` ran, `asyncio.gather(*pending)` saw already-completed futures and returned without yielding to the event loop. Because control never yielded, the `discard` callbacks never got a turn to run, spinning the `while` loop forever.
+
+Pruning finished tasks synchronously right after `gather` (and after `asyncio.wait` in the poll loop) fixed the hang completely:
+
+```python
+async def _drain_in_flight(self) -> None:
+    while self._in_flight_tasks:
+        pending = tuple(self._in_flight_tasks)
+        await asyncio.gather(*pending, return_exceptions=True)
+        for task in pending:
+            if task.done():
+                self._in_flight_tasks.discard(task)
+```
+
+## Summary of trade-offs
+
+<DataTable
+  caption="Five architectural trade-offs in fhir-telemetry-pipeline, what each protects, and what it costs."
+  columns={["Decision", "What it protects", "Trade-off accepted"]}
+  rows={[
+    ["WORM upload before DB insert", "No phantom claims; original clinical bytes never overwritten", "Crash between S3 and DB leaves an orphaned object (409)"],
+    ["Verify SHA-256 before JSON parse", "Tamper/corruption quarantined before parser or mapper runs", "Streaming hash CPU cost on every read; immutable raw payloads"],
+    ["Terminal DLQ_FAILED + reopen_for_replay()", "Normal workers cannot resurrect quarantined poison pills", "Dedicated operator replay path to maintain alongside CAS"],
+    ["PHI-stripped 422s & machine error codes", "Zero PHI in brokers, logs, HTTP errors, or DLQ audit tables", "Terser error bodies; debugging relies on correlation_id + loc"],
+    ["Strict timeout & prefetch bounds", "Prevents lease expiry races and unbounded memory growth", "Lower raw burst throughput per worker process"],
+  ]}
+/>
+
+## What the tests prove, and what they don't
+
+<Callout variant="warning">
+
+The repository's 89 automated pytest tests verify every invariant above: upload-before-DB call ordering, SHA-256 bit-flip rejection before parsing, zero PHI strings in 400/422 responses and logs, atomic CAS rejection of stale statuses, graceful worker draining, full-jitter backoff bounds, and 1-to-1 Alembic migration parity. However, those tests run on synthetic vitals payloads using `aiosqlite` and in-memory/fake Redis and S3 adapters. The Docker Compose stack (`postgres`, `redis`, `minio`, `migrate`, `api`, `worker`) has been configuration-validated, not yet live-tested end-to-end against running containers or deployed in a hospital.
+
+</Callout>
+
+Next, I plan to add a live container smoke test in GitHub Actions that boots the Docker Compose stack and runs `scripts/demo_ingest.py` against real PostgreSQL 16, Redis 7, and MinIO containers, closing the last gap between unit-verified invariants and live infrastructure behavior.

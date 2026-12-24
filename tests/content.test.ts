@@ -18,9 +18,14 @@ describe("content loaders", () => {
     expect(
       getMdxCaseStudyBySlug("fhir-telemetry-pipeline")?.frontmatter.published,
     ).toBe(true);
-    expect(getPublishedBlogArticles()).toHaveLength(2);
+    expect(getPublishedBlogArticles()).toHaveLength(3);
     expect(
       getPublishedBlogArticleBySlug("nodejs-abortcontroller-retry-cancellation"),
+    ).toBeDefined();
+    expect(
+      getPublishedBlogArticleBySlug(
+        "designing-a-zero-phi-claim-check-fhir-pipeline",
+      ),
     ).toBeDefined();
   });
 
