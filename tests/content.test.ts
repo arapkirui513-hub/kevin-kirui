@@ -14,10 +14,10 @@ import {
 describe("content loaders", () => {
   it("validates and loads published case studies and blog articles", () => {
     expect(getAllMdxCaseStudies()).toHaveLength(7);
-    expect(getPublishedCaseStudies()).toHaveLength(6);
+    expect(getPublishedCaseStudies()).toHaveLength(7);
     expect(
       getMdxCaseStudyBySlug("fhir-telemetry-pipeline")?.frontmatter.published,
-    ).toBe(false);
+    ).toBe(true);
     expect(getPublishedBlogArticles()).toHaveLength(2);
     expect(
       getPublishedBlogArticleBySlug("nodejs-abortcontroller-retry-cancellation"),
