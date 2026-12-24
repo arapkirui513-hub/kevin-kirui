@@ -14,6 +14,7 @@ const GENERATED_WORK = [
   "maintenance-reporting-pipeline",
 ];
 const GENERATED_BLOG = [
+  "designing-a-zero-phi-claim-check-fhir-pipeline",
   "keeping-hospital-equipment-in-service",
   "nodejs-abortcontroller-retry-cancellation",
 ];
