@@ -2,7 +2,7 @@
 title: "FHIR Clinical Telemetry Ingestion Pipeline"
 slug: "fhir-telemetry-pipeline"
 
-summary: "Bedside monitors stream vital signs in incompatible vendor formats while healthcare systems forbid leaking patient data into queues or logs. I built an asynchronous Claim-Check ingestion pipeline that locks raw telemetry into write-once encrypted storage with SHA-256 verification and normalizes readings into HL7 FHIR R4 Observation records."
+summary: "A zero-PHI healthcare telemetry pipeline engineered to ingest, verify, and normalize biomedical device readings into HL7 FHIR R4 Observation resources without exposing PHI to message brokers, logs, HTTP 422 errors, or retry queues—combining a Claim-Check pattern, write-once storage, streaming SHA-256 verification, and atomic PostgreSQL transactions."
 
 published: true
 featured: true
@@ -39,10 +39,10 @@ featuredImage: "/images/fhir-telemetry-pipeline.svg"
 ---
 
 <CaseSummary
-  problem="Hospital bedside monitors emit vital signs in inconsistent device formats, while network retries can duplicate clinical records and standard job queues risk exposing Protected Health Information (PHI) in brokers, logs, and HTTP error responses."
-  built="An asynchronous Python 3.12 Claim-Check ingestion pipeline with FastAPI, write-once S3/MinIO storage with streaming SHA-256 verification, a fixed 3-table PostgreSQL schema with Alembic migrations, a Redis broker, a bounded async worker pool, an HL7 FHIR R4 LOINC/UCUM mapper, and tenant-isolated DLQ replay tooling."
-  result="89 of 89 automated pytest tests pass across 9 test suites on GitHub Actions CI, verifying idempotent ingestion, verify-before-parse tamper detection, atomic state transitions, zero PHI leakage in queues and 422 responses, and 1-to-1 Alembic migration parity with SQLAlchemy 2.0 metadata."
-  limits="All test payloads use synthetic vitals data against aiosqlite and in-memory Redis/S3 fakes. The Docker Compose stack has been configuration-validated but not yet live-tested end-to-end with docker compose up, and the system has not been deployed in a hospital."
+  problem="Sending raw biomedical telemetry through message brokers, logs, HTTP 422 validation errors, retry queues, and dead-letter queues creates PHI leakage risk, inflates broker overhead, and risks duplicating or corrupting HL7 FHIR R4 records during retries."
+  built="A Claim-Check ingestion pipeline in Python 3.12 (FastAPI, Pydantic v2, SQLAlchemy 2.0, PostgreSQL, Redis, S3/MinIO) with write-once object storage prior to DB ingestion, streaming SHA-256 verify-before-parse checks, atomic PostgreSQL transactions, strict tenant isolation, full-jitter backoff, and rate-limited DLQ replay."
+  result="89 of 89 automated pytest tests pass across 9 suites on GitHub Actions CI, verifying idempotent ingestion, atomic compare-and-set transitions, zero-PHI boundaries across brokers, logs, 400/422 responses, and DLQ rows, plus 1-to-1 Alembic migration parity and offline PostgreSQL DDL."
+  limits="End-to-end tests run on synthetic vitals payloads using aiosqlite and in-memory/fake Redis & S3 adapters. Docker Compose configuration is validated, but the pipeline has not yet been live-tested against running containers or deployed in a hospital."
 />
 
 <MetricGrid columns={4}>

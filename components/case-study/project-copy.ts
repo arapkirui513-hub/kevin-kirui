@@ -82,9 +82,9 @@ export const projectCopy: Record<string, ProjectCopy> = {
     contribution:
       "Designed and built the asynchronous Claim-Check ingestion API, WORM SHA-256 storage layer, PostgreSQL repositories, Alembic migrations, Redis worker pool, HL7 FHIR R4 mapper, and DLQ replay tooling.",
     summary:
-      "Locks raw medical device vital signs in write-once encrypted storage with SHA-256 verification while passing only lightweight tracking tickets through Redis, normalizing readings into HL7 FHIR R4 Observation records in PostgreSQL.",
+      "Zero-PHI healthcare telemetry pipeline that locks raw device readings in write-once storage with streaming SHA-256 verification before atomic PostgreSQL ingestion and HL7 FHIR R4 normalization, keeping PHI out of brokers, logs, 422 errors, and retry queues.",
     result:
-      "89 of 89 automated pytest tests pass across 9 test suites on GitHub Actions CI, verifying verify-before-parse tamper detection, zero PHI leakage in queues and 422 responses, atomic CAS transitions, and 1-to-1 Alembic migration parity (synthetic payloads, not deployed).",
+      "89/89 automated pytest tests pass across 9 suites on CI, verifying idempotent ingestion, atomic CAS transitions, zero-PHI boundaries across brokers/logs/422s/DLQ, and 1-to-1 Alembic migration parity (synthetic payloads; not live-tested on containers or deployed).",
     highlights: [
       "89/89 pytest tests passing",
       "Zero PHI in queues & 422s",
