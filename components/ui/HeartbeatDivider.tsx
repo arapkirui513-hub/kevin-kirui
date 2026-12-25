@@ -21,7 +21,14 @@ export function HeartbeatDivider({
         strokeLinecap="round"
         strokeLinejoin="round"
       >
-        <path d="M0 10 H30 L40 10 L48 2 L58 18 L68 6 L76 10 H120" />
+        <path
+          d="M0 10 H30 L40 10 L48 2 L58 18 L68 6 L76 10 H120"
+          className="opacity-25"
+        />
+        <path
+          d="M0 10 H30 L40 10 L48 2 L58 18 L68 6 L76 10 H120"
+          className="animate-ekg-trace"
+        />
       </svg>
 
       <div className="h-px flex-1 bg-line" />
