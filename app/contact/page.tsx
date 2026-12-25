@@ -42,8 +42,11 @@ export default function ContactPage() {
           <div className="flex items-center gap-3">
             <span
               aria-hidden="true"
-              className="h-2.5 w-2.5 shrink-0 rounded-full bg-emerald-600 ring-4 ring-emerald-500/20"
-            />
+              className="relative flex h-3 w-3 shrink-0 items-center justify-center"
+            >
+              <span className="absolute inline-flex h-full w-full motion-safe:animate-ping rounded-full bg-emerald-400 opacity-75" />
+              <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-emerald-600 ring-4 ring-emerald-500/20" />
+            </span>
             <h2 className="h3 whitespace-nowrap">Available now</h2>
           </div>
           <p className="mt-3 body text-ink-muted md:mt-0 md:max-w-2xl">

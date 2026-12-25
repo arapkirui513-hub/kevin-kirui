@@ -38,7 +38,13 @@ export function StatusBadge({ status, className }: StatusBadgeProps) {
       )}
     >
       {status === "Live" && (
-        <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-[#0F766E]" />
+        <span
+          aria-hidden="true"
+          className="relative flex h-2 w-2 items-center justify-center"
+        >
+          <span className="absolute inline-flex h-full w-full motion-safe:animate-ping rounded-full bg-[#0F766E] opacity-75" />
+          <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-[#0F766E]" />
+        </span>
       )}
       {statusLabels[status]}
     </span>

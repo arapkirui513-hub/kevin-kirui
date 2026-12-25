@@ -13,7 +13,13 @@ export function LiveBadge({ className }: LiveBadgeProps) {
         className,
       )}
     >
-      <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-brand" />
+      <span
+        aria-hidden="true"
+        className="relative flex h-2 w-2 items-center justify-center"
+      >
+        <span className="absolute inline-flex h-full w-full motion-safe:animate-ping rounded-full bg-brand opacity-75" />
+        <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-brand" />
+      </span>
       Live
     </span>
   );
