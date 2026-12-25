@@ -3,6 +3,7 @@ import Image from "next/image";
 import { Container } from "@/components/ui/Container";
 import { Button } from "@/components/ui/Button";
 import { CvMenu } from "@/components/cv/CvMenu";
+import { TextLink } from "@/components/ui/TextLink";
 import { home } from "@/data/home";
 import { site } from "@/data/site";
 
@@ -19,6 +20,12 @@ export function Hero() {
             <p className="body-lg mt-4 text-ink-muted">
               {home.hero.valueProp}
             </p>
+
+            <div className="mt-4">
+              <TextLink href={home.hero.clinicalCta.href}>
+                {home.hero.clinicalCta.label}
+              </TextLink>
+            </div>
 
             <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
               <Button href={home.hero.primaryCta.href}>
