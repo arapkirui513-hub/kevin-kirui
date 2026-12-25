@@ -17,6 +17,7 @@ const GENERATED_BLOG = [
   "designing-a-zero-phi-claim-check-fhir-pipeline",
   "keeping-hospital-equipment-in-service",
   "nodejs-abortcontroller-retry-cancellation",
+  "risk-first-healthcare-architecture",
 ];
 
 describe("generated Open Graph images", () => {

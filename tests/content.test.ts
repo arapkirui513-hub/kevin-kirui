@@ -18,7 +18,7 @@ describe("content loaders", () => {
     expect(
       getMdxCaseStudyBySlug("fhir-telemetry-pipeline")?.frontmatter.published,
     ).toBe(true);
-    expect(getPublishedBlogArticles()).toHaveLength(3);
+    expect(getPublishedBlogArticles()).toHaveLength(4);
     expect(
       getPublishedBlogArticleBySlug("nodejs-abortcontroller-retry-cancellation"),
     ).toBeDefined();
@@ -26,6 +26,9 @@ describe("content loaders", () => {
       getPublishedBlogArticleBySlug(
         "designing-a-zero-phi-claim-check-fhir-pipeline",
       ),
+    ).toBeDefined();
+    expect(
+      getPublishedBlogArticleBySlug("risk-first-healthcare-architecture"),
     ).toBeDefined();
   });
 
