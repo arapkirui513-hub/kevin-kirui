@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import clsx from "clsx";
 
-import { LiveBadge } from "@/components/ui/LiveBadge";
+import { StatusBadge } from "@/components/ui/StatusBadge";
 import { TextLink } from "@/components/ui/TextLink";
 
 import type { CaseStudyFrontmatter } from "@/types/case-study";
@@ -43,14 +43,18 @@ export function CaseStudyCard({ project }: CaseStudyCardProps) {
       </Link>
 
       <div className="flex flex-1 flex-col p-7 md:p-8">
-        <div className="flex flex-wrap items-center gap-3">
+        <div className="flex flex-wrap items-center justify-between gap-3">
           <p className="label">
             {project.category} · {project.year}
           </p>
-          {project.demo && !copy?.hideLiveBadge && <LiveBadge />}
+          {copy?.status ? <StatusBadge status={copy.status} /> : null}
         </div>
 
-        <h3 className="h3 mt-3">{project.title}</h3>
+        <h3 className="h3 mt-3">
+          <Link href={href} className="transition-colors hover:text-brand">
+            {project.title}
+          </Link>
+        </h3>
 
         {copy && (
           <p className="mt-4 text-sm leading-relaxed text-ink-muted">

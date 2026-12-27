@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 type CopyEmailButtonProps = {
   email: string;
@@ -9,12 +9,24 @@ type CopyEmailButtonProps = {
 
 export function CopyEmailButton({ email, className }: CopyEmailButtonProps) {
   const [copied, setCopied] = useState(false);
+  const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (timerRef.current) clearTimeout(timerRef.current);
+    };
+  }, []);
+
+  function markCopied() {
+    setCopied(true);
+    if (timerRef.current) clearTimeout(timerRef.current);
+    timerRef.current = setTimeout(() => setCopied(false), 2000);
+  }
 
   async function handleCopy() {
     try {
       await navigator.clipboard.writeText(email);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
+      markCopied();
     } catch {
       const textArea = document.createElement("textarea");
       textArea.value = email;
@@ -22,8 +34,7 @@ export function CopyEmailButton({ email, className }: CopyEmailButtonProps) {
       textArea.select();
       document.execCommand("copy");
       document.body.removeChild(textArea);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
+      markCopied();
     }
   }
 
@@ -31,15 +42,18 @@ export function CopyEmailButton({ email, className }: CopyEmailButtonProps) {
     <button
       type="button"
       onClick={handleCopy}
-      className={`inline-flex items-center gap-1.5 rounded-full border border-line px-2.5 py-1 text-xs font-medium text-ink transition-colors duration-200 hover:border-brand hover:text-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand ${
+      className={`inline-flex min-h-9 items-center gap-1.5 rounded-full border border-line px-3 py-1.5 text-xs font-medium text-ink transition-colors duration-200 hover:border-brand hover:text-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand ${
         className ?? ""
       }`}
       aria-label={copied ? "Email address copied" : "Copy email address"}
     >
+      <span className="sr-only" role="status" aria-live="polite">
+        {copied ? "Email address copied to clipboard" : ""}
+      </span>
       {copied ? (
         <>
           <svg
-            className="h-3.5 w-3.5 text-emerald-600"
+            className="h-3.5 w-3.5 text-brand"
             fill="none"
             viewBox="0 0 24 24"
             stroke="currentColor"
@@ -52,7 +66,7 @@ export function CopyEmailButton({ email, className }: CopyEmailButtonProps) {
               d="M5 13l4 4L19 7"
             />
           </svg>
-          <span className="font-semibold text-emerald-700">Copied!</span>
+          <span className="font-semibold text-brand">Copied!</span>
         </>
       ) : (
         <>

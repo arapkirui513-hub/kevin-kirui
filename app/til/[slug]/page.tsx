@@ -122,7 +122,7 @@ export default async function TilPage({ params }: TilPageProps) {
         <header className="mx-auto max-w-3xl">
           <Link
             href="/til"
-            className="font-mono text-xs uppercase tracking-[0.14em] opacity-60 transition-opacity hover:opacity-100"
+            className="inline-block py-1 font-mono text-xs uppercase tracking-[0.14em] text-ink-subtle transition-colors hover:text-brand"
           >
             ← Today I Learned
           </Link>
@@ -131,10 +131,10 @@ export default async function TilPage({ params }: TilPageProps) {
             {frontmatter.title}
           </h1>
 
-          <div className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-2 font-mono text-xs opacity-60">
+          <div className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-2 font-mono text-xs text-ink-subtle">
             <time dateTime={frontmatter.date}>{frontmatter.date}</time>
             {frontmatter.draft ? (
-              <span className="rounded-full bg-lilac/60 px-2 py-0.5 uppercase tracking-[0.12em] text-ink">
+              <span className="rounded-full border border-tint-border bg-tint px-2 py-0.5 uppercase tracking-[0.12em] text-brand">
                 Draft
               </span>
             ) : null}

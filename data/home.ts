@@ -1,4 +1,5 @@
 import type { ProjectStatus } from "@/components/ui/StatusBadge";
+import { site } from "@/data/site";
 
 export type FeaturedCardItem = {
   slug: string;
@@ -17,7 +18,7 @@ export type ProofMetric = {
 
 export const home = {
   hero: {
-    role: "Healthcare Workflow and AI Systems Designer",
+    role: site.author.role,
     storyPill: {
       label: "From Hospital Wards to Backend Systems",
       cta: "Read Story",
@@ -29,9 +30,9 @@ export const home = {
       label: "View Case Studies",
       href: "#projects",
     },
-    clinicalCta: {
-      label: "My Clinical Journey",
-      href: "/about",
+    secondaryCta: {
+      label: "Get in Touch",
+      href: "/contact",
     },
   },
 
@@ -39,6 +40,8 @@ export const home = {
     {
       value: "10,483",
       label: "Kenya health facilities modeled across 47 counties",
+      href: "/work/kenya-health-dashboard",
+      linkText: "Explore dashboard case study",
     },
     {
       value: "3",
@@ -49,6 +52,8 @@ export const home = {
     {
       value: "65/65",
       label: "dbt data quality tests passing on DuckDB",
+      href: "/work/kenya-health-dashboard",
+      linkText: "Inspect data pipeline",
     },
   ] satisfies readonly ProofMetric[],
 
@@ -56,7 +61,6 @@ export const home = {
     eyebrow: "Selected Work",
     title: "Selected Case Studies",
     allLink: {
-      label: "View all 6 projects",
       href: "/work",
     },
     cards: [
@@ -69,20 +73,20 @@ export const home = {
         proof: "10,483 facilities · 47 counties · 65/65 dbt tests passing",
       },
       {
+        slug: "fhir-telemetry-pipeline",
+        title: "FHIR Clinical Telemetry Ingestion Pipeline",
+        status: "Simulated Benchmark",
+        summary:
+          "Zero-PHI Claim-Check telemetry ingestion API locking raw vitals in WORM storage before HL7 FHIR R4 normalization.",
+        proof: "89/89 pytest tests passing · 0 bytes PHI on queues & 422s",
+      },
+      {
         slug: "clinical-workflow-signal-audit",
         title: "Clinical Workflow Signal Audit",
         status: "Synthetic",
         summary:
           "Deterministic ICU warning signal-to-action latency audit with HAPI-validated HL7 FHIR R4 bundles.",
         proof: "500 synthetic ICU events · 36.0-min median · 101/282 (35.8%) met target",
-      },
-      {
-        slug: "maintenance-triage",
-        title: "Biomedical Maintenance Triage",
-        status: "Prototype",
-        summary:
-          "Structured triage pipeline routing free-text hospital equipment fault reports to responsible teams.",
-        proof: "Bounded LLM routing · FlyRank assignment · not deployed",
       },
       {
         slug: "ai-image-content-matching",

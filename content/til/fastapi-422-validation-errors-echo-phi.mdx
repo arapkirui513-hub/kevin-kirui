@@ -14,16 +14,24 @@ The fix is a small custom exception handler that keeps only the safe diagnostic 
 
 ```python
 @app.exception_handler(RequestValidationError)
-async def handle_validation_error(_request: Request, exc: RequestValidationError) -> JSONResponse:
+async def handle_validation_error(
+    _request: Request,
+    exc: RequestValidationError,
+) -> JSONResponse:
     sanitized = [
         {
             "loc": [str(part) for part in err.get("loc", ())],
             "type": str(err.get("type", "validation_error")),
-            "msg": str(err.get("msg", "Invalid value")).removeprefix("Value error, "),
+            "msg": str(err.get("msg", "Invalid value")).removeprefix(
+                "Value error, "
+            ),
         }
         for err in exc.errors()
     ]
-    return JSONResponse(status_code=422, content={"error_code": "VALIDATION_ERROR", "errors": sanitized})
+    return JSONResponse(
+        status_code=422,
+        content={"error_code": "VALIDATION_ERROR", "errors": sanitized},
+    )
 ```
 
 Pair that with `Field(..., repr=False)` on sensitive fields like `patient_id` and a regression test asserting that synthetic patient identifiers never appear anywhere in `response.text` on 400 or 422 failures.

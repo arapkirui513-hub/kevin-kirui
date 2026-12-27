@@ -4,18 +4,9 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import clsx from "clsx";
 
-export const navItems = [
-  { label: "About", href: "/about" },
-  { label: "Experience", href: "/experience" },
-  { label: "Projects", href: "/work" },
-  { label: "Blog", href: "/blog" },
-  { label: "TIL", href: "/til" },
-  { label: "Contact", href: "/contact" },
-] as const;
+import { isNavItemActive, navItems } from "@/data/navigation";
 
-export function isNavItemActive(pathname: string, href: string) {
-  return pathname === href || pathname.startsWith(`${href}/`);
-}
+export { isNavItemActive, navItems };
 
 type NavPillProps = {
   className?: string;

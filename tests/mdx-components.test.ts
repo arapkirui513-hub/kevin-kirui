@@ -43,15 +43,16 @@ describe("<Callout>", () => {
     expect(renderCallout({})).toContain(">Note</p>");
   });
 
-  it("keeps a title under the label and leaves it out when absent", () => {
+  it("keeps a title under the label without skipping heading levels", () => {
     const withTitle = renderCallout({ variant: "warning", title: "Main weakness" });
     const withoutTitle = renderCallout({ variant: "warning" });
 
     expect(withTitle.indexOf(">Limitation</p>")).toBeLessThan(
       withTitle.indexOf("Main weakness"),
     );
-    expect(withTitle).toContain("<h4");
-    expect(withoutTitle).not.toContain("<h4");
+    expect(withTitle).not.toContain("<h4");
+    expect(withTitle).toContain(">Main weakness</p>");
+    expect(withoutTitle).not.toContain("Main weakness");
   });
 
   it("uses the same neutral styling for every variant", () => {
@@ -81,7 +82,7 @@ describe("<Figure>", () => {
     ).toThrow(/"alt" is required/);
   });
 
-  it("renders alt and an optional caption", () => {
+  it("renders alt and an optional theme-aware caption", () => {
     const withCaption = render(
       createElement(Figure, {
         src: "/images/example.png",
@@ -96,6 +97,8 @@ describe("<Figure>", () => {
     expect(withCaption).toContain('alt="Request flow"');
     expect(withCaption).toContain("<figcaption");
     expect(withCaption).toContain("How a request moves");
+    expect(withCaption).toContain("text-ink-muted");
+    expect(withCaption).not.toContain("text-black/60");
     expect(withoutCaption).not.toContain("<figcaption");
   });
 

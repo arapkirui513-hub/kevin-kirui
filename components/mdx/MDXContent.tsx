@@ -7,7 +7,7 @@ import { MetricCard } from "./MetricCard";
 import { MetricGrid } from "./MetricGrid";
 import { Figure } from "./Figure";
 import { FlowDiagram } from "./FlowDiagram";
-import type { ReactNode } from "react";
+import { isValidElement, type ReactNode } from "react";
 
 import { remarkLiteralProps } from "@/lib/mdx-literal-props";
 import { slugify } from "@/lib/slugify";
@@ -21,8 +21,21 @@ type HeadingProps = {
   children: ReactNode;
 };
 
+function extractText(node: ReactNode): string {
+  if (typeof node === "string" || typeof node === "number") {
+    return String(node);
+  }
+  if (Array.isArray(node)) {
+    return node.map(extractText).join("");
+  }
+  if (isValidElement<{ children?: ReactNode }>(node)) {
+    return extractText(node.props.children);
+  }
+  return "";
+}
+
 function H2({ children }: HeadingProps) {
-  const text = String(children);
+  const text = extractText(children);
 
   return (
     <h2 id={slugify(text)}>
@@ -32,7 +45,7 @@ function H2({ children }: HeadingProps) {
 }
 
 function H3({ children }: HeadingProps) {
-  const text = String(children);
+  const text = extractText(children);
 
   return (
     <h3 id={slugify(text)}>

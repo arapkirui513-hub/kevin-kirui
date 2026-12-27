@@ -18,7 +18,7 @@ export function TextLink({
     <Link
       {...props}
       className={clsx(
-        "inline-flex items-center gap-1.5 text-sm font-semibold text-brand transition-colors duration-200 hover:text-brand-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-canvas",
+        "inline-flex items-center gap-1.5 rounded-sm py-1.5 -my-1.5 text-sm font-semibold text-brand transition-colors duration-200 hover:text-brand-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-canvas",
         className,
       )}
     >

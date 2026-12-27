@@ -35,8 +35,8 @@ export function AboutContent() {
             alt={site.author.name}
             width={176}
             height={176}
-            priority
-            className="h-32 w-32 shrink-0 rounded-full border-2 border-tint-border object-cover sm:h-40 sm:w-40 lg:h-44 lg:w-44"
+            preload
+            className="h-32 w-32 shrink-0 rounded-full border-2 border-tint-border object-cover ring-4 ring-tint sm:h-40 sm:w-40 lg:h-44 lg:w-44"
           />
 
           <SectionHeading
@@ -61,28 +61,28 @@ export function AboutContent() {
             My projects put that bridge to work. The{" "}
             <Link
               href="/work/clinical-workflow-signal-audit"
-              className="underline underline-offset-4"
+              className="underline underline-offset-4 transition-colors hover:text-brand"
             >
               Clinical Workflow Signal Audit
             </Link>{" "}
             measures how long ICU warnings take to reach action and where escalations stall (using simulated data, not a real hospital). The{" "}
             <Link
               href="/work/kenya-health-dashboard"
-              className="underline underline-offset-4"
+              className="underline underline-offset-4 transition-colors hover:text-brand"
             >
               Kenya Health Facilities Dashboard
             </Link>{" "}
             brings together public records for 10,483 facilities across all 47 counties to surface regional gaps and expose a public API. And{" "}
             <Link
               href="/work/maintenance-triage"
-              className="underline underline-offset-4"
+              className="underline underline-offset-4 transition-colors hover:text-brand"
             >
               Maintenance Triage
             </Link>{" "}
             is a prototype that turns free-text fault reports into the structured details a technician needs before starting. I also broke down this workflow in{" "}
             <Link
               href="/blog/keeping-hospital-equipment-in-service"
-              className="underline underline-offset-4"
+              className="underline underline-offset-4 transition-colors hover:text-brand"
             >
               When a Medical Device Breaks, Where Does the Workflow Break?
             </Link>
@@ -92,7 +92,7 @@ export function AboutContent() {
 
         <section
           aria-labelledby="where-im-heading"
-          className="mt-16 max-w-4xl rounded-panel border border-line bg-card p-7 md:p-9"
+          className="mt-16 rounded-panel border border-line bg-card p-7 md:p-9"
         >
           <p className="label">Direction</p>
           <h2 id="where-im-heading" className="h2 mt-3">
@@ -135,11 +135,11 @@ export function AboutContent() {
           </div>
         </section>
 
-        <aside className="mt-10 max-w-4xl rounded-card border border-line bg-card p-6 md:p-7">
+        <aside className="mt-10 rounded-card border border-line bg-card p-6 md:p-7">
           <h2 className="text-base font-semibold text-ink">
             For hospital biomedical engineering teams
           </h2>
-          <p className="mt-2 text-sm leading-relaxed text-ink-muted">
+          <p className="mt-2 max-w-4xl text-sm leading-relaxed text-ink-muted">
             During my supervised hospital placements, I carried out preventive maintenance, fault-finding, and maintenance record checks across ICU, theatre, radiology, and outpatient departments. At Tenwek Hospital, I also helped organise refresher sessions for nurses on blood pressure (BP) cuff selection and oxygen sensor (SpO2) cable handling and cleaning, along with a visual bedside guide. My{" "}
             <a
               href="/cv/Kevin-Kirui-Biomedical-Engineering-CV.pdf"
@@ -151,12 +151,12 @@ export function AboutContent() {
           </p>
         </aside>
 
-        <div className="mt-16 max-w-4xl">
+        <div className="mt-16">
           <h2 className="h3">CV</h2>
           <CvDownloads className="mt-5" />
         </div>
 
-        <div className="mt-16 max-w-4xl">
+        <div className="mt-16">
           <h2 className="h3">Certificates</h2>
           <Certificates className="mt-5" />
         </div>

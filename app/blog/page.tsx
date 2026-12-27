@@ -4,10 +4,10 @@ import Link from "next/link";
 
 import { Container } from "@/components/ui/Container";
 import Section from "@/components/ui/Section";
+import { SectionHeading } from "@/components/ui/SectionHeading";
 import { TextLink } from "@/components/ui/TextLink";
 import { site } from "@/data/site";
 import { getPublishedBlogArticles } from "@/lib/blog";
-import { generatedOgImagePath } from "@/lib/og-card";
 import { socialMetadata } from "@/lib/page-metadata";
 import { hasPublishedTils } from "@/lib/til";
 
@@ -27,18 +27,6 @@ export const metadata: Metadata = {
   }),
 };
 
-type Article = ReturnType<typeof getPublishedBlogArticles>[number];
-
-/**
- * The post's own image (featuredImage, then ogImage), or else the generated
- * Open Graph card from app/blog/[slug]/opengraph-image.tsx.
- */
-function thumbnail(article: Article): string {
-  const { featuredImage, ogImage, slug } = article.frontmatter;
-
-  return featuredImage ?? ogImage ?? generatedOgImagePath(`/blog/${slug}`);
-}
-
 export default function BlogPage() {
   const articles = getPublishedBlogArticles();
   const showTilLink = hasPublishedTils();
@@ -47,18 +35,12 @@ export default function BlogPage() {
     <Section spacing="spacious">
       <Container>
         <div className="max-w-3xl">
-          <p className="mb-4 font-mono text-sm uppercase tracking-[0.18em] text-[var(--color-accent)]">
-            Writing
-          </p>
-
-          <h1 className="font-display text-4xl font-semibold tracking-tight leading-tight md:text-5xl">
-            Notes on clinical workflows and backend systems.
-          </h1>
-
-          <p className="mt-6 max-w-2xl text-lg leading-8 text-ink-muted">
-            Plain-English write-ups on hospital operations, backend engineering,
-            and the practical decisions behind my healthcare AI projects.
-          </p>
+          <SectionHeading
+            as="h1"
+            eyebrow="Writing"
+            title="Notes on clinical workflows and backend systems."
+            description="Plain-English write-ups on hospital operations, backend engineering, and the practical decisions behind my healthcare AI projects."
+          />
 
           {showTilLink ? (
             <nav
@@ -67,13 +49,13 @@ export default function BlogPage() {
             >
               <span
                 aria-current="page"
-                className="rounded-full bg-ink px-4 py-1.5 text-sm font-medium text-canvas"
+                className="rounded-full bg-brand px-4 py-1.5 text-sm font-medium text-on-brand"
               >
                 Articles
               </span>
               <Link
                 href="/til"
-                className="rounded-full px-4 py-1.5 text-sm font-medium text-ink-muted transition-colors duration-200 hover:bg-card-strong hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
+                className="rounded-full px-4 py-1.5 text-sm font-medium text-ink-muted transition-colors duration-200 hover:bg-tint hover:text-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
               >
                 Today I Learned
               </Link>
@@ -81,28 +63,37 @@ export default function BlogPage() {
           ) : null}
         </div>
 
-        <div className="mt-16 grid gap-8">
+        <div className="mt-16 grid max-w-4xl gap-8">
           {articles.map((article) => {
-            const image = thumbnail(article);
+            const image = article.frontmatter.featuredImage;
+            const href = `/blog/${article.frontmatter.slug}`;
 
             return (
               <article
                 key={article.frontmatter.slug}
-                className="grid gap-6 border-t border-line pt-8 sm:grid-cols-[12rem_minmax(0,1fr)] sm:gap-8"
+                className={
+                  image
+                    ? "grid gap-6 border-t border-line pt-8 sm:grid-cols-[14rem_minmax(0,1fr)] sm:gap-8"
+                    : "border-t border-line pt-8"
+                }
               >
                 {image ? (
-                  // Decorative: the title link next to it names the post.
-                  <Image
-                    src={image}
-                    alt=""
-                    width={1200}
-                    height={630}
-                    sizes="(min-width: 640px) 12rem, 100vw"
-                    className="aspect-[1200/630] w-full rounded-card border border-line object-cover"
-                  />
-                ) : (
-                  <div aria-hidden="true" />
-                )}
+                  <Link
+                    href={href}
+                    tabIndex={-1}
+                    aria-hidden="true"
+                    className="group block overflow-hidden rounded-card border border-line bg-card-strong"
+                  >
+                    <Image
+                      src={image}
+                      alt=""
+                      width={1200}
+                      height={630}
+                      sizes="(min-width: 640px) 14rem, 100vw"
+                      className="aspect-[1200/630] w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
+                    />
+                  </Link>
+                ) : null}
 
                 <div>
                   <div className="flex flex-wrap items-center gap-3 font-mono text-xs uppercase tracking-[0.12em] text-ink-subtle">
@@ -115,23 +106,20 @@ export default function BlogPage() {
                     <span>{article.frontmatter.readingTime}</span>
                   </div>
 
-                  <h2 className="mt-4 text-2xl font-semibold md:text-3xl">
+                  <h2 className="mt-3 text-2xl font-semibold md:text-3xl">
                     <Link
-                      href={`/blog/${article.frontmatter.slug}`}
+                      href={href}
                       className="transition-colors hover:text-brand"
                     >
                       {article.frontmatter.title}
                     </Link>
                   </h2>
 
-                  <p className="mt-4 max-w-3xl leading-7 text-ink-muted">
+                  <p className="mt-3 max-w-3xl leading-7 text-ink-muted">
                     {article.frontmatter.summary}
                   </p>
 
-                  <TextLink
-                    href={`/blog/${article.frontmatter.slug}`}
-                    className="mt-6"
-                  >
+                  <TextLink href={href} className="mt-5">
                     Read article
                     <span className="sr-only">: {article.frontmatter.title}</span>
                   </TextLink>

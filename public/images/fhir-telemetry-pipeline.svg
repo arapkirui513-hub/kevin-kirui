@@ -56,7 +56,7 @@
   <g transform="translate(56, 148)">
     <rect width="232" height="168" rx="12" fill="#10294A" stroke="#1E4370" stroke-width="1.5" />
     <text x="20" y="30" fill="#06B6D4" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="11" font-weight="600" letter-spacing="1.4">01 · SOURCE</text>
-    <text x="20" y="58" fill="#F8FAFC" font-family="'DM Sans', system-ui, sans-serif" font-size="18" font-weight="700">Bedside Devices</text>
+    <text x="20" y="57" fill="#F8FAFC" font-family="'DM Sans', system-ui, sans-serif" font-size="15.5" font-weight="700">Bedside Devices</text>
     <text x="20" y="84" fill="#CBD5E1" font-family="'DM Sans', system-ui, sans-serif" font-size="13">Raw vitals JSON stream</text>
     <text x="20" y="104" fill="#94A3B8" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="11.5">POST /v1/telemetry/ingest</text>
     <rect x="20" y="122" width="192" height="28" rx="6" fill="#0B1F3A" stroke="#1E3A5F" stroke-width="1" />
@@ -70,7 +70,7 @@
   <g transform="translate(338, 148)">
     <rect width="244" height="168" rx="12" fill="#10294A" stroke="#06B6D4" stroke-width="1.75" />
     <text x="20" y="30" fill="#06B6D4" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="11" font-weight="600" letter-spacing="1.4">02 · INGEST API</text>
-    <text x="20" y="58" fill="#F8FAFC" font-family="'DM Sans', system-ui, sans-serif" font-size="18" font-weight="700">FastAPI + Pydantic v2</text>
+    <text x="20" y="57" fill="#F8FAFC" font-family="'DM Sans', system-ui, sans-serif" font-size="15.5" font-weight="700">FastAPI + Pydantic v2</text>
     <text x="20" y="84" fill="#CBD5E1" font-family="'DM Sans', system-ui, sans-serif" font-size="13">1. Lock raw bytes in S3 first</text>
     <text x="20" y="104" fill="#CBD5E1" font-family="'DM Sans', system-ui, sans-serif" font-size="13">2. Upsert claim in Postgres</text>
     <rect x="20" y="122" width="204" height="28" rx="6" fill="#0B1F3A" stroke="#06B6D4" stroke-opacity="0.55" stroke-width="1" />
@@ -79,13 +79,13 @@
 
   <!-- Arrow 2 -> 3 -->
   <line x1="582" y1="232" x2="626" y2="232" stroke="#06B6D4" stroke-width="2" marker-end="url(#arrow-cyan)" />
-  <text x="604" y="218" text-anchor="middle" fill="#94A3B8" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="10">ticket</text>
+  <text x="607" y="218" text-anchor="middle" fill="#94A3B8" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="9">ticket</text>
 
   <!-- Card 3: Redis Claim-Check Broker -->
   <g transform="translate(632, 148)">
     <rect width="224" height="168" rx="12" fill="#10294A" stroke="#1E4370" stroke-width="1.5" />
     <text x="20" y="30" fill="#06B6D4" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="11" font-weight="600" letter-spacing="1.4">03 · MESSAGE BROKER</text>
-    <text x="20" y="58" fill="#F8FAFC" font-family="'DM Sans', system-ui, sans-serif" font-size="18" font-weight="700">Redis Queue Broker</text>
+    <text x="20" y="57" fill="#F8FAFC" font-family="'DM Sans', system-ui, sans-serif" font-size="15.5" font-weight="700">Redis Queue Broker</text>
     <text x="20" y="84" fill="#CBD5E1" font-family="'DM Sans', system-ui, sans-serif" font-size="13">ClaimCheckEnvelope only</text>
     <text x="20" y="104" fill="#94A3B8" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="11">claim_id · uri · sha256</text>
     <rect x="20" y="122" width="184" height="28" rx="6" fill="#0B1F3A" stroke="#1E3A5F" stroke-width="1" />
@@ -99,7 +99,7 @@
   <g transform="translate(906, 148)">
     <rect width="238" height="168" rx="12" fill="#10294A" stroke="#06B6D4" stroke-width="1.75" />
     <text x="20" y="30" fill="#06B6D4" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="11" font-weight="600" letter-spacing="1.4">04 · ASYNC WORKER</text>
-    <text x="20" y="58" fill="#F8FAFC" font-family="'DM Sans', system-ui, sans-serif" font-size="18" font-weight="700">Worker &amp; FHIR Mapper</text>
+    <text x="20" y="57" fill="#F8FAFC" font-family="'DM Sans', system-ui, sans-serif" font-size="15.5" font-weight="700">Worker &amp; FHIR Mapper</text>
     <text x="20" y="84" fill="#CBD5E1" font-family="'DM Sans', system-ui, sans-serif" font-size="13">Re-verify SHA-256 first</text>
     <text x="20" y="104" fill="#CBD5E1" font-family="'DM Sans', system-ui, sans-serif" font-size="13">Map LOINC 8867-4 / 59408-5</text>
     <rect x="20" y="122" width="198" height="28" rx="6" fill="#0B1F3A" stroke="#06B6D4" stroke-opacity="0.55" stroke-width="1" />
@@ -114,7 +114,7 @@
 
   <!-- FastAPI -> PostgreSQL (claim upsert) -->
   <path d="M 508 316 L 508 384" fill="none" stroke="#64748B" stroke-width="1.75" stroke-dasharray="5 4" marker-end="url(#arrow-slate)" />
-  <text x="518" y="368" fill="#94A3B8" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="10.5">2. ON CONFLICT claim</text>
+  <text x="518" y="340" fill="#94A3B8" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="10.5">2. ON CONFLICT claim</text>
 
   <!-- Worker -> WORM Object Store (fetch & re-verify SHA-256) -->
   <path d="M 960 316 L 960 364 L 274 364 L 274 384" fill="none" stroke="#06B6D4" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#arrow-cyan)" />

@@ -3,6 +3,7 @@ import Link from "next/link";
 
 import { Container } from "@/components/ui/Container";
 import Section from "@/components/ui/Section";
+import { SectionHeading } from "@/components/ui/SectionHeading";
 import { TextLink } from "@/components/ui/TextLink";
 import { site } from "@/data/site";
 import { socialMetadata } from "@/lib/page-metadata";
@@ -32,18 +33,12 @@ export default function TilIndexPage() {
     <Section spacing="spacious">
       <Container>
         <div className="max-w-3xl">
-          <p className="mb-4 font-mono text-sm uppercase tracking-[0.18em] text-[var(--color-accent)]">
-            Today I Learned
-          </p>
-
-          <h1 className="font-display text-4xl font-semibold tracking-tight leading-tight md:text-5xl">
-            Short notes.
-          </h1>
-
-          <p className="mt-6 max-w-2xl text-lg leading-8 text-ink-muted">
-            One-minute lessons from hospital workflows, data pipelines, and
-            backend engineering, written in plain language.
-          </p>
+          <SectionHeading
+            as="h1"
+            eyebrow="Today I Learned"
+            title="Short notes."
+            description="One-minute lessons from hospital workflows, data pipelines, and backend engineering, written in plain language."
+          />
 
           <nav
             aria-label="Writing sections"
@@ -51,13 +46,13 @@ export default function TilIndexPage() {
           >
             <Link
               href="/blog"
-              className="rounded-full px-4 py-1.5 text-sm font-medium text-ink-muted transition-colors duration-200 hover:bg-card-strong hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
+              className="rounded-full px-4 py-1.5 text-sm font-medium text-ink-muted transition-colors duration-200 hover:bg-tint hover:text-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
             >
               Articles
             </Link>
             <span
               aria-current="page"
-              className="rounded-full bg-ink px-4 py-1.5 text-sm font-medium text-canvas"
+              className="rounded-full bg-brand px-4 py-1.5 text-sm font-medium text-on-brand"
             >
               Today I Learned
             </span>
@@ -77,7 +72,7 @@ export default function TilIndexPage() {
                   <span aria-hidden="true">·</span>
                   <span>1 min read</span>
                   {frontmatter.draft ? (
-                    <span className="rounded-full bg-lilac/60 px-2 py-0.5 text-ink">
+                    <span className="rounded-full border border-tint-border bg-tint px-2 py-0.5 text-brand">
                       Draft
                     </span>
                   ) : null}

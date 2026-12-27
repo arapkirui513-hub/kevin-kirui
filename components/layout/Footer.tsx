@@ -3,6 +3,7 @@ import Link from "next/link";
 import { verifyUrl } from "@/components/certificates/certificate-list";
 import { Container } from "@/components/ui/Container";
 import { HeartbeatDivider } from "@/components/ui/HeartbeatDivider";
+import { navItems } from "@/data/navigation";
 import { site } from "@/data/site";
 import { socialLinks } from "@/data/social-links";
 
@@ -16,7 +17,7 @@ export function Footer() {
 
         <div className="flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
           <div>
-            <h2 className="font-[var(--font-heading)] text-xl font-semibold text-ink">
+            <h2 className="font-display text-xl font-semibold text-ink">
               {site.name}
             </h2>
 
@@ -35,31 +36,8 @@ export function Footer() {
               href={verifyUrl("FR-D11-6E49A-BC453")}
               target="_blank"
               rel="noopener noreferrer"
-              aria-label="Verify Kevin Kirui's FlyRank AI Internship credential FR-D11-6E49A-BC453"
-              // Below 360px the Verify pill wraps onto its own row, indented
-              // to line up with the text. `!` beats the inline styles.
-              className="max-[359px]:flex-wrap! max-[359px]:gap-y-2.5!"
-              style={{
-                boxSizing: "border-box",
-                margin: "0",
-                padding: "14px 18px",
-                border: "1px solid #DDE4E7",
-                background: "#FFFFFF",
-                textDecoration: "none",
-                fontFamily:
-                  "-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif",
-                fontStyle: "normal",
-                lineHeight: "1.25",
-                textTransform: "none",
-                float: "none",
-                WebkitFontSmoothing: "antialiased",
-                display: "inline-flex",
-                alignItems: "center",
-                gap: "14px",
-                borderRadius: "20px",
-                boxShadow: "0 1px 2px rgba(5,31,33,0.05)",
-                maxWidth: "100%",
-              }}
+              aria-label="Verify Kevin Kirui's FlyRank AI Internship credential FR-D11-6E49A-BC453 (opens in a new tab)"
+              className="group inline-flex max-w-full items-center gap-3.5 rounded-[20px] border border-line bg-canvas px-4 py-3.5 shadow-[0_1px_2px_rgb(15_23_42/0.05)] transition-colors duration-200 hover:border-brand max-[359px]:flex-wrap max-[359px]:gap-y-2.5"
             >
               <svg
                 width="40"
@@ -69,13 +47,7 @@ export function Footer() {
                 xmlns="http://www.w3.org/2000/svg"
                 aria-hidden="true"
                 focusable="false"
-                style={{
-                  display: "block",
-                  flex: "none",
-                  opacity: "1",
-                  transform: "none",
-                  maxWidth: "none",
-                }}
+                className="block h-10 w-10 shrink-0"
               >
                 <rect width="96" height="96" rx="22" fill="#051F21" />
                 <path
@@ -84,116 +56,21 @@ export function Footer() {
                 />
               </svg>
 
-              <span
-                style={{
-                  margin: "0",
-                  padding: "0",
-                  border: "0",
-                  background: "none",
-                  color: "inherit",
-                  fontWeight: "400",
-                  fontStyle: "normal",
-                  letterSpacing: "normal",
-                  textTransform: "none",
-                  textDecoration: "none",
-                  whiteSpace: "normal",
-                  float: "none",
-                  display: "flex",
-                  flexDirection: "column",
-                  gap: "4px",
-                  minWidth: "0",
-                }}
-              >
-                <span
-                  style={{
-                    margin: "0",
-                    padding: "0",
-                    border: "0",
-                    background: "none",
-                    color: "rgba(5,31,33,0.5)",
-                    fontWeight: "700",
-                    fontStyle: "normal",
-                    letterSpacing: "0.14em",
-                    textTransform: "uppercase",
-                    textDecoration: "none",
-                    whiteSpace: "normal",
-                    float: "none",
-                    fontFamily:
-                      "ui-monospace,SFMono-Regular,Menlo,Consolas,monospace",
-                    fontSize: "9px",
-                  }}
-                >
+              <span className="flex min-w-0 flex-col gap-0.5 leading-tight">
+                <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-ink-muted">
                   FlyRank AI Internship
                 </span>
 
-                <span
-                  style={{
-                    margin: "0",
-                    padding: "0",
-                    border: "0",
-                    background: "none",
-                    color: "#051F21",
-                    fontWeight: "600",
-                    fontStyle: "normal",
-                    letterSpacing: "-0.01em",
-                    textTransform: "none",
-                    textDecoration: "none",
-                    whiteSpace: "nowrap",
-                    float: "none",
-                    fontSize: "15px",
-                  }}
-                >
+                <span className="whitespace-nowrap text-[15px] font-semibold tracking-[-0.01em] text-ink">
                   Verified credential
                 </span>
 
-                <span
-                  style={{
-                    margin: "0",
-                    padding: "0",
-                    border: "0",
-                    background: "none",
-                    color: "#1A7A4A",
-                    fontWeight: "400",
-                    fontStyle: "normal",
-                    letterSpacing: "normal",
-                    textTransform: "none",
-                    textDecoration: "none",
-                    whiteSpace: "normal",
-                    float: "none",
-                    fontFamily:
-                      "ui-monospace,SFMono-Regular,Menlo,Consolas,monospace",
-                    fontSize: "11px",
-                  }}
-                >
+                <span className="font-mono text-xs text-brand">
                   FR-D11-6E49A-BC453
                 </span>
               </span>
 
-              <span
-                // 54px = 40px logo + 14px gap, so the wrapped pill sits under the text.
-                className="max-[359px]:ml-[54px]!"
-                style={{
-                  margin: "0",
-                  padding: "6px 12px",
-                  border: "1px solid rgba(84,227,153,0.28)",
-                  background: "rgba(84,227,153,0.12)",
-                  color: "#1A7A4A",
-                  fontWeight: "600",
-                  fontStyle: "normal",
-                  letterSpacing: "normal",
-                  textTransform: "none",
-                  textDecoration: "none",
-                  whiteSpace: "normal",
-                  float: "none",
-                  display: "flex",
-                  alignItems: "center",
-                  gap: "6px",
-                  marginLeft: "8px",
-                  borderRadius: "9999px",
-                  fontSize: "12px",
-                  flex: "none",
-                }}
-              >
+              <span className="ml-2 inline-flex shrink-0 items-center gap-1.5 rounded-full border border-tint-border bg-tint px-3 py-1.5 text-xs font-semibold text-brand transition-colors group-hover:border-brand max-[359px]:ml-[54px]">
                 <svg
                   width="13"
                   height="13"
@@ -202,24 +79,18 @@ export function Footer() {
                   xmlns="http://www.w3.org/2000/svg"
                   aria-hidden="true"
                   focusable="false"
-                  style={{
-                    display: "block",
-                    flex: "none",
-                    opacity: "1",
-                    transform: "none",
-                    maxWidth: "none",
-                  }}
+                  className="block shrink-0"
                 >
                   <circle
                     cx="12"
                     cy="12"
                     r="10"
-                    stroke="#1A7A4A"
-                    strokeWidth="1.5"
+                    stroke="currentColor"
+                    strokeWidth="1.75"
                   />
                   <path
                     d="M7.9 12.3l2.8 2.8 5.4-5.8"
-                    stroke="#1A7A4A"
+                    stroke="currentColor"
                     strokeWidth="1.8"
                     strokeLinecap="round"
                     strokeLinejoin="round"
@@ -231,52 +102,37 @@ export function Footer() {
 
             {/* Footer navigation & social links */}
             <nav aria-label="Footer navigation">
-              <ul className="flex flex-wrap gap-x-6 gap-y-2 text-sm text-ink-muted">
+              <ul className="flex flex-wrap gap-x-5 gap-y-2 text-sm text-ink-muted">
+                {navItems.map((item) => (
+                  <li key={item.href}>
+                    <Link
+                      href={item.href}
+                      className="inline-block rounded-sm py-1.5 transition-colors hover:text-brand"
+                    >
+                      {item.label}
+                    </Link>
+                  </li>
+                ))}
                 <li>
-                  <Link href="/about" className="transition-colors hover:text-brand">
-                    About
-                  </Link>
-                </li>
-                <li>
-                  <Link href="/work" className="transition-colors hover:text-brand">
-                    Projects
-                  </Link>
-                </li>
-                <li>
-                  <Link href="/blog" className="transition-colors hover:text-brand">
-                    Blog
-                  </Link>
-                </li>
-                <li>
-                  <Link href="/til" className="transition-colors hover:text-brand">
-                    TIL
-                  </Link>
-                </li>
-                <li>
-                  <Link href="/contact" className="transition-colors hover:text-brand">
-                    Contact
-                  </Link>
-                </li>
-                <li>
-                  <Link
+                  <a
                     href={socialLinks.github}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="transition-colors hover:text-brand"
+                    className="inline-block rounded-sm py-1.5 transition-colors hover:text-brand"
                   >
                     GitHub
-                  </Link>
+                  </a>
                 </li>
 
                 <li>
-                  <Link
+                  <a
                     href={socialLinks.linkedin}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="transition-colors hover:text-brand"
+                    className="inline-block rounded-sm py-1.5 transition-colors hover:text-brand"
                   >
                     LinkedIn
-                  </Link>
+                  </a>
                 </li>
               </ul>
             </nav>
