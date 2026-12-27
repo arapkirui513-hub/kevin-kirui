@@ -5,7 +5,7 @@ import {
   useCallback,
   useContext,
   useEffect,
-  useState,
+  useSyncExternalStore,
   type ReactNode,
 } from "react";
 
@@ -22,11 +22,52 @@ type ThemeContextType = {
 
 const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
 
-function getSystemTheme(): ResolvedTheme {
-  if (typeof window === "undefined") return "light";
+const listeners = new Set<() => void>();
+
+function notifyThemeListeners() {
+  for (const listener of listeners) {
+    listener();
+  }
+}
+
+const emptySubscribe = () => () => {};
+
+function getThemeSnapshot(): Theme {
+  try {
+    const stored = localStorage.getItem("theme");
+    if (stored === "light" || stored === "dark" || stored === "system") {
+      return stored;
+    }
+  } catch {
+    // Ignore storage errors in restricted contexts
+  }
+  return "system";
+}
+
+function getThemeServerSnapshot(): Theme {
+  return "system";
+}
+
+function subscribeTheme(callback: () => void) {
+  listeners.add(callback);
+  const mediaQuery = window.matchMedia("(prefers-color-scheme: dark)");
+  mediaQuery.addEventListener("change", callback);
+  window.addEventListener("storage", callback);
+  return () => {
+    listeners.delete(callback);
+    mediaQuery.removeEventListener("change", callback);
+    window.removeEventListener("storage", callback);
+  };
+}
+
+function getSystemSnapshot(): ResolvedTheme {
   return window.matchMedia("(prefers-color-scheme: dark)").matches
     ? "dark"
     : "light";
+}
+
+function getSystemServerSnapshot(): ResolvedTheme {
+  return "light";
 }
 
 function applyTheme(resolved: ResolvedTheme) {
@@ -43,62 +84,38 @@ function applyTheme(resolved: ResolvedTheme) {
 }
 
 export function ThemeProvider({ children }: { children: ReactNode }) {
-  const [theme, setThemeState] = useState<Theme>("system");
-  const [resolvedTheme, setResolvedTheme] = useState<ResolvedTheme>("light");
-  const [mounted, setMounted] = useState(false);
+  const mounted = useSyncExternalStore(
+    emptySubscribe,
+    () => true,
+    () => false,
+  );
+
+  const theme = useSyncExternalStore(
+    subscribeTheme,
+    getThemeSnapshot,
+    getThemeServerSnapshot,
+  );
+
+  const systemTheme = useSyncExternalStore(
+    subscribeTheme,
+    getSystemSnapshot,
+    getSystemServerSnapshot,
+  );
+
+  const resolvedTheme: ResolvedTheme =
+    theme === "system" ? systemTheme : theme;
 
   useEffect(() => {
-    const stored = localStorage.getItem("theme") as Theme | null;
-    const initialTheme: Theme =
-      stored === "light" || stored === "dark" || stored === "system"
-        ? stored
-        : "system";
-
-    const system = getSystemTheme();
-    const resolved: ResolvedTheme =
-      initialTheme === "system" ? system : initialTheme;
-
-    setThemeState(initialTheme);
-    setResolvedTheme(resolved);
-    applyTheme(resolved);
-    setMounted(true);
-
-    const mediaQuery = window.matchMedia("(prefers-color-scheme: dark)");
-    const handleMediaChange = (e: MediaQueryListEvent) => {
-      const currentStored = localStorage.getItem("theme");
-      if (!currentStored || currentStored === "system") {
-        const newResolved: ResolvedTheme = e.matches ? "dark" : "light";
-        setResolvedTheme(newResolved);
-        applyTheme(newResolved);
-      }
-    };
-
-    mediaQuery.addEventListener("change", handleMediaChange);
-
-    const handleStorage = (e: StorageEvent) => {
-      if (e.key === "theme") {
-        const next = (e.newValue as Theme) || "system";
-        setThemeState(next);
-        const nextResolved = next === "system" ? getSystemTheme() : next;
-        setResolvedTheme(nextResolved);
-        applyTheme(nextResolved);
-      }
-    };
-
-    window.addEventListener("storage", handleStorage);
-
-    return () => {
-      mediaQuery.removeEventListener("change", handleMediaChange);
-      window.removeEventListener("storage", handleStorage);
-    };
-  }, []);
+    applyTheme(resolvedTheme);
+  }, [resolvedTheme]);
 
   const setTheme = useCallback((newTheme: Theme) => {
-    setThemeState(newTheme);
-    localStorage.setItem("theme", newTheme);
-    const resolved = newTheme === "system" ? getSystemTheme() : newTheme;
-    setResolvedTheme(resolved);
-    applyTheme(resolved);
+    try {
+      localStorage.setItem("theme", newTheme);
+    } catch {
+      // Storage unavailable
+    }
+    notifyThemeListeners();
   }, []);
 
   const toggleTheme = useCallback(() => {
