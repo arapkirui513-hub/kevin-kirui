@@ -8,9 +8,21 @@ export type FeaturedCardItem = {
   proof: string;
 };
 
+export type ProofMetric = {
+  value: string;
+  label: string;
+  href?: string;
+  linkText?: string;
+};
+
 export const home = {
   hero: {
     role: "Healthcare Workflow and AI Systems Designer",
+    storyPill: {
+      label: "From Hospital Wards to Backend Systems",
+      cta: "Read Story",
+      href: "/about",
+    },
     valueProp:
       "Trained across 3 Kenyan referral hospitals, I engineer resilient clinical data pipelines and bounded AI tools that prevent alert fatigue, protect Protected Health Information (PHI), and fix broken operational handoffs.",
     primaryCta: {
@@ -18,7 +30,7 @@ export const home = {
       href: "#projects",
     },
     clinicalCta: {
-      label: "Read clinical background",
+      label: "My Clinical Journey",
       href: "/about",
     },
   },
@@ -31,12 +43,14 @@ export const home = {
     {
       value: "3",
       label: "Kenyan referral hospitals (KMTC clinical placements)",
+      href: "/about",
+      linkText: "Explore clinical placements",
     },
     {
       value: "65/65",
       label: "dbt data quality tests passing on DuckDB",
     },
-  ],
+  ] satisfies readonly ProofMetric[],
 
   featuredWork: {
     eyebrow: "Selected Work",
