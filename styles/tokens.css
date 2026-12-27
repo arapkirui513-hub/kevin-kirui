@@ -1,11 +1,8 @@
 /* ===========================
    Design tokens: Clinical Teal + Deep Slate
    ---------------------------
-   60% Neutral base (#F8FAFC canvas, #FFFFFF surface, #E2E8F0 border)
-   30% Structural anchor (#0F172A headings/ink, #475569 muted body)
-   10% Intentional color (#0F766E clinical teal actions/live, #B45309 amber status)
-
-   Light-only by design: color-scheme is pinned to light.
+   Light mode default with Clinical Midnight dark mode.
+   Supports explicit theme selection (light/dark) and system preference.
    =========================== */
 
 :root {
@@ -15,6 +12,7 @@
 
   --palette-base: #f8fafc;
   --palette-surface: #ffffff;
+  --palette-surface-strong: #f1f5f9;
   --palette-border: #e2e8f0;
   --palette-border-strong: #cbd5e1;
 
@@ -45,7 +43,7 @@
 
   --color-background: var(--palette-base);
   --color-surface: var(--palette-surface);
-  --color-surface-strong: var(--palette-surface);
+  --color-surface-strong: var(--palette-surface-strong);
 
   --color-text: var(--palette-ink);
   --color-primary: var(--palette-ink);
@@ -113,3 +111,115 @@
     --space-section-spacious: 4.5rem;
   }
 }
+
+/* ===========================
+   Dark Mode Tokens: Clinical Midnight
+   =========================== */
+
+.dark,
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  /* ---------- Palette (raw dark) ---------- */
+  --palette-base: #090d16;
+  --palette-surface: #0f172a;
+  --palette-surface-strong: #1e293b;
+  --palette-border: #1e293b;
+  --palette-border-strong: #334155;
+
+  --palette-ink: #f8fafc;
+  --palette-slate-muted: #94a3b8;
+  --palette-slate-subtle: #64748b;
+
+  --palette-teal: #14b8a6;
+  --palette-teal-deep: #2dd4bf;
+  --palette-teal-tint: rgba(20, 184, 166, 0.12);
+  --palette-teal-border: rgba(45, 212, 191, 0.28);
+
+  --palette-amber: #f59e0b;
+  --palette-amber-tint: rgba(245, 158, 11, 0.12);
+  --palette-amber-border: rgba(245, 158, 11, 0.28);
+
+  --palette-capstone: #94a3b8;
+  --palette-capstone-tint: rgba(148, 163, 184, 0.12);
+
+  --palette-lilac: rgba(20, 184, 166, 0.15);
+  --palette-mauve: #94a3b8;
+  --palette-sky: #334155;
+  --palette-lavender: #1e293b;
+
+  /* ---------- Colour (semantic dark) ---------- */
+  --color-background: var(--palette-base);
+  --color-surface: var(--palette-surface);
+  --color-surface-strong: var(--palette-surface-strong);
+
+  --color-text: var(--palette-ink);
+  --color-primary: var(--palette-ink);
+  --color-muted: var(--palette-slate-muted);
+  --color-subtle: var(--palette-slate-subtle);
+
+  --color-accent: var(--palette-teal);
+  --color-accent-hover: var(--palette-teal-deep);
+  --color-accent-text: var(--palette-teal-deep);
+  --color-on-accent: #042f2e;
+
+  --color-tint: var(--palette-teal-tint);
+  --color-tint-border: var(--palette-teal-border);
+
+  --color-border: var(--palette-border);
+  --color-border-strong: var(--palette-border-strong);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+
+    --palette-base: #090d16;
+    --palette-surface: #0f172a;
+    --palette-surface-strong: #1e293b;
+    --palette-border: #1e293b;
+    --palette-border-strong: #334155;
+
+    --palette-ink: #f8fafc;
+    --palette-slate-muted: #94a3b8;
+    --palette-slate-subtle: #64748b;
+
+    --palette-teal: #14b8a6;
+    --palette-teal-deep: #2dd4bf;
+    --palette-teal-tint: rgba(20, 184, 166, 0.12);
+    --palette-teal-border: rgba(45, 212, 191, 0.28);
+
+    --palette-amber: #f59e0b;
+    --palette-amber-tint: rgba(245, 158, 11, 0.12);
+    --palette-amber-border: rgba(245, 158, 11, 0.28);
+
+    --palette-capstone: #94a3b8;
+    --palette-capstone-tint: rgba(148, 163, 184, 0.12);
+
+    --palette-lilac: rgba(20, 184, 166, 0.15);
+    --palette-mauve: #94a3b8;
+    --palette-sky: #334155;
+    --palette-lavender: #1e293b;
+
+    --color-background: var(--palette-base);
+    --color-surface: var(--palette-surface);
+    --color-surface-strong: var(--palette-surface-strong);
+
+    --color-text: var(--palette-ink);
+    --color-primary: var(--palette-ink);
+    --color-muted: var(--palette-slate-muted);
+    --color-subtle: var(--palette-slate-subtle);
+
+    --color-accent: var(--palette-teal);
+    --color-accent-hover: var(--palette-teal-deep);
+    --color-accent-text: var(--palette-teal-deep);
+    --color-on-accent: #042f2e;
+
+    --color-tint: var(--palette-teal-tint);
+    --color-tint-border: var(--palette-teal-border);
+
+    --color-border: var(--palette-border);
+    --color-border-strong: var(--palette-border-strong);
+  }
+}
+
