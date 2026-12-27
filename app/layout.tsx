@@ -26,10 +26,7 @@ const ibmPlexMono = IBM_Plex_Mono({
 });
 
 export const viewport: Viewport = {
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#F8FAFC" },
-    { media: "(prefers-color-scheme: dark)", color: "#090D16" },
-  ],
+  themeColor: "#F8FAFC",
 };
 
 export const metadata: Metadata = {
@@ -85,7 +82,7 @@ const themeScript = `
 (function() {
   try {
     var stored = localStorage.getItem('theme');
-    var dark = stored === 'dark' || (!stored && window.matchMedia('(prefers-color-scheme: dark)').matches);
+    var dark = stored === 'dark';
     if (dark) {
       document.documentElement.classList.add('dark');
       document.documentElement.setAttribute('data-theme', 'dark');
@@ -110,6 +107,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
+      data-theme="light"
       suppressHydrationWarning
       className={`${dmSans.variable} ${ibmPlexMono.variable}`}
     >
