@@ -81,7 +81,8 @@ export const metadata: Metadata = {
 const themeScript = `
 (function() {
   try {
-    var stored = localStorage.getItem('theme');
+    localStorage.removeItem('theme');
+    var stored = localStorage.getItem('theme-preference');
     var dark = stored === 'dark';
     if (dark) {
       document.documentElement.classList.add('dark');

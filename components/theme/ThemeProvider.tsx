@@ -32,10 +32,12 @@ function notifyThemeListeners() {
 
 const emptySubscribe = () => () => {};
 
+const THEME_STORAGE_KEY = "theme-preference";
+
 function getThemeSnapshot(): Theme {
   try {
-    const stored = localStorage.getItem("theme");
-    if (stored === "light" || stored === "dark" || stored === "system") {
+    const stored = localStorage.getItem(THEME_STORAGE_KEY);
+    if (stored === "light" || stored === "dark") {
       return stored;
     }
   } catch {
@@ -111,7 +113,7 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
 
   const setTheme = useCallback((newTheme: Theme) => {
     try {
-      localStorage.setItem("theme", newTheme);
+      localStorage.setItem(THEME_STORAGE_KEY, newTheme);
     } catch {
       // Storage unavailable
     }
