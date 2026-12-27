@@ -14,7 +14,7 @@ export const cvs = [
   { id: "healthtech", title: "Software and Healthcare AI CV", base: "Kevin-Kirui-HealthTech-CV" },
   {
     id: "biomedical",
-    title: "Biomedical engineering CV",
+    title: "Biomedical Engineering CV",
     base: "Kevin-Kirui-Biomedical-Engineering-CV",
   },
 ] as const;
