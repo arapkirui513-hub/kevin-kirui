@@ -41,11 +41,11 @@ function getThemeSnapshot(): Theme {
   } catch {
     // Ignore storage errors in restricted contexts
   }
-  return "system";
+  return "light";
 }
 
 function getThemeServerSnapshot(): Theme {
-  return "system";
+  return "light";
 }
 
 function subscribeTheme(callback: () => void) {
