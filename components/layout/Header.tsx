@@ -4,6 +4,7 @@ import { Container } from "@/components/ui/Container";
 import { SocialIcons } from "@/components/ui/SocialIcons";
 import { MobileNav } from "@/components/layout/MobileNav";
 import { NavPill } from "@/components/layout/NavPill";
+import { ThemeToggle } from "@/components/theme/ThemeToggle";
 import { site } from "@/data/site";
 
 export function Header() {
@@ -31,6 +32,7 @@ export function Header() {
 
           <div className="flex items-center gap-1.5 justify-self-end md:col-start-3 md:row-start-1">
             <SocialIcons />
+            <ThemeToggle />
             <MobileNav />
           </div>
         </Container>

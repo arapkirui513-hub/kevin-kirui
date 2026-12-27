@@ -147,7 +147,7 @@
 }
 
 .case-study-content th {
-  background: rgb(13 14 17 / 0.04);
+  background: var(--color-card-strong);
   color: var(--color-primary);
   font-weight: 600;
 }
@@ -182,11 +182,29 @@
   overflow-x: auto;
   white-space: pre;
   box-sizing: border-box;
+  padding: 1.25rem;
+  border-radius: var(--radius-md);
+  background: var(--color-card-strong);
+  border: 1px solid var(--color-border);
+  color: var(--color-text);
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  line-height: 1.6;
 }
 
 .case-study-content code {
   overflow-wrap: anywhere;
   word-break: break-word;
+}
+
+.case-study-content :not(pre) > code {
+  font-family: var(--font-mono);
+  font-size: 0.875em;
+  padding: 0.2em 0.4em;
+  border-radius: var(--radius-sm);
+  background: var(--color-card-strong);
+  border: 1px solid var(--color-border);
+  color: var(--color-text);
 }
 
 /* ---------- TIL notes (compact variant) ----------
@@ -216,6 +234,9 @@
 .til-content pre {
   padding: 1rem;
   border-radius: var(--radius-md);
-  background: rgb(13 14 17 / 0.04);
+  background: var(--color-card-strong);
+  border: 1px solid var(--color-border);
+  color: var(--color-text);
+  font-family: var(--font-mono);
   font-size: 0.875rem;
 }
