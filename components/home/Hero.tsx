@@ -17,14 +17,16 @@ export function Hero() {
               <div className="mb-4">
                 <Link
                   href={home.hero.storyPill.href}
-                  className="group inline-flex items-center gap-2 rounded-full border border-tint-border bg-tint/80 px-3.5 py-1.5 text-xs font-medium text-ink transition-colors hover:border-brand hover:bg-card focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
+                  className="group inline-flex flex-wrap items-center gap-x-2 gap-y-1 rounded-full border border-tint-border bg-tint/80 px-3.5 py-1.5 text-xs font-medium text-ink transition-colors hover:border-brand hover:bg-card focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
                 >
-                  <span className="relative flex h-2 w-2">
-                    <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-brand opacity-75 motion-reduce:hidden" />
-                    <span className="relative inline-flex h-2 w-2 rounded-full bg-brand" />
+                  <span className="inline-flex items-center gap-2">
+                    <span className="relative flex h-2 w-2 shrink-0">
+                      <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-brand opacity-75 motion-reduce:hidden" />
+                      <span className="relative inline-flex h-2 w-2 rounded-full bg-brand" />
+                    </span>
+                    <span>{home.hero.storyPill.label}</span>
                   </span>
-                  <span>{home.hero.storyPill.label}</span>
-                  <span className="font-semibold text-brand transition-transform duration-150 group-hover:translate-x-0.5">
+                  <span className="whitespace-nowrap font-semibold text-brand transition-transform duration-150 group-hover:translate-x-0.5">
                     {home.hero.storyPill.cta} <span aria-hidden="true">&rarr;</span>
                   </span>
                 </Link>
@@ -46,9 +48,9 @@ export function Hero() {
 
               <Button
                 variant="secondary"
-                href={home.hero.clinicalCta.href}
+                href={home.hero.secondaryCta.href}
               >
-                <span>{home.hero.clinicalCta.label}</span>
+                <span>{home.hero.secondaryCta.label}</span>
                 <span aria-hidden="true">&rarr;</span>
               </Button>
 
@@ -61,8 +63,8 @@ export function Hero() {
             alt={site.author.name}
             width={160}
             height={160}
-            priority
-            className="h-24 w-24 shrink-0 rounded-full border-2 border-tint-border object-cover sm:h-32 sm:w-32 md:h-36 md:w-36"
+            preload
+            className="h-28 w-28 shrink-0 rounded-full border-2 border-tint-border object-cover ring-4 ring-tint sm:h-36 sm:w-36 md:h-40 md:w-40"
           />
         </div>
       </Container>

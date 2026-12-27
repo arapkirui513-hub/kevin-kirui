@@ -45,7 +45,7 @@ export function CaseSummary(props: CaseSummaryProps) {
   return (
     <section
       aria-label="60-second summary"
-      className="not-prose mb-12 rounded-card border border-lavender/70 bg-lilac/15 p-6 sm:p-8"
+      className="mb-12 rounded-card border border-tint-border bg-tint p-6 sm:p-8"
     >
       <p className="font-mono text-xs uppercase tracking-[0.14em] text-ink-subtle">
         60-second summary

@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 
 import { MDXContent } from "@/components/mdx/MDXContent";
+import { ReadingProgress } from "@/components/reading/ReadingProgress";
 import { Container } from "@/components/ui/Container";
 import Section from "@/components/ui/Section";
 import { TextLink } from "@/components/ui/TextLink";
@@ -103,64 +104,68 @@ export default async function BlogArticlePage({
   );
 
   return (
-    <Section spacing="spacious">
-      <Container>
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: serializeJsonLd(techArticle),
-          }}
-        />
+    <>
+      <ReadingProgress />
 
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: serializeJsonLd(breadcrumb),
-          }}
-        />
+      <Section spacing="spacious">
+        <Container>
+          <script
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{
+              __html: serializeJsonLd(techArticle),
+            }}
+          />
 
-        <header className="mx-auto max-w-3xl">
-          <Link
-            href="/blog"
-            className="font-mono text-xs uppercase tracking-[0.14em] text-ink-subtle transition-colors hover:text-ink"
-          >
-            ← Back to Articles
-          </Link>
+          <script
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{
+              __html: serializeJsonLd(breadcrumb),
+            }}
+          />
 
-          <div className="mt-6 font-mono text-xs uppercase tracking-[0.14em] text-ink-subtle">
-            {frontmatter.category} · {frontmatter.readingTime}
+          <header className="mx-auto max-w-3xl">
+            <Link
+              href="/blog"
+              className="inline-block py-1 font-mono text-xs uppercase tracking-[0.14em] text-ink-subtle transition-colors hover:text-brand"
+            >
+              ← Back to Articles
+            </Link>
+
+            <div className="mt-6 font-mono text-xs uppercase tracking-[0.14em] text-ink-subtle">
+              {frontmatter.category} · {frontmatter.readingTime}
+            </div>
+
+            <h1 className="mt-4 font-display text-4xl font-semibold tracking-tight leading-tight md:text-5xl">
+              {frontmatter.title}
+            </h1>
+
+            <p className="mt-6 text-lg leading-8 text-ink-muted">
+              {frontmatter.summary}
+            </p>
+
+            <time
+              dateTime={frontmatter.date}
+              className="mt-6 block font-mono text-sm text-ink-subtle"
+            >
+              {frontmatter.date}
+            </time>
+          </header>
+
+          <div className="mx-auto mt-14 max-w-3xl">
+            <MDXContent source={content} />
           </div>
 
-          <h1 className="mt-4 font-display text-4xl font-semibold tracking-tight leading-tight md:text-5xl">
-            {frontmatter.title}
-          </h1>
-
-          <p className="mt-6 text-lg leading-8 text-ink-muted">
-            {frontmatter.summary}
-          </p>
-
-          <time
-            dateTime={frontmatter.date}
-            className="mt-6 block font-mono text-sm text-ink-subtle"
+          <nav
+            aria-label="Article navigation"
+            className="mx-auto mt-16 flex max-w-3xl flex-wrap items-center justify-between gap-4 border-t border-line pt-8"
           >
-            {frontmatter.date}
-          </time>
-        </header>
-
-        <article className="mx-auto mt-14 max-w-3xl">
-          <MDXContent source={content} />
-        </article>
-
-        <nav
-          aria-label="Article navigation"
-          className="mx-auto mt-16 flex max-w-3xl flex-wrap items-center justify-between gap-4 border-t border-line pt-8"
-        >
-          <TextLink href="/blog" showArrow={false}>
-            ← All articles
-          </TextLink>
-          <TextLink href="/til">Browse Today I Learned</TextLink>
-        </nav>
-      </Container>
-    </Section>
+            <TextLink href="/blog" showArrow={false}>
+              ← All articles
+            </TextLink>
+            <TextLink href="/til">Browse Today I Learned</TextLink>
+          </nav>
+        </Container>
+      </Section>
+    </>
   );
 }

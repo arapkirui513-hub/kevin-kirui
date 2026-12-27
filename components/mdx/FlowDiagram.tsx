@@ -38,7 +38,7 @@ function Arrow({ horizontal }: { horizontal: boolean }) {
       aria-hidden="true"
       focusable="false"
       className={clsx(
-        "shrink-0 self-center text-mauve",
+        "shrink-0 self-center text-ink-subtle",
         // Points down when stacked; right when laid out in a row.
         horizontal ? "rotate-90 @2xl:rotate-0" : "rotate-90",
       )}
@@ -74,7 +74,7 @@ export function FlowDiagram(props: FlowDiagramProps) {
       <div
         role="img"
         aria-label={title}
-        className="rounded-card border border-lavender/70 bg-lilac/15 p-4 sm:p-6"
+        className="rounded-card border border-tint-border bg-tint p-4 sm:p-6"
       >
         <p
           aria-hidden="true"
@@ -101,7 +101,7 @@ export function FlowDiagram(props: FlowDiagramProps) {
 
               <div
                 className={clsx(
-                  "min-w-0 rounded-md border border-sky bg-card-strong px-4 py-3",
+                  "min-w-0 rounded-md border border-line bg-card px-4 py-3",
                   horizontal && "@2xl:flex-1",
                 )}
               >

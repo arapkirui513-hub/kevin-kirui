@@ -52,7 +52,13 @@ export default function WorkPage() {
           <div className="mt-20 border-t border-line pt-14 md:mt-24 md:pt-16">
             <h2 className="h3">Other work</h2>
 
-            <ul className="mt-6 grid gap-4 md:grid-cols-2 md:gap-6">
+            <ul
+              className={
+                otherWork.length === 1
+                  ? "mt-6 grid max-w-2xl gap-4"
+                  : "mt-6 grid gap-4 md:grid-cols-2 md:gap-6"
+              }
+            >
               {otherWork.map((item) => (
                 <li
                   key={item.repository}

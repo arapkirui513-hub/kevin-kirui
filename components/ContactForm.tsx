@@ -53,9 +53,22 @@ export function ContactForm() {
 
   if (status === "success") {
     return (
-      <p className="mt-2 text-sm" style={{ color: "var(--color-accent)" }}>
-        Message sent. I&apos;ll get back to you soon.
-      </p>
+      <div
+        role="status"
+        aria-live="polite"
+        className="mt-6 rounded-card border border-tint-border bg-tint p-5"
+      >
+        <p className="text-sm font-medium text-brand">
+          Message sent. I&apos;ll get back to you soon.
+        </p>
+        <button
+          type="button"
+          onClick={() => setStatus("idle")}
+          className="mt-3 text-xs font-semibold text-ink underline underline-offset-4 transition-colors hover:text-brand"
+        >
+          Send another message
+        </button>
+      </div>
     );
   }
 
@@ -82,6 +95,8 @@ export function ContactForm() {
           type="text"
           id="name"
           name="name"
+          autoComplete="name"
+          placeholder="Your name"
           required
           maxLength={200}
           className={inputStyles}
@@ -96,6 +111,8 @@ export function ContactForm() {
           type="email"
           id="email"
           name="email"
+          autoComplete="email"
+          placeholder="you@company.com"
           required
           maxLength={320}
           className={inputStyles}
@@ -109,16 +126,27 @@ export function ContactForm() {
         <textarea
           id="message"
           name="message"
+          aria-describedby="message-hint"
+          placeholder="Share a brief overview of the role, clinical workflow, or system problem..."
           required
           minLength={10}
           maxLength={5000}
           rows={5}
           className={inputStyles}
         />
+        <p id="message-hint" className="mt-1.5 text-xs text-ink-subtle">
+          Minimum 10 characters.
+        </p>
       </div>
 
       {status === "error" && (
-        <p className="text-sm text-red-600">{errorMessage}</p>
+        <p
+          role="alert"
+          aria-live="assertive"
+          className="text-sm font-medium text-red-700 dark:text-red-400"
+        >
+          {errorMessage}
+        </p>
       )}
 
       <button

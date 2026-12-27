@@ -85,7 +85,7 @@ export default function ContactPage() {
           </div>
 
           <div className="grid gap-4 sm:grid-cols-2">
-            <div className="rounded-card border border-line bg-card p-5">
+            <div className="rounded-card border border-line bg-card p-5 sm:col-span-2">
               <h2 className="text-base font-semibold text-ink">Email</h2>
               <p className="mt-1.5 text-sm leading-relaxed text-ink-muted">
                 Best for a first message: a short description of the problem
@@ -102,34 +102,40 @@ export default function ContactPage() {
               </div>
             </div>
 
-            <div className="rounded-card border border-line bg-card p-5">
+            <div className="flex flex-col rounded-card border border-line bg-card p-5">
               <h2 className="text-base font-semibold text-ink">LinkedIn</h2>
+              <p className="mt-1.5 text-sm leading-relaxed text-ink-muted">
+                Background, clinical placements, and direct messaging.
+              </p>
               <TextLink
                 href={site.social.linkedin}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-3"
+                className="mt-auto pt-4"
               >
                 Connect on LinkedIn
               </TextLink>
             </div>
 
-            <CvDownloads
-              headingLevel="h2"
-              className="sm:col-span-2 lg:grid-cols-1"
-            />
-
-            <div className="rounded-card border border-line bg-card p-5 sm:col-span-2">
-              <h2 className="text-base font-semibold text-ink">See the work</h2>
+            <div className="flex flex-col rounded-card border border-line bg-card p-5">
+              <h2 className="text-base font-semibold text-ink">GitHub</h2>
+              <p className="mt-1.5 text-sm leading-relaxed text-ink-muted">
+                Source code, test suites, and technical repositories.
+              </p>
               <TextLink
                 href={site.social.github}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-3"
+                className="mt-auto pt-4"
               >
                 View GitHub Projects
               </TextLink>
             </div>
+
+            <CvDownloads
+              headingLevel="h2"
+              className="sm:col-span-2"
+            />
           </div>
         </div>
       </Container>

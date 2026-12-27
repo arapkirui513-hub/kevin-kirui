@@ -35,7 +35,7 @@ export function Figure({
 
   return (
     <figure className="my-12">
-      <div className="overflow-hidden rounded-2xl border border-black/10 bg-white shadow-sm">
+      <div className="overflow-hidden rounded-2xl border border-line bg-card shadow-sm">
         <Image
           src={src}
           alt={alt}
@@ -48,7 +48,7 @@ export function Figure({
       </div>
 
       {caption ? (
-        <figcaption className="mt-4 text-sm leading-relaxed text-black/60">
+        <figcaption className="mt-4 text-sm leading-relaxed text-ink-muted">
           {caption}
         </figcaption>
       ) : null}

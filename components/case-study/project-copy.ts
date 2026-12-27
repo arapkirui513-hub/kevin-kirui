@@ -1,3 +1,5 @@
+import type { ProjectStatus } from "@/components/ui/StatusBadge";
+
 // Per-project copy shown on the home page project blocks and the work
 // cards. Moved verbatim from CaseStudyCard.tsx.
 //   contribution -> "What I built"
@@ -11,6 +13,8 @@ export type ProjectImage = {
 };
 
 export type ProjectCopy = {
+  /** Epistemic evidence tier shown consistently across Home, Work, and detail pages. */
+  status: ProjectStatus;
   /** Alt text for the project image (screenshot or featuredImage). */
   imageAlt: string;
   contribution: string;
@@ -35,6 +39,7 @@ export type ProjectCopy = {
 
 export const projectCopy: Record<string, ProjectCopy> = {
   "ai-image-content-matching": {
+    status: "Capstone",
     imageAlt:
       "AI Image Understanding and Content Matching Engine precision by equipment category chart",
     contribution:
@@ -54,6 +59,7 @@ export const projectCopy: Record<string, ProjectCopy> = {
     },
   },
   "clinical-workflow-signal-audit": {
+    status: "Simulated Benchmark",
     imageAlt: "Signal Audit ICU dashboard prototype showing the operations overview",
     contribution:
       "Scoped, designed, and built the workflow audit and analysis.",
@@ -77,6 +83,7 @@ export const projectCopy: Record<string, ProjectCopy> = {
     hideLiveBadge: true,
   },
   "fhir-telemetry-pipeline": {
+    status: "Simulated Benchmark",
     imageAlt:
       "FHIR Clinical Telemetry Ingestion Pipeline Claim-Check architecture diagram",
     contribution:
@@ -101,6 +108,7 @@ export const projectCopy: Record<string, ProjectCopy> = {
       "Claim-Check ingestion architecture. Raw telemetry stays in WORM object storage; only metadata envelopes travel through Redis.",
   },
   "kenya-health-dashboard": {
+    status: "Live",
     imageAlt: "Kenya Health Facilities Dashboard Health Need Index",
     contribution:
       "Designed and built the county-level planning and analytics tool.",
@@ -121,6 +129,7 @@ export const projectCopy: Record<string, ProjectCopy> = {
     },
   },
   "maintenance-reporting-pipeline": {
+    status: "Prototype",
     imageAlt: "Biomedical Maintenance Reporting Pipeline PDF report preview",
     contribution:
       "Built the PDF report pipeline and the background job system that runs it.",
@@ -138,6 +147,7 @@ export const projectCopy: Record<string, ProjectCopy> = {
     },
   },
   "maintenance-triage": {
+    status: "Prototype",
     imageAlt:
       "Biomedical Maintenance Triage workflow from maintenance report to operational team",
     contribution:
@@ -155,6 +165,7 @@ export const projectCopy: Record<string, ProjectCopy> = {
     headerNote: "Built during the FlyRank AI internship.",
   },
   "remote-healthai-role-matcher": {
+    status: "Prototype",
     imageAlt: "Remote HealthAI Role Matcher workflow diagram",
     contribution:
       "Designed and built the multi-source scraping, scoring, and ranking pipeline.",

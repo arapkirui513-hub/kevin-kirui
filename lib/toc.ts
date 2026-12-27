@@ -9,13 +9,14 @@ export function extractHeadings(
   source: string
 ): TocHeading[] {
   const headings: TocHeading[] = [];
+  const withoutCodeBlocks = source.replace(/^```[\s\S]*?^```/gm, "");
 
   const regex = /^##\s+(.+)$/gm;
 
   let match: RegExpExecArray | null;
 
-  while ((match = regex.exec(source)) !== null) {
-    const text = match[1].trim();
+  while ((match = regex.exec(withoutCodeBlocks)) !== null) {
+    const text = match[1].trim().replace(/[`*_]/g, "");
 
     const id = slugify(text);
 

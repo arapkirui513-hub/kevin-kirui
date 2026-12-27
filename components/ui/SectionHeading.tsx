@@ -25,7 +25,7 @@ export function SectionHeading({
     <div className={className}>
       {eyebrow && <p className="label mb-4">{eyebrow}</p>}
 
-      <Heading className="h1">
+      <Heading className={as}>
         {title}
       </Heading>
 

@@ -33,9 +33,9 @@ export function Callout({
       </p>
 
       {title ? (
-        <h4 className="mt-2 font-display text-lg font-semibold text-ink">
+        <p className="mt-2 font-display text-lg font-semibold text-ink">
           {title}
-        </h4>
+        </p>
       ) : null}
 
       <div className="mt-3 text-ink">

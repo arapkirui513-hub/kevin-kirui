@@ -4,13 +4,16 @@ import { notFound } from "next/navigation";
 
 import { MDXContent } from "@/components/mdx/MDXContent";
 import { ReadingProgress } from "@/components/reading/ReadingProgress";
-import { TableOfContents } from "@/components/reading/TableOfContents";
+import {
+  MobileTableOfContents,
+  TableOfContents,
+} from "@/components/reading/TableOfContents";
 import { CaseStudyCard } from "@/components/case-study/CaseStudyCard";
 import { projectCopy, projectImage } from "@/components/case-study/project-copy";
 import { Container } from "@/components/ui/Container";
 import Section from "@/components/ui/Section";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { LiveBadge } from "@/components/ui/LiveBadge";
+import { StatusBadge } from "@/components/ui/StatusBadge";
 import { TextLink } from "@/components/ui/TextLink";
 import { Button } from "@/components/ui/Button";
 
@@ -170,7 +173,7 @@ export default async function CaseStudyPage({
           )}
 
           <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-3">
-            {caseStudy.frontmatter.demo && !copy?.hideLiveBadge && <LiveBadge />}
+            {copy?.status ? <StatusBadge status={copy.status} /> : null}
 
             {caseStudy.frontmatter.demo && (
               <TextLink
@@ -221,34 +224,31 @@ export default async function CaseStudyPage({
             </h2>
 
             <dl className="grid gap-6 sm:grid-cols-3">
-              <div className="rounded-card border border-line bg-card px-6 py-5">
-                <dd className="font-display text-3xl font-semibold leading-none tracking-tight text-ink">
-                  {caseStudy.frontmatter.year}
-                </dd>
-
+              <div className="flex flex-col-reverse rounded-card border border-line bg-card px-6 py-5">
                 <dt className="label mt-3">
                   Year
                 </dt>
+                <dd className="font-display text-3xl font-semibold leading-none tracking-tight text-ink">
+                  {caseStudy.frontmatter.year}
+                </dd>
               </div>
 
-              <div className="rounded-card border border-line bg-card px-6 py-5">
-                <dd className="font-display text-3xl font-semibold leading-none tracking-tight text-ink">
-                  {caseStudy.frontmatter.status}
-                </dd>
-
+              <div className="flex flex-col-reverse rounded-card border border-line bg-card px-6 py-5">
                 <dt className="label mt-3">
                   Status
                 </dt>
+                <dd className="font-display text-3xl font-semibold leading-none tracking-tight text-ink">
+                  {copy?.status ?? caseStudy.frontmatter.status}
+                </dd>
               </div>
 
-              <div className="rounded-card border border-line bg-card px-6 py-5">
-                <dd className="font-display text-3xl font-semibold leading-none tracking-tight text-ink">
-                  {caseStudy.frontmatter.readingTime}
-                </dd>
-
+              <div className="flex flex-col-reverse rounded-card border border-line bg-card px-6 py-5">
                 <dt className="label mt-3">
                   Reading Time
                 </dt>
+                <dd className="font-display text-3xl font-semibold leading-none tracking-tight text-ink">
+                  {caseStudy.frontmatter.readingTime}
+                </dd>
               </div>
             </dl>
 
@@ -271,10 +271,12 @@ export default async function CaseStudyPage({
 
             <div className="my-16 border-t border-line" />
 
-            <div className="mt-16 grid gap-16 lg:grid-cols-[minmax(0,1fr)_260px]">
-              <article className="min-w-0">
+            <MobileTableOfContents headings={headings} />
+
+            <div className="mt-8 grid gap-16 lg:mt-16 lg:grid-cols-[minmax(0,1fr)_260px]">
+              <div className="min-w-0">
                 <MDXContent source={caseStudy.source} />
-              </article>
+              </div>
 
               <TableOfContents headings={headings} />
             </div>

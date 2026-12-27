@@ -57,12 +57,12 @@ export function TableOfContents({
   }
 
   return (
-    <aside className="sticky top-24">
+    <aside className="sticky top-24 hidden lg:block">
       <h2 className="label mb-4">
         On this page
       </h2>
 
-      <nav>
+      <nav aria-label="Table of contents">
         <ul className="space-y-3">
           {headings.map((heading) => (
             <li key={heading.id}>
@@ -82,5 +82,34 @@ export function TableOfContents({
         </ul>
       </nav>
     </aside>
+  );
+}
+
+export function MobileTableOfContents({ headings }: TableOfContentsProps) {
+  if (headings.length === 0) {
+    return null;
+  }
+
+  return (
+    <details className="mb-10 rounded-card border border-line bg-card p-4 lg:hidden">
+      <summary className="cursor-pointer list-none font-mono text-xs font-semibold uppercase tracking-[0.12em] text-ink flex items-center justify-between gap-2">
+        <span>On this page ({headings.length} sections)</span>
+        <span aria-hidden="true" className="text-brand">+</span>
+      </summary>
+      <nav aria-label="Table of contents" className="mt-4 border-t border-line pt-3">
+        <ul className="space-y-2">
+          {headings.map((heading) => (
+            <li key={heading.id}>
+              <Link
+                href={`#${heading.id}`}
+                className="block rounded-sm py-1 text-sm text-ink-muted transition-colors hover:text-brand"
+              >
+                {heading.text}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    </details>
   );
 }
