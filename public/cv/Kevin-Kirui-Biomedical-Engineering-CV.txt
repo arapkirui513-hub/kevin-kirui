@@ -1,40 +1,38 @@
 KEVIN KIRUI
 Biomedical Engineering Technologist
-Nairobi, Kenya | +254 111 803 677 | kiruikevin91@gmail.com | kevinkirui.engineer | linkedin.com/in/kevin-kirui-ba9593275
+Nairobi, Kenya | +254 111 803 677 | kiruikevin91@gmail.com | kevinkirui.engineer | linkedin.com/in/kevin-kirui-ba9593275 | github.com/arapkirui513-hub
 
 PROFILE
 
-Biomedical Engineering graduate of Kenya Medical Training College (KMTC) holding a Diploma in Biomedical Engineering (Upgrading) and a Certificate in Medical Engineering. Completed supervised clinical placements at Kisii Teaching & Referral Hospital, Kenyatta National Hospital, and Tenwek Hospital covering preventive and corrective maintenance, test-record verification, and ward commissioning. Former Backend AI Engineering intern at FlyRank AI with Python, SQL, dbt, and HL7 FHIR R4 tooling experience.
+Biomedical Engineering Technologist (KMTC Diploma, 2026) trained at Tenwek Hospital, Kenyatta National Hospital, and Kisii Teaching & Referral Hospital. Experienced in supervised preventive maintenance, fault-finding, equipment records, and ward commissioning across ICU, theatre, and radiology, alongside Python and SQL data skills.
 
-EXPERIENCE
+CORE SKILLS
 
-Biomedical Engineering Trainee (Supervised Clinical Placement)
-Kisii Teaching and Referral Hospital | Mar 2025 - Apr 2025
-- Carried out preventive and corrective maintenance on clinical equipment under supervision across hospital departments.
-- Verified equipment maintenance logs and functional test results for record accuracy.
+Medical Equipment: Patient monitors, ventilators, infusion/syringe pumps, anaesthesia machines, operating tables/lights, mobile X-ray and C-arm units.
+Clinical Engineering: Preventive maintenance, fault-finding, equipment records, ward commissioning support, user refresher sessions.
+Digital & Data Tools: Python, SQL, PostgreSQL, FastAPI, Pandas, dbt, DuckDB, HL7 FHIR R4, Git, Node.js.
 
-Biomedical Engineering Trainee (Supervised Clinical Placement)
-Kenyatta National Hospital | Sep 2022 - Nov 2022
-- Completed supervised biomedical equipment maintenance and inspection work within Kenya's largest national referral hospital.
+CLINICAL TRAINING PLACEMENTS
 
-Biomedical Engineering Trainee (Supervised Clinical Placement)
-Tenwek Hospital | Feb 2022 - Apr 2022
-- Assisted with commissioning new medical equipment for maternity and surgical wards.
-- Supported supplier clinical applications specialist in nurse shift-handover refreshers on BP cuff selection and SpO2 sensor handling and cleaning, creating a one-page bedside reference guide.
+Kisii Teaching & Referral Hospital
+Biomedical Engineering Attaché | Feb 2025 - Apr 2025
+- Supported preventive maintenance, fault-finding, and equipment records across ICU, theatre, and radiology under supervision.
+- Assisted with checks on patient monitors, ventilators, infusion/syringe pumps, anaesthesia machines, and mobile X-ray/C-arm units.
 
-Backend AI Engineering Intern
-FlyRank AI (remote; Credential ID: FR-D11-6E49A-BC453) | Jul 2026 - Sep 2026
-- Built an image understanding and content matching pipeline (Node.js, PostgreSQL, Gemini) with validation guards and 89/89 passing automated tests.
-- Built Maintenance Triage (prototype, not deployed), a bounded LLM workflow structuring biomedical equipment fault reports by equipment type, issue, urgency, and team (15/15 reliability tests passing).
-- Completed a lead-capture widget capstone with tenant isolation, rate limiting, and provider fallback (33/33 tests passing).
+Kenyatta National Hospital
+Biomedical Engineering Attaché | Sep 2022 - Nov 2022
+- Performed supervised preventive maintenance, troubleshooting, and logbook updates on critical care and theatre equipment.
+- Supported servicing of patient monitors, ventilators, operating tables/lights, and anaesthesia machines.
 
-EDUCATION AND CERTIFICATIONS
+Tenwek Hospital
+Biomedical Engineering Attaché | Feb 2022 - Apr 2022
+- Assisted with preventive maintenance, fault-finding, and equipment documentation in ICU, theatre, and radiology units.
+- Co-organized nurse refresher sessions with a supplier specialist during maternity/surgical ward commissioning (BP cuff selection, SpO2 cable handling and cleaning, visual guide).
+
+EDUCATION
 
 Diploma in Biomedical Engineering (Upgrading)
-Kenya Medical Training College (KMTC) | Sep 2023 - Feb 2026 (certificate issued Dec 2026)
-
-AI Fluency: Framework and Foundations (Certificate)
-Anthropic Academy | Jul 2026
+Kenya Medical Training College (KMTC) | Sep 2023 - Feb 2026 (Certificate received Dec 2026)
 
 Certificate in Medical Engineering
 Kenya Medical Training College (KMTC) | Sep 2020 - Feb 2022
@@ -42,9 +40,17 @@ Kenya Medical Training College (KMTC) | Sep 2020 - Feb 2022
 Kenya Certificate of Secondary Education (KCSE)
 Kabianga School | 2019
 
-SKILLS
+ADDITIONAL EXPERIENCE & CERTIFICATION
 
-Clinical equipment worked on: ICU patient monitors, ventilators, infusion and syringe pumps, anaesthesia machines, operating tables and theatre lights, and mobile X-ray and C-arm units.
-Engineering operations: Preventive and corrective maintenance, fault finding, ward commissioning, maintenance log and test-record auditing, clinical user refresher support.
-Software and health data: Python, SQL, dbt, DuckDB, PostgreSQL, Pandas, FastAPI, HL7 FHIR R4, TypeScript, React, Next.js, Git, GitHub Actions CI.
-Portfolio prototypes: Kenya Health Facilities Dashboard (10,483 public Kenyan facilities across 47 counties, dbt-duckdb + 65/65 tests) and Clinical Workflow Signal Audit (500 synthetic ICU events, HAPI-validated HL7 FHIR R4 bundles).
+Backend AI Engineering Intern
+FlyRank AI (remote; Credential ID: FR-D11-6E49A-BC453) | Jul 2026 - Sep 2026
+- Built a Node.js/PostgreSQL/Gemini matching engine (89/89 tests passed) and a Biomedical Maintenance Triage prototype.
+
+AI Fluency: Framework and Foundations
+Anthropic Academy (Certificate) | Jul 2026
+
+SELECTED PROTOTYPES & PROJECTS
+
+Biomedical Maintenance Triage (Prototype): Controlled LLM workflow classifying maintenance reports into routing categories.
+Clinical Workflow Signal Audit (Prototype): Audited 500 synthetic ICU events with an HAPI-FHIR 4.0.1 exporter (57/57 checks).
+Kenya Health Facilities Dashboard (Public Data): 10,483 public facility records using KMFL/MFL, KNBS 2019, and KDHS 2022 data.
