@@ -1,9 +1,9 @@
 import Image from "next/image";
+import Link from "next/link";
 
 import { Container } from "@/components/ui/Container";
 import { Button } from "@/components/ui/Button";
 import { CvMenu } from "@/components/cv/CvMenu";
-import { TextLink } from "@/components/ui/TextLink";
 import { home } from "@/data/home";
 import { site } from "@/data/site";
 
@@ -13,6 +13,24 @@ export function Hero() {
       <Container>
         <div className="flex flex-col-reverse gap-8 sm:flex-row sm:items-center sm:justify-between sm:gap-12">
           <div className="max-w-2xl">
+            {home.hero.storyPill && (
+              <div className="mb-4">
+                <Link
+                  href={home.hero.storyPill.href}
+                  className="group inline-flex items-center gap-2 rounded-full border border-tint-border bg-tint/80 px-3.5 py-1.5 text-xs font-medium text-ink transition-colors hover:border-brand hover:bg-card focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
+                >
+                  <span className="relative flex h-2 w-2">
+                    <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-brand opacity-75 motion-reduce:hidden" />
+                    <span className="relative inline-flex h-2 w-2 rounded-full bg-brand" />
+                  </span>
+                  <span>{home.hero.storyPill.label}</span>
+                  <span className="font-semibold text-brand transition-transform duration-150 group-hover:translate-x-0.5">
+                    {home.hero.storyPill.cta} <span aria-hidden="true">&rarr;</span>
+                  </span>
+                </Link>
+              </div>
+            )}
+
             <p className="label">{home.hero.role}</p>
 
             <h1 className="display mt-3">{site.author.name}</h1>
@@ -21,15 +39,17 @@ export function Hero() {
               {home.hero.valueProp}
             </p>
 
-            <div className="mt-4">
-              <TextLink href={home.hero.clinicalCta.href}>
-                {home.hero.clinicalCta.label}
-              </TextLink>
-            </div>
-
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
+            <div className="mt-8 flex flex-wrap items-center gap-3">
               <Button href={home.hero.primaryCta.href}>
                 {home.hero.primaryCta.label}
+              </Button>
+
+              <Button
+                variant="secondary"
+                href={home.hero.clinicalCta.href}
+              >
+                <span>{home.hero.clinicalCta.label}</span>
+                <span aria-hidden="true">&rarr;</span>
               </Button>
 
               <CvMenu />

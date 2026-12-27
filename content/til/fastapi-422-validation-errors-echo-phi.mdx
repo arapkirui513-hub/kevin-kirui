@@ -28,4 +28,4 @@ async def handle_validation_error(_request: Request, exc: RequestValidationError
 
 Pair that with `Field(..., repr=False)` on sensitive fields like `patient_id` and a regression test asserting that synthetic patient identifiers never appear anywhere in `response.text` on 400 or 422 failures.
 
-Framework error defaults optimize for developer convenience, not HIPAA-style data minimization—so in clinical APIs, treat error serialization as part of the privacy boundary.
+Framework error defaults optimize for developer convenience, not HIPAA-style data minimization: in clinical APIs, treat error serialization as part of the privacy boundary.
