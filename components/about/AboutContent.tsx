@@ -42,7 +42,7 @@ export function AboutContent() {
           <SectionHeading
             as="h1"
             eyebrow="About"
-            title="Healthcare AI Product Systems Specialist"
+            title={site.author.role}
             description="I trace where hospital work slows down, from vague equipment fault reports to clinical warnings that wait too long, and turn those gaps into structured software."
             divider="heartbeat"
           />
