@@ -123,8 +123,8 @@ export const projectCopy: Record<string, ProjectCopy> = {
     ],
     measuredResult: true,
     screenshot: {
-      src: "/images/case-studies/kenya-health-need-index-cropped.png",
-      width: 1896,
+      src: "/images/case-studies/kenya-health-need-index-featured.png",
+      width: 1356,
       height: 874,
     },
   },
