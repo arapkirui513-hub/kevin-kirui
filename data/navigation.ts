@@ -3,10 +3,12 @@ export const navItems = [
   { label: "Experience", href: "/experience" },
   { label: "Projects", href: "/work" },
   { label: "Blog", href: "/blog" },
-  { label: "TIL", href: "/til" },
   { label: "Contact", href: "/contact" },
 ] as const;
 
 export function isNavItemActive(pathname: string, href: string) {
+  if (href === "/blog" && (pathname === "/til" || pathname.startsWith("/til/"))) {
+    return true;
+  }
   return pathname === href || pathname.startsWith(`${href}/`);
 }

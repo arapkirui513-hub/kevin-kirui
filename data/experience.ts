@@ -69,7 +69,7 @@ export const experience = {
 
   education: [
     {
-      qualification: "Diploma in Biomedical Engineering (Upgrading)",
+      qualification: "Diploma in Biomedical Engineering",
       institution: "Kenya Medical Training College (KMTC)",
       years: "2023 – 2026",
     },
