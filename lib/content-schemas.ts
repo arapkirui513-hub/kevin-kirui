@@ -40,7 +40,7 @@ export const caseStudyFrontmatterSchema = z.object({
   repository: webUrlSchema,
   demo: webUrlSchema.optional(),
   status: z.enum(["Completed", "In Progress", "Published"]),
-  readingTime: z.string().min(1),
+  readingTime: z.string().min(1).optional(),
   featuredImage: imageSchema,
   // Optional: without it, app/work/[slug]/opengraph-image.tsx generates one.
   ogImage: imageSchema.optional(),
@@ -54,7 +54,7 @@ export const blogFrontmatterSchema = z.object({
   date: dateSchema,
   category: z.string().min(1),
   tags: z.array(z.string().min(1)).min(1),
-  readingTime: z.string().min(1),
+  readingTime: z.string().min(1).optional(),
   featuredImage: imageSchema.optional(),
   ogImage: imageSchema.optional(),
 });

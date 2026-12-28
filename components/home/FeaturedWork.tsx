@@ -42,6 +42,8 @@ export function FeaturedWork() {
             const image = projectImage(card.slug, frontmatter.featuredImage);
             const href = `/work/${card.slug}`;
 
+            const showLiveDemo = Boolean(frontmatter.demo && !copy?.hideLiveBadge);
+
             return (
               <article
                 key={card.slug}
@@ -56,7 +58,7 @@ export function FeaturedWork() {
                 >
                   <Image
                     src={image.src}
-                    alt={copy?.imageAlt ?? card.title}
+                    alt={copy?.imageAlt ?? frontmatter.title}
                     width={image.width}
                     height={image.height}
                     sizes="(min-width: 768px) 34rem, 100vw"
@@ -74,25 +76,36 @@ export function FeaturedWork() {
                         href={href}
                         className="transition-colors hover:text-brand"
                       >
-                        {card.title}
+                        {frontmatter.title}
                       </Link>
                     </h3>
-                    <StatusBadge status={card.status} />
+                    {copy?.status ? <StatusBadge status={copy.status} /> : null}
                   </div>
 
                   <p className="mt-3 text-sm leading-relaxed text-ink-muted">
-                    {card.summary}
+                    {frontmatter.summary}
                   </p>
 
                   <p className="mt-4 rounded-md border border-line bg-canvas px-3 py-2 font-mono text-xs text-ink">
                     {card.proof}
                   </p>
 
-                  <div className="mt-auto pt-5">
+                  <div className="mt-auto flex flex-wrap items-center gap-x-6 gap-y-2 pt-5">
                     <TextLink href={href}>
                       Read case study
-                      <span className="sr-only">: {card.title}</span>
+                      <span className="sr-only">: {frontmatter.title}</span>
                     </TextLink>
+
+                    {showLiveDemo && frontmatter.demo ? (
+                      <TextLink
+                        href={frontmatter.demo}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        Open live dashboard
+                        <span className="sr-only"> (opens in a new tab)</span>
+                      </TextLink>
+                    ) : null}
                   </div>
                 </div>
               </article>

@@ -255,10 +255,12 @@ describe("<DataTable>", () => {
     expect(html).toMatch(/<td>30 min<\/td>/);
   });
 
-  it("gives the table a caption for screen readers", () => {
-    expect(render(createElement(DataTable, props))).toContain(
-      '<caption class="sr-only">Tiers</caption>',
-    );
+  it("gives the table a caption and keyboard-scrollable region for screen readers", () => {
+    const html = render(createElement(DataTable, props));
+    expect(html).toContain('<caption class="sr-only">Tiers</caption>');
+    expect(html).toContain('tabindex="0"');
+    expect(html).toContain('role="region"');
+    expect(html).toContain('aria-label="Tiers"');
   });
 
   it("rejects a row with the wrong number of cells", () => {

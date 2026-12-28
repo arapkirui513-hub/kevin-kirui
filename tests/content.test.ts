@@ -42,13 +42,27 @@ describe("content loaders", () => {
     expect(getMdxCaseStudyBySlug("unknown-case-study")).toBeNull();
   });
 
-  it("keeps optional case-study fields the pages rely on", () => {
-    const study = getMdxCaseStudyBySlug("clinical-workflow-signal-audit");
+  it("keeps optional case-study fields and orders Kenya first on /work", () => {
+    const studies = getPublishedCaseStudies();
+    expect(studies[0]?.frontmatter.slug).toBe("kenya-health-dashboard");
 
-    expect(study?.frontmatter.featuredOrder).toBe(1);
+    const study = getMdxCaseStudyBySlug("clinical-workflow-signal-audit");
+    expect(study?.frontmatter.featuredOrder).toBe(2);
     expect(study?.frontmatter.clinicalSetting).toBe(
       "ICU (synthetic data, not deployed)",
     );
+  });
+
+  it("calculates reading time automatically from content words at 230 wpm", () => {
+    const kenya = getMdxCaseStudyBySlug("kenya-health-dashboard");
+    const handover = getPublishedBlogArticleBySlug(
+      "preparing-healthcare-dashboard-for-technical-handover",
+    );
+
+    expect(kenya?.frontmatter.readingTime).toMatch(/^\d+ min$/);
+    // Kenya case study is ~3,600 words (~14-16 min, not the old manual 7 min).
+    expect(Number.parseInt(kenya!.frontmatter.readingTime, 10)).toBeGreaterThanOrEqual(12);
+    expect(handover?.frontmatter.readingTime).toMatch(/^\d+ min$/);
   });
 
   it("fails clearly when frontmatter does not satisfy its schema", () => {
