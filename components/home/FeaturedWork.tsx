@@ -35,25 +35,35 @@ export function FeaturedWork() {
           </TextLink>
         </div>
 
-        <div className="mt-8 grid gap-6 md:grid-cols-2">
+        <div className="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {cards.map((card) => {
             const frontmatter = studyBySlug.get(card.slug)!;
             const copy = projectCopy[card.slug];
             const image = projectImage(card.slug, frontmatter.featuredImage);
             const href = `/work/${card.slug}`;
+            const isFeatured = card.slug === "kenya-health-dashboard";
 
             const showLiveDemo = Boolean(frontmatter.demo && !copy?.hideLiveBadge);
 
             return (
               <article
                 key={card.slug}
-                className="group flex h-full flex-col overflow-hidden rounded-card border border-line bg-card transition-all duration-200 hover:border-line-strong hover:shadow-[0_12px_32px_-20px_rgb(15_23_42/0.25)]"
+                className={clsx(
+                  "group flex h-full flex-col overflow-hidden rounded-card border border-line bg-card transition-all duration-200 hover:border-line-strong hover:shadow-[0_12px_32px_-20px_rgb(15_23_42/0.25)]",
+                  isFeatured &&
+                    "md:col-span-2 lg:col-span-3 md:grid md:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]",
+                )}
               >
                 <Link
                   href={href}
                   tabIndex={-1}
                   aria-hidden="true"
-                  className="block aspect-[16/9] overflow-hidden border-b border-line bg-card-strong"
+                  className={clsx(
+                    "block overflow-hidden border-b border-line bg-card-strong",
+                    isFeatured
+                      ? "aspect-[16/10] md:aspect-auto md:h-full md:border-b-0 md:border-r"
+                      : "aspect-[16/9]",
+                  )}
                   style={{ backgroundColor: image.background }}
                 >
                   <Image
@@ -61,7 +71,11 @@ export function FeaturedWork() {
                     alt={copy?.imageAlt ?? frontmatter.title}
                     width={image.width}
                     height={image.height}
-                    sizes="(min-width: 768px) 34rem, 100vw"
+                    sizes={
+                      isFeatured
+                        ? "(min-width: 1024px) 42rem, (min-width: 768px) 55vw, 100vw"
+                        : "(min-width: 1024px) 23rem, (min-width: 768px) 34rem, 100vw"
+                    }
                     className={clsx(
                       "h-full w-full transition-transform duration-500 ease-out group-hover:scale-[1.02] motion-reduce:transition-none motion-reduce:group-hover:scale-100",
                       image.background ? "object-contain" : "object-cover object-top",
@@ -69,18 +83,31 @@ export function FeaturedWork() {
                   />
                 </Link>
 
-                <div className="flex flex-1 flex-col p-6 md:p-7">
-                  <div className="flex items-start justify-between gap-4">
-                    <h3 className="text-lg font-semibold leading-snug text-ink">
-                      <Link
-                        href={href}
-                        className="transition-colors hover:text-brand"
-                      >
-                        {frontmatter.title}
-                      </Link>
-                    </h3>
-                    {copy?.status ? <StatusBadge status={copy.status} /> : null}
-                  </div>
+                <div
+                  className={clsx(
+                    "flex flex-1 flex-col p-6 md:p-7",
+                    isFeatured && "md:justify-center lg:p-8",
+                  )}
+                >
+                  {copy?.status ? (
+                    <div className="mb-3 flex flex-wrap items-center gap-2">
+                      <StatusBadge status={copy.status} />
+                    </div>
+                  ) : null}
+
+                  <h3
+                    className={clsx(
+                      "font-semibold leading-snug text-ink",
+                      isFeatured ? "text-xl md:text-2xl" : "text-lg",
+                    )}
+                  >
+                    <Link
+                      href={href}
+                      className="transition-colors hover:text-brand"
+                    >
+                      {frontmatter.title}
+                    </Link>
+                  </h3>
 
                   <p className="mt-3 text-sm leading-relaxed text-ink-muted">
                     {frontmatter.summary}

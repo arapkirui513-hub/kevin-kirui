@@ -21,12 +21,15 @@ export function Hero() {
 
             <p className="body-lg mt-4 text-ink-muted">{home.hero.subline}</p>
 
-            <div className="mt-8 flex flex-wrap items-center gap-3">
-              <Button href={home.hero.primaryCta.href}>
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+              <Button
+                href={home.hero.primaryCta.href}
+                className="w-full sm:w-auto"
+              >
                 {home.hero.primaryCta.label}
               </Button>
 
-              <CvMenu />
+              <CvMenu className="w-full sm:w-auto" />
             </div>
 
             <p className="mt-6 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-ink-muted">
