@@ -33,7 +33,7 @@ export default function NotFound() {
     <Section spacing="spacious">
       <Container>
         <div className="max-w-2xl">
-          <p className="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-brand">
+          <p className="label">
             Error 404 · Route not found
           </p>
 
