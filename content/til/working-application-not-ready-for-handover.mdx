@@ -1,0 +1,21 @@
+---
+title: "A working application is not necessarily ready for handover"
+date: "2026-12-28"
+tags: ["handover", "engineering-ops", "testing", "security"]
+summary: "Preparing a healthcare dashboard for another team means auditing security, automated tests, setup docs, deployment portability, data provenance, and operational ownership—not just checking that features work."
+draft: false
+---
+
+While preparing the [Kenya Health Facilities Dashboard](/work/kenya-health-dashboard) for technical handover, an initial audit scored it **7.5/10**—even though the app worked, the repo had an MIT licence, and CI was green.
+
+What was still missing had nothing to do with visible UI features:
+
+- Six production npm dependency vulnerabilities (five high-severity) needed remediation.
+- Local setup instructions and `.env.example` were missing.
+- The frontend had no automated test suite, and eight optional dbt-DuckDB parity tests were skipped in CI.
+- Production URLs were hardcoded instead of environment-driven (`ALLOWED_ORIGINS` and `window.location.origin`).
+- A 47-county NCI-Kenya cancer dataset was rendered without full central data-dictionary documentation or automated total checks.
+
+Closing those gaps raised the handover audit to **9.2/10**, while highlighting that real ownership transfer also requires repository admin access, hosting transfer (Vercel and Render), and clear responsibility for future data updates.
+
+A successful handover means another engineer can independently understand, run, test, deploy, and maintain the system—see the full breakdown in [What I Learned from Preparing a Healthcare Dashboard for Technical Handover](/blog/preparing-healthcare-dashboard-for-technical-handover).
