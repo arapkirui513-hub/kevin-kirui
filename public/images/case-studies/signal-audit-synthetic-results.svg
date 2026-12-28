@@ -1,0 +1,210 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" role="img" aria-labelledby="sa-title sa-desc">
+  <title id="sa-title">Clinical Workflow Signal Audit — Synthetic Simulation Results</title>
+  <desc id="sa-desc">Chart of 500 synthetic ICU workflow events (not deployed, synthetic data only). Median signal-to-action latency is 36.0 minutes (mean 34.4 min, range 3 to 67 min). Of 282 events with a response target, 101 met the SLA target (35.8%) and 181 breached it (64.2%). By tier: Activate (36 events) median 10.0 min vs 5 min target (8.3% met); Escalate (89 events) median 17.0 min vs 15 min target (39.3% met); Review (157 events) median 32.0 min vs 30 min target (40.1% met); Monitor (218 events) median 47.0 min with no target.</desc>
+
+  <defs>
+    <pattern id="sa-grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#1E293B" stroke-width="1" opacity="0.55" />
+    </pattern>
+    <linearGradient id="sa-top-bar" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#14B8A6" />
+      <stop offset="100%" stop-color="#38BDF8" stop-opacity="0.35" />
+    </linearGradient>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1200" height="630" fill="#090D16" />
+  <rect width="1200" height="630" fill="url(#sa-grid)" />
+  <rect x="0" y="0" width="1200" height="4" fill="url(#sa-top-bar)" />
+
+  <!-- Header -->
+  <text x="56" y="54" fill="#2DD4BF" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace" font-size="12" font-weight="600" letter-spacing="2">
+    CLINICAL WORKFLOW SIGNAL AUDIT · SIMULATION BENCHMARK
+  </text>
+  <text x="56" y="92" fill="#F8FAFC" font-family="'DM Sans', system-ui, sans-serif" font-size="30" font-weight="700">
+    Signal-to-Action Latency &amp; SLA Compliance
+  </text>
+
+  <!-- Synthetic disclaimer pill -->
+  <rect x="780" y="40" width="364" height="36" rx="18" fill="#0F172A" stroke="#38BDF8" stroke-width="1.25" />
+  <circle cx="802" cy="58" r="4.5" fill="#38BDF8" />
+  <text x="818" y="62.5" fill="#E0F2FE" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="11.5" font-weight="600" letter-spacing="0.8">
+    SYNTHETIC · 500 ICU EVENTS · NOT DEPLOYED
+  </text>
+
+  <line x1="56" y1="116" x2="1144" y2="116" stroke="#1E293B" stroke-width="1.25" />
+
+  <!-- ==================== LEFT COLUMN: HEADLINE METRICS ==================== -->
+
+  <!-- Card A: Median Latency -->
+  <g transform="translate(56, 144)">
+    <rect width="424" height="176" rx="14" fill="#0F172A" stroke="#1E293B" stroke-width="1.5" />
+    <text x="28" y="36" fill="#94A3B8" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="11.5" font-weight="600" letter-spacing="1.4">
+      MEDIAN SIGNAL-TO-ACTION LATENCY
+    </text>
+    <text x="28" y="102" fill="#F8FAFC" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="52" font-weight="600">
+      36.0 min
+    </text>
+    <text x="28" y="134" fill="#CBD5E1" font-family="'DM Sans', system-ui, sans-serif" font-size="14">
+      Mean 34.4 min · Range 3 to 67 min across 500 events
+    </text>
+    <text x="28" y="156" fill="#94A3B8" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="11.5">
+      497 synthetic patients · mean 1.18 routing attempts
+    </text>
+  </g>
+
+  <!-- Card B: SLA Target Compliance -->
+  <g transform="translate(56, 344)">
+    <rect width="424" height="206" rx="14" fill="#0F172A" stroke="#1E293B" stroke-width="1.5" />
+    <text x="28" y="36" fill="#94A3B8" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="11.5" font-weight="600" letter-spacing="1.4">
+      EVENTS MEETING RESPONSE TARGET
+    </text>
+    <text x="28" y="92" fill="#2DD4BF" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="44" font-weight="600">
+      101 / 282
+    </text>
+    <text x="276" y="92" fill="#94A3B8" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="24" font-weight="600">
+      (35.8%)
+    </text>
+
+    <!-- Stacked bar: 35.8% met (131.7px of 368px) vs 64.2% breached (236.3px) -->
+    <rect x="28" y="114" width="368" height="22" rx="6" fill="#1E293B" />
+    <rect x="28" y="114" width="132" height="22" rx="6" fill="#14B8A6" />
+    <rect x="164" y="114" width="232" height="22" rx="6" fill="#F59E0B" opacity="0.88" />
+
+    <!-- Legend -->
+    <circle cx="33" cy="157" r="4.5" fill="#14B8A6" />
+    <text x="45" y="161" fill="#F8FAFC" font-family="'DM Sans', system-ui, sans-serif" font-size="12.5" font-weight="600">
+      101 met target (35.8%)
+    </text>
+    <circle cx="228" cy="157" r="4.5" fill="#F59E0B" />
+    <text x="240" y="161" fill="#F8FAFC" font-family="'DM Sans', system-ui, sans-serif" font-size="12.5" font-weight="600">
+      181 breached (64.2%)
+    </text>
+
+    <text x="28" y="188" fill="#94A3B8" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="11">
+      Excludes 218 Monitor events with no SLA target
+    </text>
+  </g>
+
+  <!-- ==================== RIGHT COLUMN: TIER BREAKDOWN CHART ==================== -->
+  <g transform="translate(508, 144)">
+    <rect width="636" height="406" rx="14" fill="#0F172A" stroke="#1E293B" stroke-width="1.5" />
+
+    <text x="28" y="36" fill="#94A3B8" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="11.5" font-weight="600" letter-spacing="1.4">
+      MEDIAN LATENCY VS SLA TARGET BY ACTION TIER
+    </text>
+
+    <!-- Legend -->
+    <rect x="28" y="54" width="14" height="10" rx="2" fill="#14B8A6" />
+    <text x="48" y="63" fill="#CBD5E1" font-family="'DM Sans', system-ui, sans-serif" font-size="12.5">
+      Median signal-to-action (min)
+    </text>
+    <line x1="252" y1="53" x2="252" y2="66" stroke="#F59E0B" stroke-width="2.5" />
+    <text x="262" y="63" fill="#CBD5E1" font-family="'DM Sans', system-ui, sans-serif" font-size="12.5">
+      Tier SLA target
+    </text>
+
+    <!-- Scale: 0 to 60 min across x=28..508 (480px => 8px per minute) -->
+    <!-- Vertical guide lines -->
+    <line x1="28" y1="84" x2="28" y2="348" stroke="#334155" stroke-width="1" />
+    <line x1="148" y1="84" x2="148" y2="348" stroke="#1E293B" stroke-width="1" stroke-dasharray="4 4" />
+    <line x1="268" y1="84" x2="268" y2="348" stroke="#1E293B" stroke-width="1" stroke-dasharray="4 4" />
+    <line x1="388" y1="84" x2="388" y2="348" stroke="#1E293B" stroke-width="1" stroke-dasharray="4 4" />
+    <line x1="508" y1="84" x2="508" y2="348" stroke="#1E293B" stroke-width="1" stroke-dasharray="4 4" />
+
+    <!-- Tier 1: Activate (36 events) | Median 10.0 min (80px) | Target 5 min (40px) | 8.3% met -->
+    <g transform="translate(0, 92)">
+      <text x="28" y="14" fill="#F8FAFC" font-family="'DM Sans', system-ui, sans-serif" font-size="14.5" font-weight="700">
+        Activate
+      </text>
+      <text x="102" y="14" fill="#94A3B8" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="12">
+        n=36 · target 5 min · 33 breaches
+      </text>
+      <rect x="28" y="24" width="480" height="22" rx="5" fill="#1E293B" />
+      <rect x="28" y="24" width="80" height="22" rx="5" fill="#F59E0B" />
+      <line x1="68" y1="20" x2="68" y2="50" stroke="#F8FAFC" stroke-width="2.5" />
+      <text x="524" y="39" fill="#F8FAFC" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="13" font-weight="600">
+        10.0m
+      </text>
+      <text x="580" y="39" fill="#F59E0B" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="12" font-weight="600">
+        8.3%
+      </text>
+    </g>
+
+    <!-- Tier 2: Escalate (89 events) | Median 17.0 min (136px) | Target 15 min (120px) | 39.3% met -->
+    <g transform="translate(0, 158)">
+      <text x="28" y="14" fill="#F8FAFC" font-family="'DM Sans', system-ui, sans-serif" font-size="14.5" font-weight="700">
+        Escalate
+      </text>
+      <text x="102" y="14" fill="#94A3B8" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="12">
+        n=89 · target 15 min · 54 breaches
+      </text>
+      <rect x="28" y="24" width="480" height="22" rx="5" fill="#1E293B" />
+      <rect x="28" y="24" width="136" height="22" rx="5" fill="#14B8A6" />
+      <line x1="148" y1="20" x2="148" y2="50" stroke="#F59E0B" stroke-width="2.5" />
+      <text x="524" y="39" fill="#F8FAFC" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="13" font-weight="600">
+        17.0m
+      </text>
+      <text x="580" y="39" fill="#2DD4BF" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="12" font-weight="600">
+        39.3%
+      </text>
+    </g>
+
+    <!-- Tier 3: Review (157 events) | Median 32.0 min (256px) | Target 30 min (240px) | 40.1% met -->
+    <g transform="translate(0, 224)">
+      <text x="28" y="14" fill="#F8FAFC" font-family="'DM Sans', system-ui, sans-serif" font-size="14.5" font-weight="700">
+        Review
+      </text>
+      <text x="102" y="14" fill="#94A3B8" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="12">
+        n=157 · target 30 min · 94 breaches
+      </text>
+      <rect x="28" y="24" width="480" height="22" rx="5" fill="#1E293B" />
+      <rect x="28" y="24" width="256" height="22" rx="5" fill="#14B8A6" />
+      <line x1="268" y1="20" x2="268" y2="50" stroke="#F59E0B" stroke-width="2.5" />
+      <text x="524" y="39" fill="#F8FAFC" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="13" font-weight="600">
+        32.0m
+      </text>
+      <text x="580" y="39" fill="#2DD4BF" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="12" font-weight="600">
+        40.1%
+      </text>
+    </g>
+
+    <!-- Tier 4: Monitor (218 events) | Median 47.0 min (376px) | No target -->
+    <g transform="translate(0, 290)">
+      <text x="28" y="14" fill="#F8FAFC" font-family="'DM Sans', system-ui, sans-serif" font-size="14.5" font-weight="700">
+        Monitor
+      </text>
+      <text x="102" y="14" fill="#94A3B8" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="12">
+        n=218 · no SLA target (routine)
+      </text>
+      <rect x="28" y="24" width="480" height="22" rx="5" fill="#1E293B" />
+      <rect x="28" y="24" width="376" height="22" rx="5" fill="#38BDF8" opacity="0.75" />
+      <text x="524" y="39" fill="#F8FAFC" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="13" font-weight="600">
+        47.0m
+      </text>
+      <text x="580" y="39" fill="#94A3B8" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="12">
+        n/a
+      </text>
+    </g>
+
+    <!-- X-axis ticks -->
+    <text x="28" y="368" fill="#94A3B8" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="11">0m</text>
+    <text x="148" y="368" text-anchor="middle" fill="#94A3B8" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="11">15m</text>
+    <text x="268" y="368" text-anchor="middle" fill="#94A3B8" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="11">30m</text>
+    <text x="388" y="368" text-anchor="middle" fill="#94A3B8" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="11">45m</text>
+    <text x="508" y="368" text-anchor="middle" fill="#94A3B8" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="11">60m</text>
+
+    <text x="28" y="392" fill="#94A3B8" font-family="'DM Sans', system-ui, sans-serif" font-size="12">
+      Simulated generator timings verify breach detection by tier — not real ICU performance.
+    </text>
+  </g>
+
+  <!-- Footer bar -->
+  <line x1="56" y1="578" x2="1144" y2="578" stroke="#1E293B" stroke-width="1.25" />
+  <text x="56" y="604" fill="#94A3B8" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="11.5">
+    74 / 500 records (14.8%) flagged for simulated data quality defects · Source: output/metrics.json · Synthetic data only
+  </text>
+  <text x="1144" y="604" text-anchor="end" fill="#64748B" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="11.5">
+    kevinkirui.engineer
+  </text>
+</svg>
