@@ -34,8 +34,8 @@ export default function ContactPage() {
         <SectionHeading
           as="h1"
           eyebrow="Contact"
-          title="Have a clinical workflow problem worth solving?"
-          description="I work with founders and Heads of Product at early-stage health-tech companies who need clinical workflows translated into specs their engineering team can build from. If that's the kind of problem you're facing, I'd like to hear from you."
+          title="Open to full-time roles"
+          description="I am looking for full-time roles in healthcare AI, backend and data engineering, and biomedical engineering—especially teams translating clinical and equipment workflows into tested software."
         />
 
         <div className="mt-10 rounded-panel border border-line bg-card p-6 md:flex md:items-center md:justify-between md:gap-8 md:p-7">
@@ -50,8 +50,9 @@ export default function ContactPage() {
             <h2 className="h3 whitespace-nowrap">Available now</h2>
           </div>
           <p className="mt-3 body text-ink-muted md:mt-0 md:max-w-2xl">
-            Open to full-time roles in healthcare AI, backend and data
-            engineering, and biomedical engineering. Based in Nairobi (EAT / UTC+3), giving seamless overlap with UK/Europe afternoons and US East Coast mornings. Experienced working asynchronously with remote teams.
+            Based in Nairobi (EAT / UTC+3), giving seamless overlap with
+            UK/Europe afternoons and US East Coast mornings. Experienced working
+            asynchronously with remote teams.
           </p>
         </div>
 

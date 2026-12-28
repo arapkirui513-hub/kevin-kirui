@@ -9,53 +9,25 @@ export type FeaturedCardItem = {
   proof: string;
 };
 
-export type ProofMetric = {
-  value: string;
-  label: string;
-  href?: string;
-  linkText?: string;
-};
-
 export const home = {
   hero: {
     role: site.author.role,
-    storyPill: {
-      label: "From Hospital Wards to Backend Systems",
-      cta: "Read Story",
-      href: "/about",
-    },
-    valueProp:
-      "Trained across 3 Kenyan referral hospitals, I engineer resilient clinical data pipelines and bounded AI tools that prevent alert fatigue, protect Protected Health Information (PHI), and fix broken operational handoffs.",
+    headline:
+      "I trace where hospital work stalls and turn those gaps into software.",
+    subline:
+      "I trained in biomedical engineering across three Kenyan referral hospitals. Now I build data pipelines and bounded AI prototypes for clinical and equipment work.",
     primaryCta: {
       label: "View Case Studies",
       href: "#projects",
     },
-    secondaryCta: {
-      label: "Get in Touch",
+    availability: {
+      label: "Open to full-time roles",
+      detail:
+        "in healthcare AI, backend and data engineering, and biomedical engineering.",
       href: "/contact",
+      cta: "Get in touch",
     },
   },
-
-  proofStrip: [
-    {
-      value: "10,483",
-      label: "Kenya health facilities modeled across 47 counties",
-      href: "/work/kenya-health-dashboard",
-      linkText: "Explore dashboard case study",
-    },
-    {
-      value: "3",
-      label: "Kenyan referral hospitals (KMTC clinical placements)",
-      href: "/about",
-      linkText: "Explore clinical placements",
-    },
-    {
-      value: "65/65",
-      label: "dbt data quality tests passing on DuckDB",
-      href: "/work/kenya-health-dashboard",
-      linkText: "Inspect data pipeline",
-    },
-  ] satisfies readonly ProofMetric[],
 
   featuredWork: {
     eyebrow: "Selected Work",

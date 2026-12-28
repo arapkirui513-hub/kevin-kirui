@@ -55,6 +55,6 @@ describe.each(pages)("%s metadata", (path, metadata) => {
     expect(twitter?.title).toBe(
       (metadata.openGraph as { title?: string }).title,
     );
-    expect(twitter?.title).not.toMatch(/Healthcare AI Product Systems Specialist$/);
+    expect(twitter?.title).not.toContain(site.author.role);
   });
 });

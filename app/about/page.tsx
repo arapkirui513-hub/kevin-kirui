@@ -4,8 +4,7 @@ import { AboutContent } from "@/components/about/AboutContent";
 import { site } from "@/data/site";
 import { socialMetadata } from "@/lib/page-metadata";
 
-const description =
-  "About Kevin Kirui, a Healthcare AI Product Systems Specialist building toward Clinical Systems Architect work across clinical workflows, predictive hospital maintenance, and smart clinical infrastructure.";
+const description = `About ${site.author.name}, a ${site.author.role} building toward Clinical Systems Architect work across clinical workflows, predictive hospital maintenance, and smart clinical infrastructure.`;
 
 export const metadata: Metadata = {
   title: "About",

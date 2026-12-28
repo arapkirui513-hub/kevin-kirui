@@ -2,13 +2,13 @@ export const site = {
   name: "Kevin Kirui",
 
   description:
-    "Healthcare AI Product Systems Specialist building workflow-first AI systems for clinical environments.",
+    "Healthcare Workflow and AI Systems Designer building data pipelines and bounded AI prototypes for clinical and equipment work.",
 
   url: "https://kevinkirui.engineer",
 
   author: {
     name: "Kevin Kirui",
-    role: "Healthcare AI Product Systems Specialist",
+    role: "Healthcare Workflow and AI Systems Designer",
     headshot: "/images/kevin-kirui-headshot.webp",
     email: "kiruikevin91@gmail.com",
   },
