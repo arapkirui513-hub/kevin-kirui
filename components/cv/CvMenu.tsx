@@ -79,7 +79,7 @@ export function CvMenu({ className }: CvMenuProps) {
       <div
         id={listId}
         hidden={!open}
-        className="absolute left-0 top-full z-20 mt-2 w-72 max-w-[calc(100vw-3rem)] rounded-card border border-line bg-card p-2 text-left shadow-[0_1px_2px_rgb(15_23_42/0.05),0_16px_40px_-20px_rgb(15_23_42/0.2)] sm:w-80"
+        className="absolute bottom-full left-0 z-20 mb-2 w-72 max-w-[calc(100vw-3rem)] rounded-card border border-line bg-card p-2 text-left shadow-[0_1px_2px_rgb(15_23_42/0.05),0_16px_40px_-20px_rgb(15_23_42/0.2)] sm:bottom-auto sm:top-full sm:mb-0 sm:mt-2 sm:w-80"
       >
         {cvs.map((cv, cvIndex) => (
           <div

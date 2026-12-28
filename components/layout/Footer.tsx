@@ -36,7 +36,7 @@ export function Footer() {
               href={verifyUrl("FR-D11-6E49A-BC453")}
               target="_blank"
               rel="noopener noreferrer"
-              aria-label="Verify Kevin Kirui's FlyRank AI Internship credential FR-D11-6E49A-BC453 (opens in a new tab)"
+              aria-label="FlyRank AI Internship, Verified credential FR-D11-6E49A-BC453, Verify (opens in a new tab)"
               className="group inline-flex max-w-full items-center gap-3.5 rounded-[20px] border border-line bg-canvas px-4 py-3.5 shadow-[0_1px_2px_rgb(15_23_42/0.05)] transition-colors duration-200 hover:border-brand max-[359px]:flex-wrap max-[359px]:gap-y-2.5"
             >
               <svg

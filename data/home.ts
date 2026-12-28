@@ -1,11 +1,7 @@
-import type { ProjectStatus } from "@/components/ui/StatusBadge";
 import { site } from "@/data/site";
 
 export type FeaturedCardItem = {
   slug: string;
-  title: string;
-  status: ProjectStatus;
-  summary: string;
   proof: string;
 };
 
@@ -66,34 +62,18 @@ export const home = {
     cards: [
       {
         slug: "kenya-health-dashboard",
-        title: "Kenya Health Facilities Dashboard",
-        status: "Live",
-        summary:
-          "Population-adjusted county facility access, service coverage, and health-need indicators across Kenya.",
         proof: "10,483 facilities · 47 counties · 65/65 dbt tests passing",
       },
       {
         slug: "fhir-telemetry-pipeline",
-        title: "FHIR Clinical Telemetry Ingestion Pipeline",
-        status: "Simulated Benchmark",
-        summary:
-          "Zero-PHI Claim-Check telemetry ingestion API locking raw vitals in WORM storage before HL7 FHIR R4 normalization.",
         proof: "89/89 pytest tests passing · 0 bytes PHI on queues & 422s",
       },
       {
         slug: "clinical-workflow-signal-audit",
-        title: "Clinical Workflow Signal Audit",
-        status: "Synthetic",
-        summary:
-          "Deterministic ICU warning signal-to-action latency audit with HAPI-validated HL7 FHIR R4 bundles.",
         proof: "500 synthetic ICU events · 36.0-min median · 101/282 (35.8%) met target",
       },
       {
         slug: "ai-image-content-matching",
-        title: "AI Image Understanding & Content Matching Engine",
-        status: "Capstone",
-        summary:
-          "Equipment image retrieval and validation pipeline separating candidate matching from human review.",
         proof: "60% P@10 · 66.67% guarded precision · 89/89 tests passing",
       },
     ] satisfies readonly FeaturedCardItem[],

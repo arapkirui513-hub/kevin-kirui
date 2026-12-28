@@ -50,7 +50,12 @@ export function DataTable(props: DataTableProps) {
 
   return (
     <figure className="my-10">
-      <div className="overflow-x-auto rounded-card border border-line bg-card">
+      <div
+        tabIndex={0}
+        role="region"
+        aria-label={caption}
+        className="overflow-x-auto rounded-card border border-line bg-card"
+      >
         <table className="!my-0 text-base">
           <caption className="sr-only">{caption}</caption>
           <thead>

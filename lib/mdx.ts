@@ -7,6 +7,7 @@ import {
   caseStudyFrontmatterSchema,
   parseFrontmatter,
 } from "@/lib/content-schemas";
+import { estimateReadingTime } from "@/lib/reading-time";
 import type { CaseStudyFrontmatter } from "@/types/case-study";
 
 const CONTENT_DIRECTORY = path.join(
@@ -47,17 +48,22 @@ export function getMdxCaseStudyBySlug(
   const file = fs.readFileSync(filePath, "utf8");
 
   const { data, content } = matter(file);
-  const frontmatter = parseFrontmatter(
+  const parsed = parseFrontmatter(
     caseStudyFrontmatterSchema,
     data,
     filePath,
   );
 
-  if (frontmatter.slug !== slug) {
+  if (parsed.slug !== slug) {
     throw new Error(
       `Invalid frontmatter in ${filePath}: slug must match the filename`,
     );
   }
+
+  const frontmatter: CaseStudyFrontmatter = {
+    ...parsed,
+    readingTime: estimateReadingTime(content),
+  };
 
   return {
     frontmatter,
@@ -71,5 +77,21 @@ export function getAllMdxCaseStudies(): MdxCaseStudy[] {
     .filter(
       (study): study is MdxCaseStudy =>
         study !== null
-    );
+    )
+    .sort((a, b) => {
+      const orderA = a.frontmatter.featuredOrder ?? Number.POSITIVE_INFINITY;
+      const orderB = b.frontmatter.featuredOrder ?? Number.POSITIVE_INFINITY;
+      if (orderA !== orderB) {
+        return orderA - orderB;
+      }
+
+      const dateDiff =
+        new Date(b.frontmatter.date).getTime() -
+        new Date(a.frontmatter.date).getTime();
+      if (dateDiff !== 0) {
+        return dateDiff;
+      }
+
+      return a.frontmatter.slug.localeCompare(b.frontmatter.slug);
+    });
 }

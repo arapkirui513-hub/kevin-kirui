@@ -6,7 +6,8 @@ import {
   blogFrontmatterSchema,
   parseFrontmatter,
 } from "@/lib/content-schemas";
-import type { BlogArticle } from "@/types/blog";
+import { estimateReadingTime } from "@/lib/reading-time";
+import type { BlogArticle, BlogFrontmatter } from "@/types/blog";
 
 const BLOG_DIR = path.join(process.cwd(), "content", "blog");
 
@@ -25,18 +26,23 @@ function readBlogArticle(filename: string): BlogArticle {
   const source = fs.readFileSync(filePath, "utf8");
 
   const { data, content } = matter(source);
-  const frontmatter = parseFrontmatter(
+  const parsed = parseFrontmatter(
     blogFrontmatterSchema,
     data,
     filePath,
   );
 
   const slug = filename.replace(/\.mdx$/, "");
-  if (frontmatter.slug !== slug) {
+  if (parsed.slug !== slug) {
     throw new Error(
       `Invalid frontmatter in ${filePath}: slug must match the filename`,
     );
   }
+
+  const frontmatter: BlogFrontmatter = {
+    ...parsed,
+    readingTime: estimateReadingTime(content),
+  };
 
   return {
     frontmatter,
