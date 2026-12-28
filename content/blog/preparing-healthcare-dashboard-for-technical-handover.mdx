@@ -1,0 +1,128 @@
+---
+title: "What I Learned from Preparing a Healthcare Dashboard for Technical Handover"
+slug: "preparing-healthcare-dashboard-for-technical-handover"
+summary: "Finishing a healthcare dashboard is not the same as making it ready for another engineering team to own. Here are eight lessons from taking the Kenya Health Facilities Dashboard from 7.5/10 to 9.2/10 handover readiness."
+published: true
+date: "2026-12-28"
+category: "Engineering Operations"
+tags:
+  - Technical Handover
+  - Healthcare Data
+  - Testing
+  - Security
+  - Deployment
+  - Data Governance
+readingTime: "5 min"
+---
+
+The biggest lesson from preparing the [Kenya Health Facilities Dashboard](/work/kenya-health-dashboard) for technical handover is that finishing a software project is not the same as making it ready for another engineering team to take over.
+
+Building the dashboard taught me how much work happens beyond writing code, implementing features, and deploying an application. When I reviewed the project from a handover perspective, I had to think differently. Instead of asking whether the dashboard worked, I started asking whether another developer could independently understand it, set it up, test it, deploy it, and maintain it.
+
+That changed how I evaluated the project.
+
+## 1. Code quality alone does not determine project readiness
+
+The initial handover audit gave the project a readiness score of **7.5/10**.
+
+The codebase was clean, the repository had an MIT licence, and CI was passing. But the audit uncovered six production dependency vulnerabilities, missing setup instructions, deployment configuration gaps, incomplete frontend testing, and inconsistent documentation.
+
+This taught me that a project can run successfully and still be difficult for another developer to maintain. A working application is only one part of a maintainable software system.
+
+## 2. Documentation is part of the engineering work
+
+One of the problems identified was the absence of a proper local development guide. A new developer needed to know:
+
+- Which Python and Node.js versions to use.
+- How to configure environment variables.
+- How to start the FastAPI backend.
+- How to run the frontend.
+- How to regenerate static data snapshots.
+- How to deploy the application.
+
+I created a `HANDOVER.md`, added `frontend/.env.example`, and improved the project README files. Documentation should explain not only what a system does, but also how another developer can work with it—and it should not be left until the end of development.
+
+## 3. Automated testing makes handover more reliable
+
+The initial audit revealed that the backend had tests, but eight optional dbt-DuckDB parity tests were skipped in CI, and the frontend had no automated test suite.
+
+I introduced Vitest and added frontend tests covering plain-language formatting, CSV export structure, and cancer dataset integrity. I also added backend tests for configurable CORS behaviour.
+
+The resulting CI pipeline runs backend tests, frontend tests, ESLint, and the Vite production build. The final audit recorded 25 backend tests and 13 frontend tests, with the eight optional dbt tests still skipped.
+
+My main lesson was that passing CI does not automatically mean every part of an application has been tested. You need to understand what the pipeline actually executes and what it leaves out.
+
+## 4. Security must be checked continuously
+
+The first audit identified six production npm vulnerabilities, including five high-severity issues. I addressed the affected dependencies and reran the production dependency audit, bringing reported production vulnerabilities from six down to zero.
+
+Even when an application has no obvious security flaws in its own code, third-party packages can introduce vulnerabilities. Dependency auditing belongs in routine development and release preparation.
+
+## 5. Deployment configuration should not depend on the original developer
+
+Another important finding involved hardcoded production URLs. Some application settings were tied directly to existing deployment environments, making transferring the application to another owner or domain more complicated.
+
+I made backend CORS configuration environment-driven using `ALLOWED_ORIGINS`, added a Render deployment blueprint, and changed printable report links to use `window.location.origin`. I also documented the remaining Content Security Policy hostname change required when moving to another backend.
+
+Deployment portability depends on separating application configuration from environment-specific settings. A receiving team should not need to search through application code to discover which URLs must change.
+
+## 6. Data integrity requires more than displaying correct numbers
+
+The dashboard included a 47-county cancer dataset from NCI-Kenya. The initial audit identified that this dataset existed in the frontend but was not fully documented in the central data dictionary.
+
+I updated the data dictionary and introduced automated integrity checks validating county coverage and published totals:
+
+- 4,204 resident patients.
+- 4,824 diagnosed patients.
+- 13 public cancer treatment centres.
+
+Data displayed in a dashboard should have traceable provenance, documented definitions, and automated integrity checks. For healthcare data products, data governance is part of software quality.
+
+## 7. Performance issues can remain even when an application works
+
+The audit also flagged a large Dashboard JavaScript bundle. The final build reported a 549.20 kB bundle, or 153.77 kB when gzipped.
+
+The application still works, and aggregate views use static snapshots to avoid waiting for backend cold starts, but the bundle size remains an optimization opportunity.
+
+This helped me distinguish between functional readiness and performance optimization: a system can be ready for handover while still documenting clear optimization work for the next engineering team to prioritize.
+
+## 8. A technical handover is also an ownership transfer
+
+The final audit improved the project's readiness score from **7.5/10** to **9.2/10**.
+
+Technical readiness did not mean that ownership had already transferred. The receiving team still needed repository administration, Vercel and Render ownership, deployment configuration verification, and responsibility for future data updates.
+
+Handover has both technical and administrative dimensions. The objective is not simply to give someone access to a repository; it is to give them the information, tools, permissions, and operational understanding needed to take responsibility for the system.
+
+## Summary of competencies
+
+<DataTable
+  caption="Six engineering competencies reinforced by preparing the dashboard for handover."
+  columns={["Competency", "Lesson learned"]}
+  rows={[
+    ["Software quality", "Working software is not necessarily maintainable software."],
+    ["Testing", "CI must test meaningful functionality, not just complete successfully."],
+    ["Security", "Dependencies require continuous auditing."],
+    ["Deployment", "Applications should be portable across environments."],
+    ["Data engineering", "Data needs provenance, validation, and documentation."],
+    ["Engineering operations", "Handover requires knowledge transfer and ownership management."],
+  ]}
+/>
+
+## What I would do differently next time
+
+I would introduce handover readiness checks much earlier in development. Rather than waiting until a project is nearly complete, I would maintain:
+
+1. A continuously updated README and local setup guide.
+2. Automated backend and frontend tests from the start.
+3. Routine dependency security checks.
+4. Environment-driven configuration with zero hardcoded hostnames.
+5. Data dictionaries and provenance records alongside every dataset.
+6. Deployment blueprints and operational runbooks.
+7. A documented list of known issues and prioritized follow-up work.
+
+<Callout title="Final takeaway" variant="decision">
+Good engineering does not end when the application works. It also considers what happens when someone else takes ownership.
+</Callout>
+
+*Short version: [TIL — A working application is not necessarily ready for handover](/til/working-application-not-ready-for-handover).*
