@@ -60,7 +60,8 @@ export const projectCopy: Record<string, ProjectCopy> = {
   },
   "clinical-workflow-signal-audit": {
     status: "Simulated Benchmark",
-    imageAlt: "Signal Audit ICU dashboard prototype showing the operations overview",
+    imageAlt:
+      "Synthetic simulation results chart for Clinical Workflow Signal Audit showing 36.0 minute median latency and 101 of 282 events (35.8%) meeting SLA response targets across 500 synthetic ICU events",
     contribution:
       "Scoped, designed, and built the workflow audit and analysis.",
     summary:
@@ -72,13 +73,13 @@ export const projectCopy: Record<string, ProjectCopy> = {
     ],
     measuredResult: true,
     screenshot: {
-      src: "/images/case-studies/signal-audit-dashboard-overview.png",
-      width: 1407,
-      height: 811,
-      background: "#0b1015",
+      src: "/images/case-studies/signal-audit-synthetic-results.svg",
+      width: 1200,
+      height: 630,
+      background: "#090D16",
     },
     heroCaption:
-      "Prototype screen with illustrative values. These figures are not results from the simulation.",
+      "Regenerated from 500 synthetic ICU workflow events in output/metrics.json (36.0 min median latency; 101 of 282 targeted events met SLA). Synthetic benchmark only — not real hospital data.",
     demoLabel: "Earlier prototype (Lovable)",
     hideLiveBadge: true,
   },

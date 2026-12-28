@@ -60,8 +60,10 @@ describe("content loaders", () => {
     );
 
     expect(kenya?.frontmatter.readingTime).toMatch(/^\d+ min$/);
-    // Kenya case study is ~3,600 words (~14-16 min, not the old manual 7 min).
-    expect(Number.parseInt(kenya!.frontmatter.readingTime, 10)).toBeGreaterThanOrEqual(12);
+    // Kenya case study was trimmed from ~3,600 words to ~1,000 words (~3-6 min).
+    const kenyaMinutes = Number.parseInt(kenya!.frontmatter.readingTime, 10);
+    expect(kenyaMinutes).toBeGreaterThanOrEqual(2);
+    expect(kenyaMinutes).toBeLessThanOrEqual(6);
     expect(handover?.frontmatter.readingTime).toMatch(/^\d+ min$/);
   });
 
