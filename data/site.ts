@@ -2,13 +2,13 @@ export const site = {
   name: "Kevin Kirui",
 
   description:
-    "Healthcare Workflow and AI Systems Designer building data pipelines and bounded AI prototypes for clinical and equipment work.",
+    "Biomedical engineer building healthcare data pipelines, HL7 FHIR R4 tools, and backend systems grounded in hospital workflows.",
 
   url: "https://kevinkirui.engineer",
 
   author: {
     name: "Kevin Kirui",
-    role: "Healthcare Workflow and AI Systems Designer",
+    role: "Biomedical Engineer · Healthcare Data & Backend Systems",
     headshot: "/images/kevin-kirui-headshot.webp",
     email: "kiruikevin91@gmail.com",
   },
@@ -21,14 +21,14 @@ export const site = {
   seo: {
     defaultImage: "/images/og/portfolio.png",
     keywords: [
-      "Healthcare AI",
-      "Healthcare AI Product",
-      "Clinical Workflows",
-      "AI Systems Design",
       "Biomedical Engineering",
-      "Healthcare Operations",
+      "Healthcare Data Engineering",
+      "Healthcare Backend Engineering",
+      "HL7 FHIR R4",
+      "Clinical Workflows",
+      "Digital Health",
       "Healthcare Systems",
-      "Artificial Intelligence",
+      "Healthcare AI",
     ],
   },
 
@@ -38,7 +38,7 @@ export const site = {
     title: "Case Studies",
 
     description:
-      "A collection of projects exploring healthcare AI, clinical workflow design, and product systems.",
+      "Selected healthcare data pipelines, HL7 FHIR R4 backend systems, and bounded AI prototypes built from clinical workflow experience.",
   },
 } as const;
 

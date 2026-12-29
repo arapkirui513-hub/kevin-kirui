@@ -50,36 +50,43 @@ export function AboutContent() {
 
         <div className="mt-12 max-w-3xl space-y-6 body">
           <p>
-            My foundation is biomedical engineering. I earned a Diploma in Biomedical Engineering (Upgrading) from Kenya Medical Training College (KMTC), with supervised placements at Tenwek Hospital, Kenyatta National Hospital, and Kisii Teaching and Referral Hospital. Working hands-on with patient monitors, ventilators, infusion pumps, and mobile X-ray units taught me to look past the device itself and find the exact handoff where a hospital process breaks down.
+            My foundation is biomedical engineering. I hold a Diploma in Medical Engineering Technology (KNQA Level 6, awarded December 2026) and a Certificate in Medical Engineering Technology (awarded December 2023) from Kenya Medical Training College (KMTC), with supervised placements at Kisii Teaching and Referral Hospital, Kenyatta National Hospital, and Tenwek Hospital. Working hands-on with patient monitors, ventilators, infusion pumps, mobile X-ray units, and hospital plant equipment taught me to look past the device itself and find the exact handoff where a hospital process breaks down.
           </p>
 
           <p>
-            To build software for those problems, I trained in backend and AI engineering, most recently as a Backend AI Engineering Intern at FlyRank AI, building APIs, data pipelines, and bounded AI workflows in Python, FastAPI, Node.js, and PostgreSQL.
+            To build reliable software around those workflows, I focus on healthcare data and backend engineering—most recently as a Backend AI Engineering Intern at FlyRank AI—building APIs, SQL/dbt data pipelines, HL7 FHIR R4 interoperability tools, and bounded AI workflows in Python, FastAPI, Node.js, and PostgreSQL.
           </p>
 
           <p>
-            My projects put that bridge to work. The{" "}
-            <Link
-              href="/work/clinical-workflow-signal-audit"
-              className="underline underline-offset-4 transition-colors hover:text-brand"
-            >
-              Clinical Workflow Signal Audit
-            </Link>{" "}
-            measures how long ICU warnings take to reach action and where escalations stall (using simulated data, not a real hospital). The{" "}
+            My projects put that combination to work. The{" "}
             <Link
               href="/work/kenya-health-dashboard"
               className="underline underline-offset-4 transition-colors hover:text-brand"
             >
               Kenya Health Facilities Dashboard
             </Link>{" "}
-            brings together public records for 10,483 facilities across all 47 counties to surface regional gaps and expose a public API. And{" "}
+            models 10,483 public facilities across all 47 counties, serving the live app from static snapshots while keeping its FastAPI backend deployed as a public REST API. The{" "}
+            <Link
+              href="/work/fhir-telemetry-pipeline"
+              className="underline underline-offset-4 transition-colors hover:text-brand"
+            >
+              FHIR Clinical Telemetry Ingestion Pipeline
+            </Link>{" "}
+            implements a zero-PHI Claim-Check architecture mapping synthetic vitals to HL7 FHIR R4 with SHA-256 verification. And the{" "}
+            <Link
+              href="/work/clinical-workflow-signal-audit"
+              className="underline underline-offset-4 transition-colors hover:text-brand"
+            >
+              Clinical Workflow Signal Audit
+            </Link>{" "}
+            and{" "}
             <Link
               href="/work/maintenance-triage"
               className="underline underline-offset-4 transition-colors hover:text-brand"
             >
               Maintenance Triage
             </Link>{" "}
-            is a prototype that turns free-text fault reports into the structured details a technician needs before starting. I also broke down this workflow in{" "}
+            prototype explore escalation latency and structured fault routing on synthetic data. I also broke down equipment maintenance handoffs in{" "}
             <Link
               href="/blog/keeping-hospital-equipment-in-service"
               className="underline underline-offset-4 transition-colors hover:text-brand"
@@ -108,7 +115,7 @@ export function AboutContent() {
           </p>
 
           <p className="mt-3 max-w-3xl body text-ink-muted">
-            Right now, I work between clinical operations and engineering by building tested prototypes and data pipelines. Over the next few years, I am working toward designing and leading production systems for health-tech teams and hospitals across three areas:
+            Right now, I focus on health-tech backend and data roles across digital health NGOs, health information system vendors, hospital IT teams, and research programmes—alongside biomedical engineering work—building toward production systems in three areas:
           </p>
 
           <ul className="mt-7 grid gap-4 md:grid-cols-3">
@@ -140,7 +147,7 @@ export function AboutContent() {
             For hospital biomedical engineering teams
           </h2>
           <p className="mt-2 max-w-4xl text-sm leading-relaxed text-ink-muted">
-            During my supervised hospital placements, I carried out preventive maintenance, fault-finding, and maintenance record checks across ICU, theatre, radiology, and outpatient departments. At Tenwek Hospital, I also helped organise refresher sessions for nurses on blood pressure (BP) cuff selection and oxygen sensor (SpO2) cable handling and cleaning, along with a visual bedside guide. My{" "}
+            During my supervised placements at Kisii Teaching and Referral Hospital, Kenyatta National Hospital, and Tenwek Hospital, I supported preventive maintenance, fault-finding, hospital plant installations (autoclaves, laundry, cold-room systems), electronic/power-supply/motor-control diagnostics, and maintenance record checks across ICU, theatre, and radiology. At Tenwek Hospital, I also co-organised nurse refresher sessions on blood pressure (BP) cuff selection and oxygen sensor (SpO2) cable handling and cleaning, along with a visual bedside guide. My{" "}
             <a
               href="/cv/Kevin-Kirui-Biomedical-Engineering-CV.pdf"
               className="font-medium text-ink underline underline-offset-4 hover:text-brand"

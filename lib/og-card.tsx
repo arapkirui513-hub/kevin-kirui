@@ -139,7 +139,7 @@ export function ogCardResponse({ title, category }: OgCardProps) {
                   color: palette.muted,
                 }}
               >
-                Healthcare Workflow and AI Systems Designer
+                {site.author.role}
               </div>
             </div>
 
