@@ -46,11 +46,14 @@ Backend AI Engineering Intern
 FlyRank AI (remote; Credential ID: FR-D11-6E49A-BC453) | Jul 2026 - Sep 2026
 - Built a Node.js/PostgreSQL/Gemini matching engine (89/89 tests passed) and a Biomedical Maintenance Triage prototype.
 
-AI Fluency: Framework and Foundations
-Anthropic Academy (Certificate) | Jul 2026
+AI Fluency (Certificate)
+FlyRank AI Internship (Credential ID: FR-D11-7057A-6B466) | Sep 2026
+
+AI Fluency: Framework and Foundations (Certificate)
+Anthropic Academy | Jul 2026
 
 SELECTED PROTOTYPES & PROJECTS
 
 Biomedical Maintenance Triage (Prototype): Controlled LLM workflow classifying maintenance reports into routing categories.
-Clinical Workflow Signal Audit (Prototype): Audited 500 synthetic ICU events with an HAPI-FHIR 4.0.1 exporter (57/57 checks).
+Clinical Workflow Signal Audit (Prototype): Audited 500 synthetic ICU events with a HAPI-FHIR 4.0.1 exporter (57/57 checks).
 Kenya Health Facilities Dashboard (Public Data): 10,483 public facility records using KMFL/MFL, KNBS 2019, and KDHS 2022 data.

@@ -11,9 +11,13 @@ import { projectCopy, projectImage } from "./project-copy";
 
 type CaseStudyCardProps = {
   project: CaseStudyFrontmatter;
+  headingAs?: "h2" | "h3";
 };
 
-export function CaseStudyCard({ project }: CaseStudyCardProps) {
+export function CaseStudyCard({
+  project,
+  headingAs: Heading = "h3",
+}: CaseStudyCardProps) {
   const copy = projectCopy[project.slug];
   const image = projectImage(project.slug, project.featuredImage);
   const href = `/work/${project.slug}`;
@@ -50,11 +54,11 @@ export function CaseStudyCard({ project }: CaseStudyCardProps) {
           {copy?.status ? <StatusBadge status={copy.status} /> : null}
         </div>
 
-        <h3 className="h3 mt-3">
+        <Heading className="h3 mt-3">
           <Link href={href} className="transition-colors hover:text-brand">
             {project.title}
           </Link>
-        </h3>
+        </Heading>
 
         {copy && (
           <p className="mt-4 text-sm leading-relaxed text-ink-muted">

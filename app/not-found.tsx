@@ -1,9 +1,15 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { HeartbeatDivider } from "@/components/ui/HeartbeatDivider";
 import Section from "@/components/ui/Section";
+
+export const metadata: Metadata = {
+  title: "Page Not Found",
+  description: "The page you requested could not be found.",
+};
 
 const quickLinks = [
   {

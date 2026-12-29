@@ -36,7 +36,6 @@ export function Footer() {
               href={verifyUrl("FR-D11-6E49A-BC453")}
               target="_blank"
               rel="noopener noreferrer"
-              aria-label="FlyRank AI Internship, Verified credential FR-D11-6E49A-BC453, Verify (opens in a new tab)"
               className="group inline-flex max-w-full items-center gap-3.5 rounded-[20px] border border-line bg-canvas px-4 py-3.5 shadow-[0_1px_2px_rgb(15_23_42/0.05)] transition-colors duration-200 hover:border-brand max-[359px]:flex-wrap max-[359px]:gap-y-2.5"
             >
               <svg
@@ -59,17 +58,14 @@ export function Footer() {
               <span className="flex min-w-0 flex-col gap-0.5 leading-tight">
                 <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-ink-muted">
                   FlyRank AI Internship
-                </span>
-
+                </span>{" "}
                 <span className="whitespace-nowrap text-[15px] font-semibold tracking-[-0.01em] text-ink">
                   Verified credential
-                </span>
-
+                </span>{" "}
                 <span className="font-mono text-xs text-brand">
                   FR-D11-6E49A-BC453
                 </span>
-              </span>
-
+              </span>{" "}
               <span className="ml-2 inline-flex shrink-0 items-center gap-1.5 rounded-full border border-tint-border bg-tint px-3 py-1.5 text-xs font-semibold text-brand transition-colors group-hover:border-brand max-[359px]:ml-[54px]">
                 <svg
                   width="13"
@@ -98,6 +94,7 @@ export function Footer() {
                 </svg>
                 Verify
               </span>
+              <span className="sr-only"> (opens in a new tab)</span>
             </a>
 
             {/* Footer navigation & social links */}
