@@ -38,7 +38,7 @@ export const home = {
       },
       {
         slug: "fhir-telemetry-pipeline",
-        proof: "89/89 pytest tests passing · 0 bytes PHI on queues & 422s · simulated",
+        proof: "92/92 pytest + Docker stack CI · /demo sandbox · synthetic data",
       },
       {
         slug: "clinical-workflow-signal-audit",

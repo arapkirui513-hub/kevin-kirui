@@ -39,17 +39,17 @@ featuredImage: "/images/fhir-telemetry-pipeline.svg"
 
 <CaseSummary
   problem="Sending raw biomedical telemetry through message brokers, logs, HTTP 422 validation errors, retry queues, and dead-letter queues creates PHI leakage risk, inflates broker overhead, and risks duplicating or corrupting HL7 FHIR R4 records during retries."
-  built="A Claim-Check ingestion pipeline in Python 3.12 (FastAPI, Pydantic v2, SQLAlchemy 2.0, PostgreSQL, Redis, S3/MinIO) with write-once object storage prior to DB ingestion, streaming SHA-256 verify-before-parse checks, atomic PostgreSQL transactions, strict tenant isolation, full-jitter backoff, and rate-limited DLQ replay."
-  result="89 of 89 automated pytest tests pass across 9 suites on GitHub Actions CI, verifying idempotent ingestion, atomic compare-and-set transitions, zero-PHI boundaries across brokers, logs, 400/422 responses, and DLQ rows, plus 1-to-1 Alembic migration parity and offline PostgreSQL DDL."
-  limits="End-to-end tests run on synthetic vitals payloads using aiosqlite and in-memory/fake Redis & S3 adapters. Docker Compose configuration is validated, but the pipeline has not yet been live-tested against running containers or deployed in a hospital."
+  built="A Claim-Check ingestion pipeline in Python 3.12 (FastAPI, Pydantic v2, SQLAlchemy 2.0, PostgreSQL 16, Redis 7, S3/RustFS) with write-once object storage prior to DB ingestion, streaming SHA-256 verify-before-parse checks, atomic PostgreSQL transactions, tenant-scoped FHIR R4 observation queries, an interactive /demo synthetic sandbox, one-command DEMO_MODE=true runner, full-jitter backoff, and rate-limited DLQ replay."
+  result="92 of 92 automated pytest tests pass across 9 suites on GitHub Actions CI, alongside a live Docker Compose CI smoke test against running PostgreSQL 16, Redis 7, and RustFS (S3-compatible) containers that executes Alembic migrations, FastAPI, the async worker, /demo, and end-to-end synthetic ingestion, idempotency, cross-tenant 404, FHIR R4 LOINC/UCUM verification, and zero-PHI 422 checks."
+  limits="All automated tests, live container smoke tests, and the interactive /demo sandbox run strictly on synthetic vital-sign payloads. Nothing here has been deployed in a clinical network or tested on real patient data."
 />
 
 <MetricGrid columns={4}>
 
 <MetricCard
   label="Automated tests"
-  value="89 / 89"
-  description="Passing across 9 pytest suites on GitHub Actions CI (Python 3.12)"
+  value="92 / 92"
+  description="Passing across 9 pytest suites + live Docker Compose CI smoke test (Python 3.12)"
 />
 
 <MetricCard
@@ -74,7 +74,7 @@ featuredImage: "/images/fhir-telemetry-pipeline.svg"
 
 <Callout variant="warning">
 
-All test results on this page come from automated tests running on synthetic vital-sign payloads using `aiosqlite` and in-memory Redis/S3 fakes. While `docker-compose.yml` and offline PostgreSQL Alembic DDL have been validated, the live container stack has not yet been smoke-tested end-to-end with `docker compose up`, and nothing here has been deployed in a clinical network or tested on real patient data.
+All test results, live Docker Compose smoke runs (`PostgreSQL 16 + Redis 7 + RustFS`), and the interactive `GET /demo` sandbox run strictly on synthetic vital-sign payloads. Nothing here has been deployed in a clinical network or tested on real patient data.
 
 </Callout>
 
@@ -128,18 +128,18 @@ Passing full payloads on a message broker looks simpler at first, but it turns t
 
 ## Technical implementation
 
-The repository ([arapkirui513-hub/fhir-telemetry-pipeline](https://github.com/arapkirui513-hub/fhir-telemetry-pipeline)) is organized into 12 focused Python modules, an async Alembic migration suite, a Docker Compose local stack, and an interactive demo script.
+The repository ([arapkirui513-hub/fhir-telemetry-pipeline](https://github.com/arapkirui513-hub/fhir-telemetry-pipeline)) is organized into 13 focused Python modules, an async Alembic migration suite, a verified Docker Compose stack (`PostgreSQL 16 + Redis 7 + RustFS`), a one-command standalone `DEMO_MODE=true` runner, an interactive `/demo` web sandbox, and a 7-step CLI verifier (`scripts/demo_ingest.py`).
 
 <DataTable
   caption="Core modules and fixed persistence boundaries in fhir-telemetry-pipeline."
   columns={["Layer", "Module(s)", "Enforced invariant"]}
   rows={[
     ["Shared contracts", "contracts.py, models.py", "Frozen Pydantic v2 models (extra='forbid'), patient_id hidden from repr, 3 fixed SQLAlchemy 2.0 tables"],
-    ["WORM storage", "storage.py, adapters.py", "IfNoneMatch='*', aws:kms policy, streaming hashlib.sha256() on upload and download"],
+    ["WORM storage", "storage.py, adapters.py", "IfNoneMatch='*', aws:kms policy, streaming hashlib.sha256() on upload and download (verified on RustFS)"],
     ["PostgreSQL & migrations", "database.py, repositories.py, alembic/", "ON CONFLICT DO NOTHING, atomic CAS transitions, 0001_initial_schema parity with Base.metadata"],
-    ["HTTP ingestion API", "api.py, asgi.py", "Object upload before DB insert, 202 Accepted, X-Tenant-ID isolation, PHI-stripped 422 handler"],
+    ["HTTP API & /demo UI", "api.py, demo_ui.py, asgi.py", "Upload before DB insert, 202 Accepted, X-Tenant-ID /jobs & /observations, PHI-stripped 422 handler, /demo sandbox & DEMO_MODE=true"],
     ["Queue & worker pool", "queue.py, worker.py, worker_main.py", "RedisQueueBroker + prefetch 1–10, asyncio.Semaphore bounds, job timeout < visibility timeout"],
-    ["FHIR mapping & replay", "mapper.py, processor.py, resilience.py", "LOINC 8867-4 / 59408-5 normalization, full-jitter backoff, dry-run & rate-limited DLQ replay"],
+    ["FHIR mapping & replay", "mapper.py, processor.py, resilience.py", "LOINC 8867-4 / 59408-5 / 9279-1 / 8310-5 normalization, full-jitter backoff, dry-run & rate-limited DLQ replay"],
   ]}
 />
 
@@ -147,15 +147,16 @@ The repository ([arapkirui513-hub/fhir-telemetry-pipeline](https://github.com/ar
 
 - **Atomic compare-and-set state machine.** Normal worker transitions (`PENDING | FAILED_RETRYABLE -> PROCESSING -> COMPLETED | FAILED_RETRYABLE | DLQ_FAILED`) execute via `UPDATE ... WHERE claim_id = :id AND tenant_id = :tid AND status IN (...) RETURNING ...`. Both `COMPLETED` and `DLQ_FAILED` are strictly terminal in `transition_status()`; operator replay uses a separate, explicit `reopen_for_replay()` method (`DLQ_FAILED -> FAILED_RETRYABLE`) so normal processing paths can never accidentally reopen quarantined claims.
 - **PHI-safe HTTP validation errors.** By default, FastAPI's `RequestValidationError` echoes the raw `"input"` payload (including `patient_id`) inside 422 JSON responses. A custom exception handler strips `"input"` and `"ctx"` globally, returning only field locations, error types, and sanitized messages.
-- **Single-transaction completion.** After `DefaultFhirMapperService` normalizes device aliases (`HR`/`bpm` → LOINC `8867-4` `/min`, `SPO2`/`%` → LOINC `59408-5` `%`) and builds HL7 FHIR R4 `Observation` JSONB payloads, `ClaimCheckProcessor` inserts the observations and transitions the claim to `COMPLETED` inside a single `DatabaseSessionManager.transaction()`.
+- **Single-transaction completion & tenant-scoped inspection.** After `DefaultFhirMapperService` normalizes device aliases (`HR`/`bpm` → LOINC `8867-4` `/min`, `SPO2`/`%` → LOINC `59408-5` `%`, `resp_rate`/`breaths/min` → LOINC `9279-1` `/min`, `body_temp`/`Cel` → LOINC `8310-5` `Cel`) and builds HL7 FHIR R4 `Observation` JSONB payloads, `ClaimCheckProcessor` inserts the observations and transitions the claim to `COMPLETED` inside a single `DatabaseSessionManager.transaction()`. `GET /v1/telemetry/jobs/{claim_id}` remains PHI-free metadata, while `GET /v1/telemetry/jobs/{claim_id}/observations` returns mapped FHIR R4 JSON strictly scoped to `X-Tenant-ID`.
+- **Interactive synthetic sandbox (`GET /demo`) & `DEMO_MODE=true`.** FastAPI serves a zero-CDN interactive sandbox at `/demo` (with clinical presets and one-click live proofs for idempotency, cross-tenant 404 isolation, and zero-PHI 422 redaction) backed either by the full Docker Compose stack or a single-process `DEMO_MODE=true` embedded worker.
 - **Explicit failure classification.** `IntegrityVerificationError`, `ObjectNotFoundError`, `PayloadParseError`, and `SchemaMappingError` route permanently to `DLQ_FAILED` + `telemetry_dlq_audit` with a sanitized uppercase `error_code`. Mapper timeouts and transient storage/DB errors transition to `FAILED_RETRYABLE` and trigger full-jitter exponential backoff (`RetryPolicy`) with clamped `Retry-After` support.
 
 ## Results
 
-Every claim below is verified by automated tests in the repository and executed on GitHub Actions CI (`Python 3.12`).
+Every claim below is verified by automated tests and a live multi-container smoke test executed on GitHub Actions CI (`Python 3.12`).
 
 <DataTable
-  caption="Test suite breakdown verified on GitHub Actions CI (89 tests total, 0 warnings)."
+  caption="Test suite breakdown verified on GitHub Actions CI (92 unit/integration tests + live Docker Compose smoke test)."
   columns={["Test suite", "Tests", "What is verified"]}
   numeric={[1]}
   rows={[
@@ -163,22 +164,24 @@ Every claim below is verified by automated tests in the repository and executed 
     ["tests/test_worker.py", 19, "Prefetch/timeout invariants, visibility expiry, delayed nack, semaphore concurrency, graceful drain"],
     ["tests/test_storage.py", 10, "UTC object keys, streaming SHA-256, WORM duplicate rejection, bit-flip detection, S3 KMS/WORM headers"],
     ["tests/test_repositories.py", 9, "ON CONFLICT idempotency, atomic CAS, FK rollback PHI safety, tenant isolation, PG SQL compilation"],
+    ["tests/test_api.py", 7, "put_object -> create_claim -> publish order, WORM idempotency, zero-PHI 400/422, /observations isolation, /demo UI, health probes"],
     ["tests/test_processor.py", 6, "End-to-end HR/SpO2 FHIR mapping, verify-before-parse guard, DLQ audit, timeout retry recovery"],
     ["tests/test_resilience.py", 6, "Full-jitter backoff bounds, Retry-After clamping, dry-run & throttled live DLQ replay, tenant isolation"],
-    ["tests/test_api.py", 5, "put_object -> create_claim -> publish call order, WORM retry idempotency, zero-PHI 400/422, health probes"],
-    ["tests/test_adapters_and_demo.py", 3, "RedisQueueBroker lifecycle, Boto3AsyncS3Backend (KMS + MinIO compat), demo_ingest.py end-to-end"],
+    ["tests/test_adapters_and_demo.py", 4, "RedisQueueBroker lifecycle, Boto3AsyncS3Backend (KMS + local S3 compat), demo_ingest.py, standalone DEMO_MODE lifespan"],
     ["tests/test_migrations.py", 2, "Alembic 0001_initial_schema upgrade/downgrade 1-to-1 parity with Base.metadata + offline PG SQL"],
+    ["CI docker-stack-smoke job", 1, "Live PostgreSQL 16 + Redis 7 + RustFS + Alembic + API + worker + /demo + demo_ingest.py --assert-success + psql row checks"],
   ]}
 />
 
 ## Lessons learned
 
+- **Live container smoke testing catches registry rot that unit fakes miss.** Running `docker compose up` revealed that MinIO removed `minio/minio` and `minio/mc` from Docker Hub in September 2026 (`pull access denied`). Migrating the local S3 service to Apache-2.0 **RustFS** (`rustfs/rustfs:latest`) with a `boto3` bucket-init container restored a working zero-login stack and let us verify live `IfNoneMatch="*"` WORM enforcement (HTTP 412 on overwrite) and SHA-256 round-trips in CI.
 - **Default framework errors leak PHI unless explicitly intercepted.** Pydantic and FastAPI make debugging easy by echoing raw inputs on validation failure, which is unsafe in healthcare APIs. Writing explicit tests that assert sensitive patient strings never appear in 400/422 responses, exception messages, or captured logs caught real edge cases early.
 - **`asyncio.gather` on already-completed tasks can starve callbacks.** During worker pool testing, awaiting `asyncio.gather(*pending)` in a `while self._in_flight_tasks:` drain loop spun without yielding to the event loop because tasks finished before their `add_done_callback(discard)` ran. Pruning `task.done()` synchronously right after `gather`/`wait` eliminated the hang completely.
-- **SQLite `:memory:` hides multi-connection concurrency until you test with a file-backed database.** Running two concurrent workers against an in-memory SQLite `StaticPool` triggered single-connection transaction contention; separating multi-worker integration tests onto a file-backed SQLite database with `PRAGMA busy_timeout=5000` made concurrent worker behavior testable without needing a running Postgres server in CI.
+- **SQLite `:memory:` hides multi-connection concurrency until you test with a file-backed database.** Running two concurrent workers against an in-memory SQLite `StaticPool` triggered single-connection transaction contention; using a file-backed SQLite database with `PRAGMA busy_timeout=5000` made concurrent worker behavior reliable both in unit tests and in standalone `DEMO_MODE=true`.
 
 ## What I'd do next
 
-1. **Live container smoke test in CI:** add a GitHub Actions job that runs `docker compose up` against real PostgreSQL 16, Redis 7, and MinIO containers and executes `scripts/demo_ingest.py` against the live stack.
+1. **Hosted synthetic sandbox deployment:** deploy the single-process `DEMO_MODE=true` container to a public HTTPS URL with rate limiting so reviewers can test `/demo` directly from a browser without cloning the repo.
 2. **OpenTelemetry instrumentation:** emit trace spans and Prometheus metrics (`claim_ingest_total`, `claim_processing_duration_seconds`, `dlq_routed_total`) keyed only by `tenant_id` and `error_code`.
 3. **Broader FHIR R4 resource coverage:** extend `DefaultFhirMapperService` beyond vital-sign `Observation` resources to `DeviceMetric` and multi-component blood pressure panels (LOINC `85354-9`).
