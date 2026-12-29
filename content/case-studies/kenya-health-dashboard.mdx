@@ -36,7 +36,7 @@ ogImage: "/images/og/kenya-health-dashboard.jpg"
 <CaseSummary
   problem="Facility records, population statistics and household survey indicators are published separately and each answer only part of the planning problem, which makes counties hard to compare consistently."
   built="Designed and built the county-level planning and analytics tool: a React frontend on Vercel, a FastAPI backend on Render and a documented public REST API that combine health facility records, county population statistics and KDHS 2022 indicators."
-  result="Mobile PageSpeed rose from 56 to 95 and the dashboard JavaScript bundle fell from about 435 kB to 48 kB, with Lighthouse scores of 100 for Accessibility, Best Practices and SEO. A later fix removed the 30 to 60 second wait for a sleeping backend from every page except facility search."
+  result="Mobile PageSpeed rose from 56 to 95 and the dashboard JavaScript bundle fell from about 435 kB to 48 kB, with Lighthouse scores of 100 for Accessibility, Best Practices and SEO. Static snapshots—including a lazy-loaded, content-hashed facility directory—later removed the 30 to 60 second Render cold-start wait across every dashboard view, including facility search and CSV export."
   limits="The Planning Priority and Health Need indices support exploratory planning, not definitive recommendations. They leave out workforce, facility quality, capacity, funding and patient outcomes, and inherit the limits of the 2019 census, KDHS 2022 and the facility registry."
 />
 
@@ -67,7 +67,7 @@ Rather than collapsing everything into one opaque score, the dashboard exposes f
 
 ## Architecture
 
-The platform separates data normalisation, analytical modelling, API delivery, and interactive exploration across a React frontend (Vercel) and FastAPI backend (Render) with OpenAPI documentation and SlowAPI endpoint rate limits (**120 rpm** status, **60 rpm** analytics, **10 rpm** CSV export).
+The platform separates data normalisation, analytical modelling, API delivery, and interactive exploration across a React frontend (Vercel) and a FastAPI backend (Render) with OpenAPI documentation and SlowAPI endpoint rate limits (**120 rpm** status, **60 rpm** analytics, **10 rpm** CSV export). The live Vercel dashboard now reads from committed static JSON snapshots generated from the same Python data layer, while the FastAPI service remains deployed on Render as a standalone documented REST API.
 
 <FlowDiagram
   title="Kenya Health Facilities Dashboard pipeline"
@@ -75,14 +75,14 @@ The platform separates data normalisation, analytical modelling, API delivery, a
   steps={[
     { label: "Public datasets", note: "10,483 facilities, 2019 census, KDHS 2022" },
     { label: "Normalise & test", note: "47-county alignment and data integrity checks" },
-    { label: "Static snapshots + API", note: "Bundled JSON aggregates; live FastAPI for search & CSV" },
+    { label: "Static snapshots + API", note: "Bundled aggregates + lazy facility snapshot; standalone FastAPI" },
     { label: "Planning UI", note: "Overview, county map, side-by-side comparison, print & CSV" }
   ]}
 />
 
 ### Eliminating cold starts and map bloat
 
-Render's free tier sleeps after 15 minutes of inactivity, which originally forced visitors to wait **30 to 60 seconds** before seeing any numbers. Because overview, map, and county-explorer figures are aggregates of fixed datasets, a Python build script now writes those responses to static JSON snapshots shipped with the frontend (adding ~58 kB to the dashboard chunk, 32 kB compressed), backed by a unit test that fails if committed snapshots drift from the API. Only 10,483-row facility search and CSV export call the live API, warmed by a background health ping on page load.
+Render's free tier sleeps after 15 minutes of inactivity, which originally forced visitors to wait **30 to 60 seconds** before seeing any numbers. Because the underlying datasets are fixed extracts, a Python build script writes every aggregate response plus a compact 10,483-row facility snapshot (~168 kB gzipped, lazy-loaded as a content-hashed asset only when Facility Finder enters view) directly from the FastAPI data layer—backed by drift tests that fail if committed snapshots diverge from the API and parity tests covering search, sorting, and CSV export. The live dashboard now reads entirely from these static snapshots with zero cold-start wait, while the FastAPI backend remains live on Render as a standalone public REST API.
 
 Separately, the 47-county GeoJSON boundary file was **4.6 MB** (107,059 points at 15 decimal places) and took ~20 seconds to download. Simplifying shared borders with `mapshaper`, rounding coordinates to 5 decimal places, and dropping unused properties reduced the boundary file to **131 kB** and cut map-page JavaScript from **1.5 MB to 92 kB compressed**, verified by a 47-county name-parity test.
 
@@ -119,7 +119,7 @@ Separately, the 47-county GeoJSON boundary file was **4.6 MB** (107,059 points a
 <MetricCard
   label="Cold-Start Wait"
   value="30–60 s → 0 s"
-  description="Overview, county explorer, and map render from static snapshots"
+  description="Every dashboard view, facility search, and CSV export reads static snapshots"
 />
 
 <MetricCard
