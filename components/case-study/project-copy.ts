@@ -92,11 +92,11 @@ export const projectCopy: Record<string, ProjectCopy> = {
     summary:
       "Zero-PHI healthcare telemetry pipeline that locks raw device readings in write-once storage with streaming SHA-256 verification before atomic PostgreSQL ingestion and HL7 FHIR R4 normalization, keeping PHI out of brokers, logs, 422 errors, and retry queues.",
     result:
-      "89/89 automated pytest tests pass across 9 suites on CI, verifying idempotent ingestion, atomic CAS transitions, zero-PHI boundaries across brokers/logs/422s/DLQ, and 1-to-1 Alembic migration parity (synthetic payloads; not live-tested on containers or deployed).",
+      "92/92 automated pytest tests pass across 9 suites plus a live Docker Compose CI smoke test (PostgreSQL 16, Redis 7, RustFS S3) verifying WORM SHA-256 ingestion, atomic CAS transitions, HL7 FHIR R4 LOINC/UCUM output, zero-PHI boundaries, and the interactive /demo synthetic sandbox (synthetic data only; not clinically deployed).",
     highlights: [
-      "89/89 pytest tests passing",
+      "92/92 pytest + Docker CI",
+      "Interactive /demo sandbox",
       "Zero PHI in queues & 422s",
-      "HL7 FHIR R4 + SHA-256 WORM",
     ],
     measuredResult: true,
     screenshot: {
