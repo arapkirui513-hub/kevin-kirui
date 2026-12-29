@@ -15,11 +15,11 @@ export function Certificates({ className }: CertificatesProps) {
     <div className={clsx("grid gap-4 sm:grid-cols-2", className)}>
       {certificates.map((certificate) => (
         <div
-          key={certificate.id}
+          key={certificate.key}
           className="rounded-card border border-line bg-card p-5"
         >
           <h3
-            id={`certificate-${certificate.id}`}
+            id={`certificate-${certificate.key}`}
             className="text-base font-semibold text-ink"
           >
             {certificate.title}
@@ -36,44 +36,52 @@ export function Certificates({ className }: CertificatesProps) {
                 </time>
               </dd>
             </div>
-            <div>
-              <dt className="inline">ID </dt>
-              <dd className="inline font-mono text-xs">{certificate.id}</dd>
-            </div>
+            {certificate.id ? (
+              <div>
+                <dt className="inline">ID </dt>
+                <dd className="inline font-mono text-xs">{certificate.id}</dd>
+              </div>
+            ) : null}
           </dl>
 
-          <ul
-            aria-labelledby={`certificate-${certificate.id}`}
-            className="mt-4 flex flex-wrap gap-2"
-          >
-            <li>
-              <a
-                href={certificate.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={linkClass}
-              >
-                View certificate
-                <span className="sr-only">
-                  , {certificate.title} (opens in a new tab)
-                </span>
-              </a>
-            </li>
-            <li>
-              <a
-                href={verifyUrl(certificate.id)}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={linkClass}
-              >
-                Verify
-                <span className="sr-only">
-                  {" "}
-                  {certificate.title} on FlyRank (opens in a new tab)
-                </span>
-              </a>
-            </li>
-          </ul>
+          {certificate.href || certificate.id ? (
+            <ul
+              aria-labelledby={`certificate-${certificate.key}`}
+              className="mt-4 flex flex-wrap gap-2"
+            >
+              {certificate.href ? (
+                <li>
+                  <a
+                    href={certificate.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={linkClass}
+                  >
+                    View certificate
+                    <span className="sr-only">
+                      , {certificate.title} (opens in a new tab)
+                    </span>
+                  </a>
+                </li>
+              ) : null}
+              {certificate.id ? (
+                <li>
+                  <a
+                    href={verifyUrl(certificate.id)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={linkClass}
+                  >
+                    Verify
+                    <span className="sr-only">
+                      {" "}
+                      {certificate.title} on FlyRank (opens in a new tab)
+                    </span>
+                  </a>
+                </li>
+              ) : null}
+            </ul>
+          ) : null}
         </div>
       ))}
     </div>

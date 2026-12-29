@@ -53,6 +53,9 @@ Prototype built during the FlyRank AI internship converting free-text equipment 
 ### Diploma in Biomedical Engineering (Upgrading)
 Kenya Medical Training College (KMTC) | Sep 2023 - Feb 2026 (certificate issued Dec 2026)
 
+### AI Fluency (Certificate)
+FlyRank AI Internship (Credential ID: FR-D11-7057A-6B466) | Sep 2026
+
 ### AI Fluency: Framework and Foundations (Certificate)
 Anthropic Academy | Jul 2026
 
