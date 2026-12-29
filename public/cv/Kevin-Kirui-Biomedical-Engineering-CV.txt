@@ -49,5 +49,5 @@ Certifications: AI Fluency, FlyRank AI Internship (ID: FR-D11-7057A-6B466, Sep 2
 SELECTED PROJECTS
 
 Kenya Health Facilities Dashboard (kenya-health-dashboard.vercel.app): Maps 10,483 public Kenyan facilities (KMFL/MFL, KNBS 2019, KDHS 2022) via static snapshots with FastAPI kept as a public REST API (63 CI tests passing).
-FHIR Telemetry Pipeline (Simulated): Zero-PHI Claim-Check pipeline mapping synthetic vitals to HL7 FHIR R4 with SHA-256 checks (89/89 pytest tests).
+FHIR Telemetry Pipeline (Simulated): Zero-PHI Claim-Check pipeline mapping synthetic vitals to HL7 FHIR R4 with SHA-256 checks and a /demo sandbox (92/92 pytest + live Docker Compose CI).
 Clinical Workflow Signal Audit (Simulated): Audited 500 synthetic ICU events with a HAPI-FHIR 4.0.1 validated exporter (57/57 pytest tests passing).

@@ -10,7 +10,7 @@ Medical Engineering Technology graduate (KMTC Diploma, Dec 2026) and former FlyR
 
 ## Skills
 
-**Backend & Data:** Python, SQL, PostgreSQL, FastAPI, Node.js, Express, Pandas, dbt, DuckDB, Redis, S3/MinIO, Zod.
+**Backend & Data:** Python, SQL, PostgreSQL, FastAPI, Node.js, Express, Pandas, dbt, DuckDB, Redis, S3/RustFS, Docker, Zod.
 
 **Standards, Testing & CI:** HL7 FHIR R4, HAPI-FHIR, pytest, unittest, Vitest, Node test runner, Git, GitHub Actions, Linux.
 
@@ -21,12 +21,12 @@ Medical Engineering Technology graduate (KMTC Diploma, Dec 2026) and former FlyR
 ### Kenya Health Facilities Dashboard
 Python, SQL, dbt-duckdb, FastAPI, React | kenya-health-dashboard.vercel.app
 
-- Models 10,483 public Kenyan facilities (KMFL/MFL), KNBS 2019, and KDHS 2022 across 47 counties; live app reads static snapshots (0 s cold start) with FastAPI kept as a public API (63 CI tests: 24 backend, 39 frontend).
+- Models 10,483 public Kenyan facilities (KMFL/MFL), KNBS 2019, and KDHS 2022 across 47 counties; live app serves static snapshots without API cold starts, with FastAPI kept as a public API (63 CI tests: 24 backend, 39 frontend).
 
 ### FHIR Telemetry Pipeline (Simulated)
-Python, FastAPI, PostgreSQL, Redis, S3/MinIO, HL7 FHIR R4 | Simulated / Not Deployed
+Python, FastAPI, PostgreSQL, Redis, S3/RustFS, Docker, HL7 FHIR R4 | Simulated / Not Deployed
 
-- Async Claim-Check ingestion pipeline locking synthetic vitals in write-once object storage with streaming SHA-256 verification and zero-PHI queues/422 responses before atomic HL7 FHIR R4 mapping (89/89 pytest tests passing in CI).
+- Async Claim-Check ingestion pipeline locking synthetic vitals in write-once storage with streaming SHA-256 checks, zero-PHI queues/422s, atomic HL7 FHIR R4 mapping, and a /demo sandbox (92/92 pytest + live Docker Compose CI).
 
 ### Clinical Workflow Signal Audit (Simulated)
 Python, FastAPI, HL7 FHIR R4, pytest | Simulated / Not Deployed
