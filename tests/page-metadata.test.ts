@@ -5,6 +5,7 @@ import { metadata as about } from "@/app/about/page";
 import { metadata as blog } from "@/app/blog/page";
 import { metadata as contact } from "@/app/contact/page";
 import { metadata as experience } from "@/app/experience/page";
+import { metadata as notFound } from "@/app/not-found";
 import { metadata as til } from "@/app/til/page";
 import { metadata as work } from "@/app/work/page";
 import { site } from "@/data/site";
@@ -56,5 +57,12 @@ describe.each(pages)("%s metadata", (path, metadata) => {
       (metadata.openGraph as { title?: string }).title,
     );
     expect(twitter?.title).not.toContain(site.author.role);
+  });
+});
+
+describe("404 not-found metadata", () => {
+  it("exports a dedicated Page Not Found title and description", () => {
+    expect(notFound.title).toBe("Page Not Found");
+    expect(notFound.description).toBeTruthy();
   });
 });

@@ -138,7 +138,9 @@ export default function RootLayout({
         <ThemeProvider>
           <Header />
 
-          <main id="main-content">{children}</main>
+          <main id="main-content" tabIndex={-1} className="focus:outline-none">
+            {children}
+          </main>
 
           <Footer />
 

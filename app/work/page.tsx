@@ -44,7 +44,11 @@ export default function WorkPage() {
 
         <div className="grid gap-6 md:grid-cols-2 md:gap-8">
           {projects.map((project) => (
-            <CaseStudyCard key={project.slug} project={project} />
+            <CaseStudyCard
+              key={project.slug}
+              project={project}
+              headingAs="h2"
+            />
           ))}
         </div>
 
