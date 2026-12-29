@@ -12,7 +12,7 @@ import { ContactForm } from "@/components/ContactForm";
 import { CopyEmailButton } from "@/components/CopyEmailButton";
 
 const description =
-  "Contact Kevin Kirui about healthcare workflows, AI systems, product thinking, and healthcare technology projects.";
+  "Contact Kevin Kirui about health-tech backend and data engineering roles, HL7 FHIR R4 pipelines, and biomedical engineering opportunities.";
 
 export const metadata: Metadata = {
   title: "Contact",
@@ -35,7 +35,7 @@ export default function ContactPage() {
           as="h1"
           eyebrow="Contact"
           title="Open to full-time roles"
-          description="I am looking for full-time roles in healthcare AI, backend and data engineering, and biomedical engineering—especially teams translating clinical and equipment workflows into tested software."
+          description="I am looking for full-time roles in health-tech backend and data engineering (digital health NGOs, HIS vendors, hospital IT, research programmes) as well as hospital biomedical engineering."
         />
 
         <div className="mt-10 rounded-panel border border-line bg-card p-6 md:flex md:items-center md:justify-between md:gap-8 md:p-7">

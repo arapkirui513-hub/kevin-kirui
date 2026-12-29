@@ -9,9 +9,9 @@ export const home = {
   hero: {
     role: site.author.role,
     headline:
-      "I trace where hospital work stalls and turn those gaps into software.",
+      "Biomedical engineer building healthcare data and backend systems.",
     subline:
-      "I trained in biomedical engineering across three Kenyan referral hospitals. Now I build data pipelines and bounded AI prototypes for clinical and equipment work.",
+      "Trained across three Kenyan referral hospitals in medical engineering technology; now building tested Python, SQL, and HL7 FHIR R4 pipelines for clinical and public health teams.",
     primaryCta: {
       label: "View Case Studies",
       href: "#projects",
@@ -19,7 +19,7 @@ export const home = {
     availability: {
       label: "Open to full-time roles",
       detail:
-        "in healthcare AI, backend and data engineering, and biomedical engineering.",
+        "in health-tech backend and data engineering (digital health NGOs, HIS vendors, hospital IT, research programmes) and biomedical engineering.",
       href: "/contact",
       cta: "Get in touch",
     },
@@ -34,11 +34,11 @@ export const home = {
     cards: [
       {
         slug: "kenya-health-dashboard",
-        proof: "10,483 facilities · 47 counties · 65/65 dbt tests passing",
+        proof: "10,483 facilities · 47 counties · static snapshots · 63 CI tests passing",
       },
       {
         slug: "fhir-telemetry-pipeline",
-        proof: "89/89 pytest tests passing · 0 bytes PHI on queues & 422s",
+        proof: "89/89 pytest tests passing · 0 bytes PHI on queues & 422s · simulated",
       },
       {
         slug: "clinical-workflow-signal-audit",
@@ -46,7 +46,7 @@ export const home = {
       },
       {
         slug: "ai-image-content-matching",
-        proof: "60% P@10 · 66.67% guarded precision · 89/89 tests passing",
+        proof: "60.0% P@10 (72/120) · 66.7% guarded (30/45) · 89/89 CI tests passing",
       },
     ] satisfies readonly FeaturedCardItem[],
   },
@@ -84,8 +84,8 @@ export const home = {
       items: ["Python", "SQL", "dbt", "DuckDB", "PostgreSQL", "Pandas"],
     },
     {
-      label: "Backend & AI",
-      items: ["FastAPI", "Node.js", "HL7 FHIR R4", "Zod"],
+      label: "Backend & Standards",
+      items: ["FastAPI", "Node.js", "HL7 FHIR R4", "Redis", "Zod"],
     },
     {
       label: "Frontend & Delivery",
@@ -95,9 +95,9 @@ export const home = {
 
   cta: {
     eyebrow: "Contact",
-    title: "Working on clinical data pipelines or healthcare AI workflows?",
+    title: "Building healthcare data pipelines, HIS tooling, or clinical backend systems?",
     description:
-      "Open to paid roles and collaborations in healthcare analytics, clinical workflow tooling, and backend systems.",
+      "Open to full-time roles in health-tech backend and data engineering—and hospital biomedical engineering.",
     button: {
       label: "Get in Touch",
       href: "/contact",

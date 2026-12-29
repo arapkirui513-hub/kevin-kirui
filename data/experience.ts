@@ -38,9 +38,10 @@ export const experience = {
     {
       organisation: "Kisii Teaching and Referral Hospital",
       role: "Biomedical Engineering Trainee (clinical placement)",
-      meta: "February – April 2025",
+      meta: "March – April 2025 (17 Mar – 11 Apr 2025)",
       paragraphs: [
-        "Preventive and corrective maintenance on clinical equipment under supervision. I checked equipment records and test results for accuracy as part of device maintenance. I also watched a patient monitor stay out of service for weeks after a power surge damaged its supply, while parts were procured and safety checks completed.",
+        "Assisted with supervised preventive and corrective maintenance and equipment record checks across ICU, theatre, and radiology units. I also watched a patient monitor stay out of service for weeks after a power surge damaged its supply, while parts were procured and safety checks completed.",
+        "Per the hospital's signed attachment report, placement duties also covered hospital plant installations (autoclaves, laundry machines, and cold-room systems), electronic equipment servicing, digital and analog circuit diagnostics, motor-control circuits, power supplies, refrigeration, solar installations, and workshop practice.",
       ],
     },
     {
@@ -62,21 +63,26 @@ export const experience = {
   ] satisfies readonly ExperienceEntry[],
 
   equipment:
-    "ICU patient monitors, ventilators, infusion and syringe pumps, anaesthesia machines, operating tables and theatre lights, and mobile X-ray and C-arm units.",
+    "ICU patient monitors, ventilators, infusion and syringe pumps, anaesthesia machines, operating tables and theatre lights, mobile X-ray and C-arm units, autoclaves, laundry machines, and cold-room systems.",
 
   placementNote:
     "The hospital placements were supervised training, not employment.",
 
   education: [
     {
-      qualification: "Diploma in Biomedical Engineering",
+      qualification: "Diploma in Medical Engineering Technology (KNQA Level 6)",
       institution: "Kenya Medical Training College (KMTC)",
-      years: "2023 – 2026",
+      years: "Awarded Dec 2026",
     },
     {
-      qualification: "Certificate in Medical Engineering",
+      qualification: "Certificate in Medical Engineering Technology",
       institution: "Kenya Medical Training College (KMTC)",
-      years: "2020 – 2022",
+      years: "Awarded Dec 2023",
+    },
+    {
+      qualification: "Kenya Certificate of Secondary Education (KCSE)",
+      institution: "Kabianga High School",
+      years: "2019",
     },
   ],
 } as const;
