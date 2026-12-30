@@ -18,7 +18,12 @@ describe("content loaders", () => {
     expect(
       getMdxCaseStudyBySlug("fhir-telemetry-pipeline")?.frontmatter.published,
     ).toBe(true);
-    expect(getPublishedBlogArticles()).toHaveLength(5);
+    expect(getPublishedBlogArticles()).toHaveLength(6);
+    expect(
+      getPublishedBlogArticleBySlug(
+        "when-ai-automates-implementation-ownership-is-the-real-edge",
+      ),
+    ).toBeDefined();
     expect(
       getPublishedBlogArticleBySlug(
         "preparing-healthcare-dashboard-for-technical-handover",
