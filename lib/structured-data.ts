@@ -23,7 +23,7 @@ export function personSchema() {
 
     description: site.description,
 
-    image: `${site.url}${site.seo.defaultImage}`,
+    image: `${site.url}${site.author.headshot}`,
 
     email: site.author.email,
 
