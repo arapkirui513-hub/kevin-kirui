@@ -11,6 +11,7 @@ import {
   articleSchema,
   blogArticleSchema,
   breadcrumbSchema,
+  personSchema,
   sectionBreadcrumbSchema,
   serializeJsonLd,
   softwareSourceCodeSchema,
@@ -44,6 +45,22 @@ describe("robots.txt and sitemap.xml", () => {
 });
 
 describe("JSON-LD structured data", () => {
+  it("builds Person schema using the author headshot image", () => {
+    const person = personSchema();
+
+    expect(person).toMatchObject({
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "@id": `${site.url}/#person`,
+      name: site.author.name,
+      url: site.url,
+      jobTitle: site.author.role,
+      image: `${site.url}${site.author.headshot}`,
+      email: site.author.email,
+      sameAs: [site.social.github, site.social.linkedin],
+    });
+  });
+
   it("escapes < characters in serializeJsonLd so script tags cannot break out", () => {
     const serialized = serializeJsonLd({
       headline: "</script><script>alert(1)</script>",
