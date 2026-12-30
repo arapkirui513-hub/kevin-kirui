@@ -15,19 +15,21 @@ tags:
 
 AI has made generating boilerplate, schemas, and first-pass endpoints much cheaper. If an engineer's value were measured solely by how fast a ticket turned into a pull request, most of that advantage would already be gone.
 
-What stays human, and grows more important as implementation speeds up, is owning what happens when generated code meets real data and domain rules. For me, that comes down to three habits: checking failure modes early, enforcing domain constraints instead of glossing over them, and verifying what the output actually claims before shipping.
+What matters more as implementation speeds up is owning what happens when generated code meets real data and domain rules. For me, that comes down to three habits: checking failure modes early, enforcing domain constraints instead of glossing over them, and verifying what the output actually claims before shipping.
 
 ## 1. Owning failure modes
 
 Generated code tends to favor the happy path. Real systems usually break at the edges: upstream columns changing shape, totals drifting between layers, or tests that pass locally while leaving a data contract unchecked.
 
-On the [Kenya Health Facilities Dashboard](/work/kenya-health-dashboard), keeping the DuckDB analytics layer aligned with the FastAPI backend and static snapshots across 10,483 public facilities took more care than writing the SQL transforms. I built 94 dbt tests and 32 backend tests around the `dbt-duckdb` analytics layer so bad data fails loudly before it reaches a dashboard.
+On the [Kenya Health Facilities Dashboard](/work/kenya-health-dashboard), keeping the `dbt-duckdb` analytics layer aligned with the FastAPI backend and static snapshots across 10,483 public facilities took more care than writing the SQL transforms. I added 94 dbt tests and 32 backend tests so bad data fails loudly before it reaches a dashboard.
 
 ## 2. Navigating domain friction
 
-Most domains carry constraints that are easy to miss in a prompt. Moving from biomedical engineering placements into backend and healthcare data work, that friction shows up quickly in interoperability code.
+Most domains carry constraints that are easy to miss in a prompt. Moving from biomedical engineering training placements into backend and healthcare data work, that friction shows up quickly in interoperability code.
 
-In [Clinical Workflow Signal Audit](/work/clinical-workflow-signal-audit), a synthetic ICU workflow project, I built a strict HL7 FHIR R4 batch exporter that turns 500 simulated workflow events into `Patient`, `Observation`, and `Task` Bundles. Scaffolding the JSON output is the easy part. The harder choices sit in what the exporter refuses to fake: 148 of the 500 synthetic events carry action timestamps that conflict with their workflow state, so instead of silently dropping or patching them, the exporter writes each rejected event and reason to an audit summary and exports only the 352 consistent `Completed` Bundles. Where the synthetic dataset has no clinical measurement values or device fields, it marks observations as unsupported (`dataAbsentReason`) and omits `Device` resources rather than inventing placeholder data.
+In [Clinical Workflow Signal Audit](/work/clinical-workflow-signal-audit), a synthetic ICU workflow project, I built a strict HL7 FHIR R4 batch exporter for 500 simulated workflow events, producing `Patient`, `Observation`, and `Task` Bundles for those that pass validation. Scaffolding the JSON output is the easy part.
+
+The harder choices sit in what the exporter refuses to fake. Out of the 500 synthetic events, 148 carry action timestamps that conflict with their workflow state. Instead of silently dropping or patching them, the exporter writes each rejected event and reason to an audit summary and exports only the 352 consistent `Completed` Bundles. Where the synthetic dataset has no clinical measurement values or device fields, it marks observations as unsupported (`dataAbsentReason`) and omits `Device` resources rather than inventing placeholder data.
 
 ## 3. A bug that passed every test, and the check I use now
 
@@ -46,5 +48,3 @@ That kind of catch shaped the three-step check I run before shipping generated o
 3. **Leave gaps visible instead of polishing them away.** Return `null` when a tier has no target, log rejected batch records instead of coercing them, and label synthetic data clearly so nobody mistakes a prototype for live clinical validation.
 
 Whether I am building a `dbt-duckdb` analytics layer, a synthetic clinical workflow backend, or a [bounded LLM fault-triage endpoint](/work/maintenance-triage), the goal stays the same: take responsibility for the outcome, not just the diff.
-
-AI can speed up how we write code. The real differentiator is still deciding what should be built, anticipating how it can break, and standing behind it once it is live.
