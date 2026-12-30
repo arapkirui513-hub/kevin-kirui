@@ -1,0 +1,50 @@
+---
+title: "When AI Automates Implementation, Ownership Is the Real Edge"
+slug: "when-ai-automates-implementation-ownership-is-the-real-edge"
+summary: "AI makes first-pass code and schemas much cheaper to write. The harder work is checking failure modes, enforcing domain rules, and catching quiet bugs that still pass a green test suite."
+published: true
+date: "2026-12-30"
+category: "Engineering Practice"
+tags:
+  - AI-Assisted Engineering
+  - Testing
+  - HL7 FHIR R4
+  - Healthcare Data
+  - Data Quality
+---
+
+AI has made generating boilerplate, schemas, and first-pass endpoints much cheaper. If an engineer's value were measured solely by how fast a ticket turned into a pull request, most of that advantage would already be gone.
+
+What matters more as implementation speeds up is owning what happens when generated code meets real data and domain rules. For me, that comes down to three habits: checking failure modes early, enforcing domain constraints instead of glossing over them, and verifying what the output actually claims before shipping.
+
+## 1. Owning failure modes
+
+Generated code tends to favor the happy path. Real systems usually break at the edges: upstream columns changing shape, totals drifting between layers, or tests that pass locally while leaving a data contract unchecked.
+
+On the [Kenya Health Facilities Dashboard](/work/kenya-health-dashboard), keeping the `dbt-duckdb` analytics layer aligned with the FastAPI backend and static snapshots across 10,483 public facilities took more care than writing the SQL transforms. I added 94 dbt tests and 32 backend tests so bad data fails loudly before it reaches a dashboard.
+
+## 2. Navigating domain friction
+
+Most domains carry constraints that are easy to miss in a prompt. Moving from biomedical engineering training placements into backend and healthcare data work, that friction shows up quickly in interoperability code.
+
+In [Clinical Workflow Signal Audit](/work/clinical-workflow-signal-audit), a synthetic ICU workflow project, I built a strict HL7 FHIR R4 batch exporter for 500 simulated workflow events, producing `Patient`, `Observation`, and `Task` Bundles for those that pass validation. Scaffolding the JSON output is the easy part.
+
+The harder choices sit in what the exporter refuses to fake. Out of the 500 synthetic events, 148 carry action timestamps that conflict with their workflow state. Instead of silently dropping or patching them, the exporter writes each rejected event and reason to an audit summary and exports only the 352 consistent `Completed` Bundles. Where the synthetic dataset has no clinical measurement values or device fields, it marks observations as unsupported (`dataAbsentReason`) and omits `Device` resources rather than inventing placeholder data.
+
+## 3. A bug that passed every test, and the check I use now
+
+Confidence in AI-assisted work comes from what you catch before anyone relies on the output.
+
+On that same synthetic ICU workflow project, the first version of the SLA pipeline reported **63.8% compliance** (319 of 500 simulated events) and **100.0%** for the `Monitor` tier. All 46 unit tests passed, and the numbers looked plausible at a glance.
+
+Checking the denominator exposed the bug. Of the 500 synthetic events, 218 were `Monitor` events that had no response target and could never breach an SLA. Dividing by all 500 events counted every untargeted `Monitor` event as compliant, inflating the headline rate by 28 percentage points.
+
+Fixing it meant scoping `sla.compliance_percent` to the 282 synthetic events that actually have a target (**35.8%**: 101 met, 181 breached), changing `Monitor` compliance from `100.0%` to `null`, keeping the all-events figure only as a labeled comparison, and adding regression tests that fail if untargeted `Monitor` events ever shift the main figure again.
+
+That kind of catch shaped the three-step check I run before shipping generated or hand-written code:
+
+1. **Check the denominator and boundaries before the happy path.** Write down what a metric excludes and which states are invalid before trusting a clean-looking summary.
+2. **Write a test that fails against the naive version.** If untargeted events can inflate a compliance rate or a mart can drift from an API response, lock that failure mode into a regression test.
+3. **Leave gaps visible instead of polishing them away.** Return `null` when a tier has no target, log rejected batch records instead of coercing them, and label synthetic data clearly so nobody mistakes a prototype for live clinical validation.
+
+Whether I am building a `dbt-duckdb` analytics layer, a synthetic clinical workflow backend, or a [bounded LLM fault-triage endpoint](/work/maintenance-triage), the goal stays the same: take responsibility for the outcome, not just the diff.

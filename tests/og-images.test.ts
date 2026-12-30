@@ -19,6 +19,7 @@ const GENERATED_BLOG = [
   "nodejs-abortcontroller-retry-cancellation",
   "preparing-healthcare-dashboard-for-technical-handover",
   "risk-first-healthcare-architecture",
+  "when-ai-automates-implementation-ownership-is-the-real-edge",
 ];
 
 describe("generated Open Graph images", () => {
