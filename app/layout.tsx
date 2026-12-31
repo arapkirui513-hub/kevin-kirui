@@ -74,7 +74,12 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: `${site.name} | ${site.author.role}`,
     description: site.description,
-    images: [site.seo.defaultImage],
+    images: [
+      {
+        url: site.seo.defaultImage,
+        alt: `${site.name} | ${site.author.role}`,
+      },
+    ],
   },
 };
 

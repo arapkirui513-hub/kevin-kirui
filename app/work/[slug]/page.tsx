@@ -17,6 +17,7 @@ import { StatusBadge } from "@/components/ui/StatusBadge";
 import { TextLink } from "@/components/ui/TextLink";
 import { Button } from "@/components/ui/Button";
 
+import { site } from "@/data/site";
 import {
   getPublishedCaseStudies,
   getPublishedCaseStudyBySlug,
@@ -71,6 +72,8 @@ export async function generateMetadata({
     openGraph: {
       title: caseStudy.frontmatter.title,
       description: caseStudy.frontmatter.summary,
+      siteName: site.name,
+      locale: "en_US",
       url: `/work/${caseStudy.frontmatter.slug}`,
       type: "article",
       publishedTime: caseStudy.frontmatter.date,
@@ -91,7 +94,14 @@ export async function generateMetadata({
       card: "summary_large_image",
       title: caseStudy.frontmatter.title,
       description: caseStudy.frontmatter.summary,
-      ...(ogImage && { images: [ogImage] }),
+      ...(ogImage && {
+        images: [
+          {
+            url: ogImage,
+            alt: caseStudy.frontmatter.title,
+          },
+        ],
+      }),
     },
   };
 }

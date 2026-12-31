@@ -7,6 +7,7 @@ import { ReadingProgress } from "@/components/reading/ReadingProgress";
 import { Container } from "@/components/ui/Container";
 import Section from "@/components/ui/Section";
 import { TextLink } from "@/components/ui/TextLink";
+import { site } from "@/data/site";
 import {
   getPublishedBlogArticles,
   getPublishedBlogArticleBySlug,
@@ -59,6 +60,8 @@ export async function generateMetadata({
     openGraph: {
       title: frontmatter.title,
       description: frontmatter.summary,
+      siteName: site.name,
+      locale: "en_US",
       url: `/blog/${frontmatter.slug}`,
       type: "article",
       publishedTime: frontmatter.date,
@@ -79,7 +82,14 @@ export async function generateMetadata({
       card: "summary_large_image",
       title: frontmatter.title,
       description: frontmatter.summary,
-      ...(ogImage && { images: [ogImage] }),
+      ...(ogImage && {
+        images: [
+          {
+            url: ogImage,
+            alt: frontmatter.title,
+          },
+        ],
+      }),
     },
   };
 }

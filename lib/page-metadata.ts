@@ -43,7 +43,12 @@ export function socialMetadata({
       card: "summary_large_image",
       title,
       description,
-      images: [site.seo.defaultImage],
+      images: [
+        {
+          url: site.seo.defaultImage,
+          alt: title,
+        },
+      ],
     },
   };
 }

@@ -58,6 +58,8 @@ export async function generateMetadata({
     openGraph: {
       title: frontmatter.title,
       description: frontmatter.summary,
+      siteName: site.name,
+      locale: "en_US",
       url,
       type: "article",
       publishedTime: frontmatter.date,
@@ -76,7 +78,12 @@ export async function generateMetadata({
       card: "summary_large_image",
       title: frontmatter.title,
       description: frontmatter.summary,
-      images: [site.seo.defaultImage],
+      images: [
+        {
+          url: site.seo.defaultImage,
+          alt: frontmatter.title,
+        },
+      ],
     },
   };
 }
