@@ -74,7 +74,7 @@ describe("dynamic content route social metadata", () => {
       locale: "en_US",
       images: [
         {
-          url: "/images/og/kenya-health-dashboard-v2.png",
+          url: "/images/og/kenya-health-dashboard-v3.png",
           width: 1200,
           height: 630,
           alt: "Kenya Health Facilities Dashboard",
@@ -85,7 +85,7 @@ describe("dynamic content route social metadata", () => {
       card: "summary_large_image",
       images: [
         {
-          url: "/images/og/kenya-health-dashboard-v2.png",
+          url: "/images/og/kenya-health-dashboard-v3.png",
           alt: "Kenya Health Facilities Dashboard",
         },
       ],
